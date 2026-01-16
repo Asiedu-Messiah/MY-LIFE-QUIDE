@@ -1,0 +1,1784 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prayer Requests - My Life Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #ff6b6b;
+            --accent-light: #ff9e9e;
+            --peace: #4ecdc4;
+            --hope: #a5d6a7;
+            --faith: #b39ddb;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            --shadow-light: 0 2px 10px rgba(0, 0, 0, 0.05);
+            --transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-peace {
+            background: var(--peace);
+        }
+
+        .btn-hope {
+            background: var(--hope);
+            color: var(--dark);
+        }
+
+        .btn-faith {
+            background: var(--faith);
+            color: var(--dark);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        /* ===== HEADER ===== */
+        .prayer-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 100px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prayer-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .prayer-title {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .prayer-subtitle {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            margin-bottom: 2rem;
+        }
+
+        .verse-of-day {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 25px;
+            border-radius: 15px;
+            margin-top: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .verse-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+
+        .verse-reference {
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+
+        /* ===== PRAYER CATEGORIES ===== */
+        .prayer-categories {
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            text-align: center;
+            padding-bottom: 25px;
+            border-top: 5px solid;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .category-card.personal {
+            border-top-color: var(--primary);
+        }
+
+        .category-card.family {
+            border-top-color: var(--peace);
+        }
+
+        .category-card.academic {
+            border-top-color: var(--accent);
+        }
+
+        .category-card.spiritual {
+            border-top-color: var(--faith);
+        }
+
+        .category-icon {
+            height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .category-card.personal .category-icon {
+            background: var(--primary);
+        }
+
+        .category-card.family .category-icon {
+            background: var(--peace);
+        }
+
+        .category-card.academic .category-icon {
+            background: var(--accent);
+        }
+
+        .category-card.spiritual .category-icon {
+            background: var(--faith);
+        }
+
+        .category-content {
+            padding: 25px;
+        }
+
+        .category-content h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .category-content p {
+            color: var(--gray);
+            margin-bottom: 20px;
+        }
+
+        .prayer-count {
+            display: inline-block;
+            background: var(--light-gray);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        /* ===== PRAYER JOURNAL ===== */
+        .prayer-journal {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+        }
+
+        .journal-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .journal-header {
+            background: var(--primary);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .journal-header h2 {
+            font-size: 2.2rem;
+            margin-bottom: 10px;
+        }
+
+        .journal-form {
+            padding: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid var(--light-gray);
+            border-radius: 10px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 150px;
+            resize: vertical;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .prayer-type-select {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .prayer-type-btn {
+            padding: 8px 20px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+        }
+
+        .prayer-type-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .prayer-type-btn:hover:not(.active) {
+            background: #d1d9e0;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+        }
+
+        /* ===== PRAYER REQUESTS LIST ===== */
+        .prayer-requests {
+            background: white;
+        }
+
+        .requests-filter {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 10px 25px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .requests-list {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .prayer-item {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 25px;
+            box-shadow: var(--shadow-light);
+            border-left: 5px solid;
+            transition: var(--transition);
+        }
+
+        .prayer-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .prayer-item.personal {
+            border-left-color: var(--primary);
+        }
+
+        .prayer-item.family {
+            border-left-color: var(--peace);
+        }
+
+        .prayer-item.academic {
+            border-left-color: var(--accent);
+        }
+
+        .prayer-item.spiritual {
+            border-left-color: var(--faith);
+        }
+
+        .prayer-item-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .prayer-category {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: white;
+        }
+
+        .prayer-category.personal {
+            background: var(--primary);
+        }
+
+        .prayer-category.family {
+            background: var(--peace);
+        }
+
+        .prayer-category.academic {
+            background: var(--accent);
+        }
+
+        .prayer-category.spiritual {
+            background: var(--faith);
+        }
+
+        .prayer-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .prayer-text {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .prayer-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+        }
+
+        .prayer-status {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .status-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-indicator.pending {
+            background: #ffc107;
+        }
+
+        .status-indicator.answered {
+            background: #28a745;
+        }
+
+        .status-indicator.in-progress {
+            background: #17a2b8;
+        }
+
+        .pray-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .pray-btn {
+            padding: 8px 20px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .pray-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .pray-btn.prayed {
+            background: var(--peace);
+            color: white;
+        }
+
+        /* ===== PRAYER WALL ===== */
+        .prayer-wall {
+            background: linear-gradient(135deg, #f0f4f8, #d9e4f0);
+        }
+
+        .wall-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .wall-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .wall-item {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .wall-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .wall-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+        }
+
+        .wall-item.personal::before {
+            background: var(--primary);
+        }
+
+        .wall-item.family::before {
+            background: var(--peace);
+        }
+
+        .wall-item.academic::before {
+            background: var(--accent);
+        }
+
+        .wall-item.spiritual::before {
+            background: var(--faith);
+        }
+
+        .wall-item-content {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .wall-item-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .prayer-count {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ===== ANSWERED PRAYERS ===== */
+        .answered-prayers {
+            background: white;
+        }
+
+        .testimony-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .testimony-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            border-top: 5px solid var(--hope);
+        }
+
+        .testimony-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .testimony-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .testimony-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--hope);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            margin-right: 20px;
+        }
+
+        .testimony-date {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        .testimony-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+
+        .testimony-category {
+            display: inline-block;
+            padding: 5px 15px;
+            background: var(--light-gray);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* ===== FOOTER ===== */
+        .prayer-footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-column {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            padding-left: 5px;
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid #444;
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .prayer-title {
+                font-size: 2.5rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .form-actions {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .prayer-item-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .prayer-actions {
+                flex-direction: column;
+                gap: 15px;
+                align-items: flex-start;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .prayer-title {
+                font-size: 2rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .journal-form {
+                padding: 25px;
+            }
+
+            .back-btn {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+            }
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary);
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <header class="prayer-header">
+        <div class="container">
+            <a href="index.html" class="btn back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Main
+            </a>
+            <div class="header-content">
+                <h1 class="prayer-title fade-in">Prayer Requests</h1>
+                <p class="prayer-subtitle fade-in">"Do not be anxious about anything, but in every situation, by prayer
+                    and petition, with thanksgiving, present your requests to God." - Philippians 4:6</p>
+
+                <div class="verse-of-day fade-in">
+                    <div class="verse-text">"Therefore I tell you, whatever you ask for in prayer, believe that you have
+                        received it, and it will be yours."</div>
+                    <div class="verse-reference">- Mark 11:24</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===== PRAYER CATEGORIES ===== -->
+    <section class="prayer-categories">
+        <div class="container">
+            <h2 class="section-title">Prayer Categories</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--gray); font-size: 1.1rem;">
+                Organize your prayer requests into categories to focus your prayers and track God's faithfulness in each
+                area of your life.
+            </p>
+
+            <div class="categories-grid">
+                <div class="category-card personal fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Personal</h3>
+                        <p>Prayers for personal growth, healing, guidance, and character development.</p>
+                        <div class="prayer-count" id="personal-count">12 Active Prayers</div>
+                    </div>
+                </div>
+
+                <div class="category-card family fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-home"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Family & Friends</h3>
+                        <p>Prayers for loved ones, relationships, marriages, and family unity.</p>
+                        <div class="prayer-count" id="family-count">8 Active Prayers</div>
+                    </div>
+                </div>
+
+                <div class="category-card academic fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Academic & Career</h3>
+                        <p>Prayers for studies, exams, career decisions, and professional growth.</p>
+                        <div class="prayer-count" id="academic-count">6 Active Prayers</div>
+                    </div>
+                </div>
+
+                <div class="category-card spiritual fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-church"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Spiritual Growth</h3>
+                        <p>Prayers for faith, wisdom, spiritual gifts, and deeper relationship with God.</p>
+                        <div class="prayer-count" id="spiritual-count">10 Active Prayers</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRAYER JOURNAL ===== -->
+    <section class="prayer-journal">
+        <div class="container">
+            <div class="journal-container fade-in">
+                <div class="journal-header">
+                    <h2>Add New Prayer Request</h2>
+                    <p>Write your prayer request below. Be specific and trust that God hears you.</p>
+                </div>
+
+                <form class="journal-form" id="prayerForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prayerTitle">Prayer Title *</label>
+                            <input type="text" id="prayerTitle" class="form-control"
+                                placeholder="e.g., Wisdom for final exams" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayerCategory">Prayer Category *</label>
+                            <div class="prayer-type-select">
+                                <button type="button" class="prayer-type-btn active"
+                                    data-category="personal">Personal</button>
+                                <button type="button" class="prayer-type-btn" data-category="family">Family</button>
+                                <button type="button" class="prayer-type-btn" data-category="academic">Academic</button>
+                                <button type="button" class="prayer-type-btn"
+                                    data-category="spiritual">Spiritual</button>
+                            </div>
+                            <input type="hidden" id="prayerCategory" value="personal" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prayerDetails">Prayer Details *</label>
+                        <textarea id="prayerDetails" class="form-control"
+                            placeholder="Be specific about your prayer request. Include details, feelings, and Scriptures that come to mind..."
+                            required></textarea>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="targetDate">Target Date (Optional)</label>
+                            <input type="date" id="targetDate" class="form-control">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="prayerPriority">Priority Level</label>
+                            <select id="prayerPriority" class="form-control">
+                                <option value="normal">Normal</option>
+                                <option value="urgent">Urgent</option>
+                                <option value="ongoing">Ongoing</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="clearForm()">
+                            <i class="fas fa-redo"></i> Clear Form
+                        </button>
+                        <button type="submit" class="btn btn-accent">
+                            <i class="fas fa-pray"></i> Submit Prayer Request
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MY PRAYER REQUESTS ===== -->
+    <section class="prayer-requests">
+        <div class="container">
+            <h2 class="section-title">My Prayer Requests</h2>
+
+            <div class="requests-filter">
+                <button class="filter-btn active" data-filter="all">All Prayers</button>
+                <button class="filter-btn" data-filter="personal">Personal</button>
+                <button class="filter-btn" data-filter="family">Family</button>
+                <button class="filter-btn" data-filter="academic">Academic</button>
+                <button class="filter-btn" data-filter="spiritual">Spiritual</button>
+                <button class="filter-btn" data-filter="answered">Answered</button>
+            </div>
+
+            <div class="requests-list" id="prayerRequestsList">
+                <!-- Prayer requests will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PRAYER WALL ===== -->
+    <section class="prayer-wall">
+        <div class="container">
+            <h2 class="section-title">Community Prayer Wall</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--gray); font-size: 1.1rem;">
+                Pray for others and see how God is moving in our community. Click "I Prayed" to let others know you've
+                prayed for them.
+            </p>
+
+            <div class="wall-grid" id="communityPrayerWall">
+                <!-- Community prayers will be dynamically added here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ANSWERED PRAYERS ===== -->
+    <section class="answered-prayers">
+        <div class="container">
+            <h2 class="section-title">Answered Prayers & Testimonies</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--gray); font-size: 1.1rem;">
+                Celebrate God's faithfulness! Recording answered prayers strengthens our faith and encourages others.
+            </p>
+
+            <div class="testimony-grid">
+                <div class="testimony-card fade-in">
+                    <div class="testimony-header">
+                        <div class="testimony-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <div>
+                            <h3>Healing Received</h3>
+                            <div class="testimony-date">Answered on: March 15, 2023</div>
+                        </div>
+                    </div>
+                    <div class="testimony-content">
+                        "After months of prayer for my persistent back pain, I finally found relief through a new
+                        physical therapist. Thank you, Lord, for guiding me to the right treatment!"
+                    </div>
+                    <div class="testimony-category">Personal</div>
+                </div>
+
+                <div class="testimony-card fade-in">
+                    <div class="testimony-header">
+                        <div class="testimony-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <h3>Academic Breakthrough</h3>
+                            <div class="testimony-date">Answered on: February 28, 2023</div>
+                        </div>
+                    </div>
+                    <div class="testimony-content">
+                        "I was struggling with my database course and prayed for understanding. God helped me find a
+                        study partner, and we both scored A's on the final exam!"
+                    </div>
+                    <div class="testimony-category">Academic</div>
+                </div>
+
+                <div class="testimony-card fade-in">
+                    <div class="testimony-header">
+                        <div class="testimony-icon">
+                            <i class="fas fa-handshake"></i>
+                        </div>
+                        <div>
+                            <h3>Restored Relationship</h3>
+                            <div class="testimony-date">Answered on: January 10, 2023</div>
+                        </div>
+                    </div>
+                    <div class="testimony-content">
+                        "After two years of estrangement from my brother, I prayed consistently for reconciliation. Last
+                        week, he reached out to apologize. God truly mends broken relationships."
+                    </div>
+                    <div class="testimony-category">Family</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 50px;">
+                <button class="btn btn-hope" onclick="openTestimonyModal()">
+                    <i class="fas fa-plus-circle"></i> Share Your Testimony
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="prayer-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Prayer Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> How to Pray Effectively</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Daily Prayer Guide</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Bible Promises for Prayer</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Prayer Journal Templates</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Back to Main Page</a></li>
+                        <li><a href="daily_goals.html"><i class="fas fa-chevron-right"></i> Daily Goals</a></li>
+                        <li><a href="timetable.html"><i class="fas fa-chevron-right"></i> My Timetable</a></li>
+                        <li><a href="quotes.html"><i class="fas fa-chevron-right"></i> Encouraging Quotes</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <p>Join our prayer community and support one another in faith.</p>
+
+                </div>
+
+                <div class="footer-column">
+                    <h4>Prayer Reminders</h4>
+                    <p>Set up daily prayer reminders to stay consistent in your prayer life.</p>
+                    <button class="btn btn-peace" style="margin-top: 15px;" onclick="setupReminders()">
+                        <i class="fas fa-bell"></i> Set Reminder
+                    </button>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; My Life Journey - Prayer Requests. All rights reserved. | "Pray continually" - 1
+                Thessalonians 5:17
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== TESTIMONY MODAL ===== -->
+    <div class="modal" id="testimonyModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeTestimonyModal()">&times;</span>
+            <h2 style="margin-bottom: 20px;">Share Your Testimony</h2>
+            <p style="margin-bottom: 25px; color: var(--gray);">Sharing answered prayers encourages others and glorifies
+                God. Your testimony matters!</p>
+
+            <form id="testimonyForm">
+                <div class="form-group">
+                    <label for="testimonyTitle">Testimony Title *</label>
+                    <input type="text" id="testimonyTitle" class="form-control"
+                        placeholder="e.g., How God Provided for My Tuition" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="testimonyCategory">Category *</label>
+                    <select id="testimonyCategory" class="form-control" required>
+                        <option value="">Select a category</option>
+                        <option value="personal">Personal</option>
+                        <option value="family">Family</option>
+                        <option value="academic">Academic</option>
+                        <option value="spiritual">Spiritual</option>
+                        <option value="financial">Financial</option>
+                        <option value="health">Health</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="originalPrayer">Original Prayer (Optional)</label>
+                    <textarea id="originalPrayer" class="form-control"
+                        placeholder="What was your original prayer request?"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="testimonyDetails">Your Testimony *</label>
+                    <textarea id="testimonyDetails" class="form-control"
+                        placeholder="Share how God answered your prayer. Include details, dates, and how it strengthened your faith..."
+                        required rows="5"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="testimonyDate">When was this prayer answered? *</label>
+                    <input type="date" id="testimonyDate" class="form-control" required>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeTestimonyModal()"
+                        style="margin-right: 15px;">Cancel</button>
+                    <button type="submit" class="btn btn-hope">
+                        <i class="fas fa-share-alt"></i> Share Testimony
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let prayerRequests = JSON.parse(localStorage.getItem('prayerRequests')) || [];
+        let communityPrayers = JSON.parse(localStorage.getItem('communityPrayers')) || [];
+        let currentFilter = 'all';
+        let selectedCategory = 'personal';
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize prayer counts
+            updatePrayerCounts();
+
+            // Load prayer requests
+            loadPrayerRequests();
+
+            // Load community prayer wall
+            loadCommunityPrayers();
+
+            // Set up event listeners
+            setupEventListeners();
+
+            // Set today's date as default for testimony form
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('testimonyDate').value = today;
+
+            // Initialize prayer type buttons
+            initPrayerTypeButtons();
+
+            // Initialize filter buttons
+            initFilterButtons();
+
+            // Add some sample data if empty
+            if (prayerRequests.length === 0) {
+                initializeSampleData();
+            }
+        });
+
+        // ===== EVENT LISTENERS =====
+        function setupEventListeners() {
+            // Prayer form submission
+            document.getElementById('prayerForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                addPrayerRequest();
+            });
+
+            // Testimony form submission
+            document.getElementById('testimonyForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                submitTestimony();
+            });
+
+            // Prayer type buttons
+            document.querySelectorAll('.prayer-type-btn').forEach(button => {
+                button.addEventListener('click', function () {
+                    // Remove active class from all buttons
+                    document.querySelectorAll('.prayer-type-btn').forEach(btn => {
+                        btn.classList.remove('active');
+                    });
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Update hidden input
+                    selectedCategory = this.getAttribute('data-category');
+                    document.getElementById('prayerCategory').value = selectedCategory;
+                });
+            });
+        }
+
+        // ===== PRAYER TYPE BUTTONS =====
+        function initPrayerTypeButtons() {
+            const buttons = document.querySelectorAll('.prayer-type-btn');
+            buttons.forEach(button => {
+                button.addEventListener('click', function () {
+                    buttons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+                    selectedCategory = this.getAttribute('data-category');
+                });
+            });
+        }
+
+        // ===== FILTER BUTTONS =====
+        function initFilterButtons() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Update filter and reload prayers
+                    currentFilter = this.getAttribute('data-filter');
+                    loadPrayerRequests();
+                });
+            });
+        }
+
+        // ===== PRAYER REQUEST FUNCTIONS =====
+        function addPrayerRequest() {
+            const title = document.getElementById('prayerTitle').value;
+            const details = document.getElementById('prayerDetails').value;
+            const targetDate = document.getElementById('targetDate').value;
+            const priority = document.getElementById('prayerPriority').value;
+            const category = selectedCategory;
+
+            const newPrayer = {
+                id: Date.now(),
+                title: title,
+                details: details,
+                category: category,
+                priority: priority,
+                targetDate: targetDate,
+                dateAdded: new Date().toISOString(),
+                status: 'pending',
+                prayedCount: 0,
+                userPrayed: false
+            };
+
+            prayerRequests.unshift(newPrayer);
+            savePrayerRequests();
+            loadPrayerRequests();
+            updatePrayerCounts();
+            clearForm();
+
+            // Show success message
+            showNotification('Prayer request added successfully!', 'success');
+        }
+
+        function loadPrayerRequests() {
+            const container = document.getElementById('prayerRequestsList');
+            container.innerHTML = '';
+
+            let filteredPrayers = prayerRequests;
+
+            // Apply filter
+            if (currentFilter !== 'all' && currentFilter !== 'answered') {
+                filteredPrayers = prayerRequests.filter(prayer => prayer.category === currentFilter);
+            } else if (currentFilter === 'answered') {
+                filteredPrayers = prayerRequests.filter(prayer => prayer.status === 'answered');
+            }
+
+            // Display prayers
+            if (filteredPrayers.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 50px; background: #f8f9fa; border-radius: 15px;">
+                        <i class="fas fa-pray" style="font-size: 3rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666;">No prayer requests found</h3>
+                        <p style="color: #888;">Add your first prayer request using the form above.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredPrayers.forEach(prayer => {
+                const prayerElement = document.createElement('div');
+                prayerElement.className = `prayer-item ${prayer.category} fade-in`;
+                prayerElement.innerHTML = `
+                    <div class="prayer-item-header">
+                        <span class="prayer-category ${prayer.category}">${prayer.category.charAt(0).toUpperCase() + prayer.category.slice(1)}</span>
+                        <div class="prayer-date">${formatDate(prayer.dateAdded)}</div>
+                    </div>
+                    <h3 style="margin-bottom: 15px; color: var(--secondary);">${prayer.title}</h3>
+                    <div class="prayer-text">${prayer.details}</div>
+                    ${prayer.targetDate ? `<div style="margin-bottom: 15px;"><strong>Target Date:</strong> ${formatDate(prayer.targetDate)}</div>` : ''}
+                    <div class="prayer-actions">
+                        <div class="prayer-status">
+                            <div class="status-indicator ${prayer.status}"></div>
+                            <span>${prayer.status.charAt(0).toUpperCase() + prayer.status.slice(1)}</span>
+                        </div>
+                        <div class="pray-buttons">
+                            <button class="pray-btn ${prayer.userPrayed ? 'prayed' : ''}" onclick="markAsPrayed(${prayer.id})">
+                                <i class="fas fa-pray"></i> ${prayer.userPrayed ? 'Prayed' : 'I Prayed'} (${prayer.prayedCount})
+                            </button>
+                            <button class="pray-btn" onclick="markAsAnswered(${prayer.id})">
+                                <i class="fas fa-check-circle"></i> Answered
+                            </button>
+                            <button class="pray-btn" onclick="deletePrayer(${prayer.id})">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.appendChild(prayerElement);
+            });
+        }
+
+        function updatePrayerCounts() {
+            const counts = {
+                personal: prayerRequests.filter(p => p.category === 'personal' && p.status !== 'answered').length,
+                family: prayerRequests.filter(p => p.category === 'family' && p.status !== 'answered').length,
+                academic: prayerRequests.filter(p => p.category === 'academic' && p.status !== 'answered').length,
+                spiritual: prayerRequests.filter(p => p.category === 'spiritual' && p.status !== 'answered').length
+            };
+
+            document.getElementById('personal-count').textContent = `${counts.personal} Active Prayer${counts.personal !== 1 ? 's' : ''}`;
+            document.getElementById('family-count').textContent = `${counts.family} Active Prayer${counts.family !== 1 ? 's' : ''}`;
+            document.getElementById('academic-count').textContent = `${counts.academic} Active Prayer${counts.academic !== 1 ? 's' : ''}`;
+            document.getElementById('spiritual-count').textContent = `${counts.spiritual} Active Prayer${counts.spiritual !== 1 ? 's' : ''}`;
+        }
+
+        // ===== PRAYER ACTIONS =====
+        function markAsPrayed(prayerId) {
+            const prayer = prayerRequests.find(p => p.id === prayerId);
+            if (prayer) {
+                if (!prayer.userPrayed) {
+                    prayer.prayedCount += 1;
+                    prayer.userPrayed = true;
+                } else {
+                    prayer.prayedCount -= 1;
+                    prayer.userPrayed = false;
+                }
+                savePrayerRequests();
+                loadPrayerRequests();
+                showNotification(prayer.userPrayed ? 'Marked as prayed!' : 'Removed prayer mark', 'info');
+            }
+        }
+
+        function markAsAnswered(prayerId) {
+            const prayer = prayerRequests.find(p => p.id === prayerId);
+            if (prayer) {
+                prayer.status = 'answered';
+                savePrayerRequests();
+                loadPrayerRequests();
+                updatePrayerCounts();
+                showNotification('Prayer marked as answered! Consider sharing a testimony.', 'success');
+                openTestimonyModal();
+            }
+        }
+
+        function deletePrayer(prayerId) {
+            if (confirm('Are you sure you want to delete this prayer request?')) {
+                prayerRequests = prayerRequests.filter(p => p.id !== prayerId);
+                savePrayerRequests();
+                loadPrayerRequests();
+                updatePrayerCounts();
+                showNotification('Prayer request deleted', 'info');
+            }
+        }
+
+        // ===== COMMUNITY PRAYER WALL =====
+        function loadCommunityPrayers() {
+            // In a real app, this would fetch from a server
+            // For now, we'll use sample data mixed with user prayers
+            const container = document.getElementById('communityPrayerWall');
+            container.innerHTML = '';
+
+            const allPrayers = [
+                ...communityPrayers,
+                ...prayerRequests.filter(p => p.status !== 'answered').slice(0, 3)
+            ];
+
+            if (allPrayers.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 50px; background: white; border-radius: 15px;">
+                        <i class="fas fa-users" style="font-size: 3rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666;">No community prayers yet</h3>
+                        <p style="color: #888;">Be the first to share a prayer request with the community.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            allPrayers.forEach(prayer => {
+                const prayerElement = document.createElement('div');
+                prayerElement.className = `wall-item ${prayer.category} fade-in`;
+                prayerElement.innerHTML = `
+                    <div class="wall-item-content">"${prayer.details.substring(0, 150)}${prayer.details.length > 150 ? '...' : ''}"</div>
+                    <div class="wall-item-footer">
+                        <div>${prayer.category.charAt(0).toUpperCase() + prayer.category.slice(1)}</div>
+                        <div class="prayer-count">
+                            <i class="fas fa-pray"></i> ${prayer.prayedCount || 0}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(prayerElement);
+            });
+        }
+
+        // ===== TESTIMONY FUNCTIONS =====
+        function openTestimonyModal() {
+            document.getElementById('testimonyModal').style.display = 'flex';
+        }
+
+        function closeTestimonyModal() {
+            document.getElementById('testimonyModal').style.display = 'none';
+            document.getElementById('testimonyForm').reset();
+        }
+
+        function submitTestimony() {
+            const title = document.getElementById('testimonyTitle').value;
+            const category = document.getElementById('testimonyCategory').value;
+            const originalPrayer = document.getElementById('originalPrayer').value;
+            const details = document.getElementById('testimonyDetails').value;
+            const date = document.getElementById('testimonyDate').value;
+
+            // In a real app, this would save to a server
+            // For now, we'll show a success message
+            showNotification('Testimony shared successfully! Thank you for glorifying God.', 'success');
+            closeTestimonyModal();
+
+            // Add to answered prayers section dynamically
+            addTestimonyToDisplay({
+                title: title,
+                category: category,
+                date: date,
+                details: details
+            });
+        }
+
+        function addTestimonyToDisplay(testimony) {
+            const testimonyGrid = document.querySelector('.testimony-grid');
+            const testimonyCard = document.createElement('div');
+            testimonyCard.className = 'testimony-card fade-in';
+            testimonyCard.innerHTML = `
+                <div class="testimony-header">
+                    <div class="testimony-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div>
+                        <h3>${testimony.title}</h3>
+                        <div class="testimony-date">Answered on: ${formatDate(testimony.date)}</div>
+                    </div>
+                </div>
+                <div class="testimony-content">"${testimony.details}"</div>
+                <div class="testimony-category">${testimony.category.charAt(0).toUpperCase() + testimony.category.slice(1)}</div>
+            `;
+
+            // Insert at the beginning
+            testimonyGrid.insertBefore(testimonyCard, testimonyGrid.firstChild);
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function clearForm() {
+            document.getElementById('prayerForm').reset();
+            document.querySelectorAll('.prayer-type-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.prayer-type-btn[data-category="personal"]').classList.add('active');
+            selectedCategory = 'personal';
+        }
+
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+        }
+
+        function savePrayerRequests() {
+            localStorage.setItem('prayerRequests', JSON.stringify(prayerRequests));
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
+                color: white;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 9999;
+                animation: fadeInUp 0.3s ease;
+                max-width: 350px;
+                font-weight: 600;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.style.animation = 'fadeInUp 0.3s ease reverse';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+
+        function setupReminders() {
+            if (Notification.permission === 'granted') {
+                showNotification('Prayer reminders are already enabled!', 'success');
+            } else if (Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        showNotification('Prayer reminders enabled! You will receive daily prayer prompts.', 'success');
+
+                        // Schedule a sample notification (in a real app, this would be more sophisticated)
+                        if ('serviceWorker' in navigator) {
+                            navigator.serviceWorker.register('/sw.js').then(() => {
+                                console.log('Service Worker registered');
+                            });
+                        }
+                    }
+                });
+            } else {
+                showNotification('Please enable notifications in your browser settings to get prayer reminders.', 'info');
+            }
+        }
+
+        // ===== SAMPLE DATA =====
+        function initializeSampleData() {
+            const samplePrayers = [
+                {
+                    id: 1,
+                    title: "Wisdom for Final Exams",
+                    details: "Praying for clarity of mind, retention of information, and peace during my final exams this semester. Help me to recall everything I've studied and to think clearly during the tests.",
+                    category: "academic",
+                    priority: "urgent",
+                    targetDate: new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                    dateAdded: new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString(),
+                    status: "pending",
+                    prayedCount: 3,
+                    userPrayed: true
+                },
+                {
+                    id: 2,
+                    title: "Healing for Grandmother",
+                    details: "My grandmother has been sick for two weeks. Praying for complete healing, strength for her body, and comfort for our family during this time.",
+                    category: "family",
+                    priority: "urgent",
+                    targetDate: "",
+                    dateAdded: new Date(Date.now() - 2 * 24 * 60 * 60 * 1000).toISOString(),
+                    status: "in-progress",
+                    prayedCount: 8,
+                    userPrayed: true
+                },
+                {
+                    id: 3,
+                    title: "Deeper Relationship with God",
+                    details: "Desiring a more intimate prayer life and consistent Bible study. Praying for discipline to seek God first each day and sensitivity to the Holy Spirit's guidance.",
+                    category: "spiritual",
+                    priority: "ongoing",
+                    targetDate: "",
+                    dateAdded: new Date(Date.now() - 10 * 24 * 60 * 60 * 1000).toISOString(),
+                    status: "pending",
+                    prayedCount: 5,
+                    userPrayed: false
+                },
+                {
+                    id: 4,
+                    title: "Guidance for Career Path",
+                    details: "Graduating soon and need wisdom about which job offer to accept. Praying for clear direction and confirmation about where God wants me to work.",
+                    category: "personal",
+                    priority: "normal",
+                    targetDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+                    dateAdded: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
+                    status: "pending",
+                    prayedCount: 2,
+                    userPrayed: true
+                }
+            ];
+
+            prayerRequests = samplePrayers;
+            savePrayerRequests();
+            loadPrayerRequests();
+            updatePrayerCounts();
+        }
+
+        // ===== EXPORT/IMPORT =====
+        function exportPrayers() {
+            const dataStr = JSON.stringify(prayerRequests, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `my-prayer-journal-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showNotification('Prayer journal exported successfully!', 'success');
+        }
+
+        function importPrayers(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const importedPrayers = JSON.parse(e.target.result);
+                    prayerRequests = [...prayerRequests, ...importedPrayers];
+                    savePrayerRequests();
+                    loadPrayerRequests();
+                    updatePrayerCounts();
+                    showNotification('Prayers imported successfully!', 'success');
+                } catch (error) {
+                    showNotification('Error importing prayers. Please check the file format.', 'error');
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        // Add export/import buttons to the page
+        document.addEventListener('DOMContentLoaded', function () {
+            const footerColumn = document.querySelector('.footer-column:nth-child(1)');
+            const exportBtn = document.createElement('button');
+            exportBtn.className = 'btn btn-peace';
+            exportBtn.style.marginTop = '10px';
+            exportBtn.innerHTML = '<i class="fas fa-download"></i> Export Prayers';
+            exportBtn.onclick = exportPrayers;
+
+            const importBtn = document.createElement('button');
+            importBtn.className = 'btn btn-faith';
+            importBtn.style.marginTop = '10px';
+            importBtn.style.marginLeft = '10px';
+            importBtn.innerHTML = '<i class="fas fa-upload"></i> Import Prayers';
+
+            const fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.accept = '.json';
+            fileInput.style.display = 'none';
+            fileInput.onchange = importPrayers;
+
+            importBtn.onclick = function () {
+                fileInput.click();
+            };
+
+            const buttonContainer = document.createElement('div');
+            buttonContainer.style.marginTop = '15px';
+            buttonContainer.appendChild(exportBtn);
+            buttonContainer.appendChild(importBtn);
+            buttonContainer.appendChild(fileInput);
+
+            footerColumn.appendChild(buttonContainer);
+        });
+    </script>
+</body>
+
+</html>

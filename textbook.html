@@ -1,0 +1,1279 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Textbooks & Resources</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-color: #d4af37;
+            --secondary-color: #b8860b;
+            --accent-color: #ffd700;
+            --dark-gold: #8b7355;
+            --light-gold: #f5e6a4;
+            --dark-bg: #0a0a0a;
+            --card-bg: #1a1a1a;
+            --text-light: #e5e5e5;
+            --text-muted: #a0a0a0;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: var(--text-light);
+            background-image:
+                radial-gradient(circle at 20% 80%, rgba(212, 175, 55, 0.05) 0%, transparent 20%),
+                radial-gradient(circle at 80% 20%, rgba(184, 134, 11, 0.05) 0%, transparent 20%);
+        }
+
+        .textbooks-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #1a1a1a 0%, #222222 100%);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow:
+                0 25px 50px -12px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+        }
+
+        .textbooks-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle at center, rgba(212, 175, 55, 0.1) 0%, transparent 70%);
+            border-radius: 0 0 0 100%;
+            z-index: 0;
+        }
+
+        .textbooks-container::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 200px;
+            height: 200px;
+            background: radial-gradient(circle at center, rgba(184, 134, 11, 0.1) 0%, transparent 70%);
+            border-radius: 0 100% 0 0;
+            z-index: 0;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .header h1 {
+            color: var(--text-light);
+            font-size: 3rem;
+            margin-bottom: 15px;
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+            position: relative;
+        }
+
+        .header h1::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 25%;
+            width: 50%;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+            border-radius: 2px;
+        }
+
+        .header p {
+            color: var(--text-muted);
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 20px auto 0;
+            line-height: 1.6;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 10px;
+            left: 0;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow:
+                0 4px 15px rgba(212, 175, 55, 0.3),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+            z-index: 2;
+            text-decoration: none;
+        }
+
+        .back-btn:hover {
+            transform: translateY(-3px);
+            box-shadow:
+                0 8px 25px rgba(212, 175, 55, 0.4),
+                0 0 0 1px rgba(212, 175, 55, 0.5);
+            color: #000;
+        }
+
+        .textbooks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .textbook-card {
+            background: linear-gradient(145deg, #222222 0%, #1a1a1a 100%);
+            border-radius: 18px;
+            padding: 30px;
+            transition: all 0.3s ease;
+            border-left: 6px solid var(--primary-color);
+            box-shadow:
+                0 10px 25px rgba(0, 0, 0, 0.3),
+                inset 0 0 0 1px rgba(212, 175, 55, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .textbook-card:hover {
+            transform: translateY(-10px);
+            box-shadow:
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                0 0 0 1px rgba(212, 175, 55, 0.2),
+                0 0 30px rgba(212, 175, 55, 0.1);
+        }
+
+        .course-icon {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        .textbook-card h3 {
+            color: var(--accent-color);
+            font-size: 1.7rem;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(212, 175, 55, 0.3);
+            max-width: 80%;
+        }
+
+        .textbook-info {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+        }
+
+        .textbook-info strong {
+            color: var(--light-gold);
+            display: block;
+            margin: 15px 0 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .textbook-info ul {
+            list-style-type: none;
+            margin: 10px 0 15px 15px;
+        }
+
+        .textbook-info li {
+            padding: 8px 0;
+            position: relative;
+            padding-left: 25px;
+            line-height: 1.5;
+            color: var(--text-light);
+        }
+
+        .textbook-info li:before {
+            content: "⭐";
+            position: absolute;
+            left: 0;
+            top: 7px;
+            font-size: 1rem;
+            color: var(--accent-color);
+        }
+
+        .pdf-section {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px dashed rgba(212, 175, 55, 0.3);
+        }
+
+        .pdf-section h4 {
+            color: var(--light-gold);
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .pdf-section h4 i {
+            color: var(--accent-color);
+        }
+
+        .pdf-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .pdf-link {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(30, 30, 30, 0.8);
+            border-radius: 12px;
+            text-decoration: none;
+            color: var(--text-light);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .pdf-link:hover {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(184, 134, 11, 0.1) 100%);
+            border-color: var(--primary-color);
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.2);
+        }
+
+        .pdf-link::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            width: 4px;
+            background: linear-gradient(to bottom, var(--primary-color), var(--accent-color));
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .pdf-link:hover::before {
+            opacity: 1;
+        }
+
+        .pdf-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #000;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .pdf-details {
+            flex: 1;
+        }
+
+        .pdf-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--light-gold);
+        }
+
+        .pdf-info {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .pdf-size {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .pdf-pages {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .pdf-action-btn {
+            background: transparent;
+            border: none;
+            color: var(--accent-color);
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 5px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+        }
+
+        .pdf-action-btn:hover {
+            background: rgba(212, 175, 55, 0.1);
+            transform: scale(1.05);
+        }
+
+        .pdf-open-btn {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+            text-decoration: none;
+            box-shadow: 0 4px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        .pdf-open-btn:hover {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+            color: #000;
+        }
+
+        .pdf-actions {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .pdf-action-icon {
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 8px;
+            color: var(--accent-color);
+            transition: all 0.3s;
+        }
+
+        .pdf-action-icon:hover {
+            background: var(--primary-color);
+            color: #000;
+            transform: scale(1.1);
+        }
+
+        .additional-resources {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.1) 0%, rgba(184, 134, 11, 0.1) 100%);
+            border-radius: 18px;
+            padding: 40px;
+            color: var(--text-light);
+            margin-top: 40px;
+            position: relative;
+            z-index: 1;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .additional-resources::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(184, 134, 11, 0.05) 0%, transparent 50%);
+            background-size: cover;
+        }
+
+        .additional-resources h3 {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            color: var(--accent-color);
+            text-shadow: 0 0 20px rgba(212, 175, 55, 0.3);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .resource-category {
+            background: rgba(26, 26, 26, 0.8);
+            padding: 25px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .resource-category:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border-color: rgba(212, 175, 55, 0.4);
+        }
+
+        .resource-category h4 {
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--light-gold);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .resource-category ul {
+            list-style-type: none;
+        }
+
+        .resource-category li {
+            padding: 10px 0;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+            position: relative;
+            padding-left: 30px;
+            transition: all 0.3s;
+            color: var(--text-light);
+        }
+
+        .resource-category li:hover {
+            padding-left: 35px;
+            color: var(--accent-color);
+        }
+
+        .resource-category li:before {
+            content: "✨";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+            transition: transform 0.3s;
+        }
+
+        .resource-category li:hover:before {
+            transform: translateX(5px) scale(1.2);
+        }
+
+        .download-all-btn {
+            display: block;
+            width: 250px;
+            margin: 40px auto 0;
+            padding: 18px 30px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: #000;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            border: 1px solid rgba(255, 215, 0, 0.3);
+        }
+
+        .download-all-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.4);
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+            color: #000;
+        }
+
+        /* Windows-style PDF viewer simulation */
+        .window-preview {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90%;
+            height: 85%;
+            background: linear-gradient(145deg, #1a1a1a 0%, #222222 100%);
+            border-radius: 10px;
+            box-shadow:
+                0 20px 60px rgba(0, 0, 0, 0.5),
+                0 0 0 1px rgba(212, 175, 55, 0.3);
+            z-index: 1000;
+            overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.5);
+        }
+
+        .window-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: #000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+        }
+
+        .window-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .window-controls {
+            display: flex;
+            gap: 10px;
+        }
+
+        .window-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(0, 0, 0, 0.2);
+            color: #000;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            border: 1px solid rgba(0, 0, 0, 0.3);
+        }
+
+        .window-btn:hover {
+            background: rgba(0, 0, 0, 0.4);
+        }
+
+        .window-body {
+            height: calc(100% - 60px);
+            padding: 0;
+        }
+
+        .window-iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Decorative elements */
+        .gold-border {
+            position: absolute;
+            pointer-events: none;
+        }
+
+        .gold-border-top {
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        .gold-border-bottom {
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-color), transparent);
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(26, 26, 26, 0.8);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, var(--accent-color) 0%, var(--primary-color) 100%);
+        }
+
+        @media (max-width: 992px) {
+            .textbooks-container {
+                padding: 25px;
+            }
+
+            .header h1 {
+                font-size: 2.3rem;
+            }
+
+            .textbooks-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .pdf-link {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+
+            .pdf-actions {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .pdf-info {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 576px) {
+            body {
+                padding: 10px;
+            }
+
+            .textbooks-container {
+                padding: 20px;
+            }
+
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .header p {
+                font-size: 1.1rem;
+            }
+
+            .textbook-card {
+                padding: 20px;
+            }
+
+            .textbook-card h3 {
+                font-size: 1.5rem;
+            }
+
+            .pdf-actions {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .pdf-open-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="textbooks-container">
+        <div class="gold-border gold-border-top"></div>
+        <div class="gold-border gold-border-bottom"></div>
+
+        <div class="header">
+            <a href="timetable.html" class="back-btn">
+                <i class="fas fa-arrow-left"></i>
+                Back to Schedule
+            </a>
+            <h1><i class="fas fa-book-open"></i> Course Textbooks & Resources</h1>
+            <p>Access all your course materials, textbooks, and PDF resources. Click "Open PDF" to view in a new browser
+                window.</p>
+        </div>
+
+        <div class="textbooks-grid">
+            <!-- DCIT 201 - Programming 1 -->
+            <div class="textbook-card">
+                <div class="course-icon">
+                    <i class="fas fa-code"></i>
+                </div>
+                <h3>DCIT 201 - Programming 1</h3>
+                <div class="textbook-info">
+                    <p><strong>Primary Textbook:</strong> "Introduction to Programming Using Python" by Y. Daniel Liang
+                    </p>
+                    <p><strong>Reference Books:</strong></p>
+                    <ul>
+                        <li>"Python Crash Course" by Eric Matthes</li>
+                        <li>"Automate the Boring Stuff with Python" by Al Sweigart</li>
+                        <li>"Think Python" by Allen B. Downey</li>
+                    </ul>
+                </div>
+
+                <div class="pdf-section">
+                    <h4><i class="fas fa-file-pdf"></i> Course Materials (PDF)</h4>
+                    <div class="pdf-links">
+                        <div class="pdf-link">
+                            <div class="pdf-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="pdf-details">
+                                <div class="pdf-title">Core Java</div>
+                                <div class="pdf-info">
+                                    <span class="pdf-size">8.2 MB</span>
+                                    <span class="pdf-pages"><i class="fas fa-file-alt"></i> 1,198 pages</span>
+                                    <span>Chapter 1-8</span>
+                                </div>
+                            </div>
+                            <div class="pdf-actions">
+                                <a href="201.pdf" target="_blank" class="pdf-open-btn">
+                                    <i class="fas fa-external-link-alt"></i> Open PDF
+                                </a>
+                                <button class="pdf-action-btn" onclick="downloadPDF('201.pdf')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DCIT 211 - Database Fundamentals -->
+            <div class="textbook-card">
+                <div class="course-icon">
+                    <i class="fas fa-database"></i>
+                </div>
+                <h3>DCIT 211 - Database Fundamentals</h3>
+                <div class="textbook-info">
+                    <p><strong>Primary Textbook:</strong> "Fundamentals of Database Systems" by Ramez Elmasri and
+                        Shamkant B. Navathe</p>
+                    <p><strong>Reference Books:</strong></p>
+                    <ul>
+                        <li>"Database System Concepts" by Abraham Silberschatz</li>
+                        <li>"SQL in 10 Minutes" by Ben Forta</li>
+                        <li>"Learning SQL" by Alan Beaulieu</li>
+                    </ul>
+                </div>
+
+                <div class="pdf-section">
+                    <h4><i class="fas fa-file-pdf"></i> Course Materials (PDF)</h4>
+                    <div class="pdf-links">
+                        <div class="pdf-link">
+                            <div class="pdf-icon">
+                                <i class="fas fa-file-pdf"></i>
+                            </div>
+                            <div class="pdf-details">
+                                <div class="pdf-title">Database Design Principles</div>
+                                <div class="pdf-info">
+                                    <span class="pdf-size">12.5 MB</span>
+                                    <span class="pdf-pages"><i class="fas fa-file-alt"></i> 450 pages</span>
+                                    <span>Complete Guide</span>
+                                </div>
+                            </div>
+                            <div class="pdf-actions">
+                                <a href="211.pdf" target="_blank" class="pdf-open-btn">
+                                    <i class="fas fa-external-link-alt"></i> Open PDF
+                                </a>
+                                <button class="pdf-action-btn" onclick="downloadPDF('211.pdf')">
+                                    <i class="fas fa-download"></i>
+                                </button>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DCIT 203 - Digital & Logic Systems Design -->
+        <div class="textbook-card">
+            <div class="course-icon">
+                <i class="fas fa-microchip"></i>
+            </div>
+            <h3>DCIT 203 - Digital & Logic Systems Design</h3>
+            <div class="textbook-info">
+                <p><strong>Primary Textbook:</strong> "Digital Design and Computer Architecture" by David Harris and
+                    Sarah Harris</p>
+                <p><strong>Reference Books:</strong></p>
+                <ul>
+                    <li>"Digital Fundamentals" by Thomas L. Floyd</li>
+                    <li>"Logic and Computer Design Fundamentals" by M. Morris Mano</li>
+                    <li>"Computer Organization and Design" by David A. Patterson</li>
+                </ul>
+            </div>
+
+            <div class="pdf-section">
+                <h4><i class="fas fa-file-pdf"></i> Course Materials (PDF)</h4>
+                <div class="pdf-links">
+                    <div class="pdf-link">
+                        <div class="pdf-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="pdf-details">
+                            <div class="pdf-title">Digital Logic Circuits</div>
+                            <div class="pdf-info">
+                                <span class="pdf-size">9.3 MB</span>
+                                <span class="pdf-pages"><i class="fas fa-file-alt"></i> 380 pages</span>
+                                <span>With Circuit Diagrams</span>
+                            </div>
+                        </div>
+                        <div class="pdf-actions">
+                            <a href="203.pdf" target="_blank" class="pdf-open-btn">
+                                <i class="fas fa-external-link-alt"></i> Open PDF
+                            </a>
+                            <button class="pdf-action-btn" onclick="downloadPDF('203.pdf')">
+                                <i class="fas fa-download"></i>
+                            </button>
+                        </div>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- DCIT 209 - E-Business Architecture -->
+    <div class="textbook-card">
+        <div class="course-icon">
+            <i class="fas fa-shopping-cart"></i>
+        </div>
+        <h3>DCIT 209 - E-Business Architecture</h3>
+        <div class="textbook-info">
+            <p><strong>Primary Textbook:</strong> "E-Business and E-Commerce Management" by Dave Chaffey</p>
+            <p><strong>Reference Books:</strong></p>
+            <ul>
+                <li>"Electronic Commerce" by Gary P. Schneider</li>
+                <li>"Business Model Generation" by Alexander Osterwalder</li>
+                <li>"The Lean Startup" by Eric Ries</li>
+            </ul>
+        </div>
+
+        <div class="pdf-section">
+            <h4><i class="fas fa-file-pdf"></i> Course Materials (PDF)</h4>
+            <div class="pdf-links">
+                <div class="pdf-link">
+                    <div class="pdf-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="pdf-details">
+                        <div class="pdf-title">E-Business Models & Strategies</div>
+                        <div class="pdf-info">
+                            <span class="pdf-size">7.9 MB</span>
+                            <span class="pdf-pages"><i class="fas fa-file-alt"></i> 310 pages</span>
+                            <span>Case Studies Included</span>
+                        </div>
+                    </div>
+                    <div class="pdf-actions">
+                        <a href="209.pdf" target="_blank" class="pdf-open-btn">
+                            <i class="fas fa-external-link-alt"></i> Open PDF
+                        </a>
+                        <button class="pdf-action-btn" onclick="downloadPDF('209.pdf')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- DCIT 207 - Computer Org & Architecture -->
+    <div class="textbook-card">
+        <div class="course-icon">
+            <i class="fas fa-desktop"></i>
+        </div>
+        <h3>DCIT 207 - Computer Org & Architecture</h3>
+        <div class="textbook-info">
+            <p><strong>Primary Textbook:</strong> "Computer Organization and Design" by David A. Patterson and
+                John L. Hennessy</p>
+            <p><strong>Reference Books:</strong></p>
+            <ul>
+                <li>"Computer Architecture: A Quantitative Approach" by John L. Hennessy</li>
+                <li>"Structured Computer Organization" by Andrew S. Tanenbaum</li>
+                <li>"Principles of Computer Architecture" by Miles Murdocca</li>
+            </ul>
+        </div>
+
+        <div class="pdf-section">
+            <h4><i class="fas fa-file-pdf"></i> Course Materials (PDF)</h4>
+            <div class="pdf-links">
+                <div class="pdf-link">
+                    <div class="pdf-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="pdf-details">
+                        <div class="pdf-title">Computer Organization Guide</div>
+                        <div class="pdf-info">
+                            <span class="pdf-size">11.4 MB</span>
+                            <span class="pdf-pages"><i class="fas fa-file-alt"></i> 420 pages</span>
+                            <span>Complete Reference</span>
+                        </div>
+                    </div>
+                    <div class="pdf-actions">
+                        <a href="207.pdf" target="_blank" class="pdf-open-btn">
+                            <i class="fas fa-external-link-alt"></i> Open PDF
+                        </a>
+                        <button class="pdf-action-btn" onclick="downloadPDF('207.pdf')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    </div>
+
+    <!-- CBAS 210 - Academic Writing -->
+    <div class="textbook-card">
+        <div class="course-icon">
+            <i class="fas fa-pen-fancy"></i>
+        </div>
+        <h3>CBAS 210 - Academic Writing</h3>
+        <div class="textbook-info">
+            <p><strong>Primary Textbook:</strong> "They Say/I Say: The Moves That Matter in Academic Writing" by
+                Gerald Graff and Cathy Birkenstein</p>
+            <p><strong>Reference Books:</strong></p>
+            <ul>
+                <li>"The Craft of Research" by Wayne C. Booth</li>
+                <li>"A Manual for Writers of Research Papers" by Kate L. Turabian</li>
+                <li>"Writing for Computer Science" by Justin Zobel</li>
+            </ul>
+        </div>
+
+        <div class="pdf-section">
+            <h4><i class="fas fa-file-pdf"></i> Course Materials (PDF)</h4>
+            <div class="pdf-links">
+                <div class="pdf-link">
+                    <div class="pdf-icon">
+                        <i class="fas fa-file-pdf"></i>
+                    </div>
+                    <div class="pdf-details">
+                        <div class="pdf-title">Academic Writing Guide</div>
+                        <div class="pdf-info">
+                            <span class="pdf-size">5.6 MB</span>
+                            <span class="pdf-pages"><i class="fas fa-file-alt"></i> 220 pages</span>
+                            <span>APA/MLA Formatting</span>
+                        </div>
+                    </div>
+                    <div class="pdf-actions">
+                        <a href="210.pdf" target="_blank" class="pdf-open-btn">
+                            <i class="fas fa-external-link-alt"></i> Open PDF
+                        </a>
+                        <button class="pdf-action-btn" onclick="downloadPDF('210.pdf')">
+                            <i class="fas fa-download"></i>
+                        </button>
+                    </div>
+                </div>
+
+
+            </div>
+        </div>
+    </div>
+    </div>
+    </div>
+
+    <!-- Windows-style PDF viewer (optional) -->
+    <div class="window-preview" id="windowPreview">
+        <div class="window-header">
+            <div class="window-title">
+                <i class="fas fa-file-pdf"></i>
+                <span id="windowTitle">PDF Viewer</span>
+            </div>
+            <div class="window-controls">
+                <button class="window-btn" onclick="minimizeWindow()">
+                    <i class="fas fa-window-minimize"></i>
+                </button>
+                <button class="window-btn" onclick="maximizeWindow()">
+                    <i class="fas fa-window-maximize"></i>
+                </button>
+                <button class="window-btn" onclick="closeWindow()" style="background: rgba(0,0,0,0.4);">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+        <div class="window-body">
+            <iframe class="window-iframe" id="windowIframe" src="" frameborder="0"></iframe>
+        </div>
+    </div>
+
+    <div class="additional-resources">
+        <h3><i class="fas fa-graduation-cap"></i> Additional Study Resources</h3>
+        <div class="resources-grid">
+            <div class="resource-category">
+                <h4><i class="fas fa-laptop-code"></i> Online Learning Platforms</h4>
+                <ul>
+                    <li>Coursera - Computer Science Specializations</li>
+                    <li>edX - University-level CS courses</li>
+                    <li>Udemy - Practical programming courses</li>
+                    <li>Khan Academy - Foundational concepts</li>
+                </ul>
+            </div>
+            <div class="resource-category">
+                <h4><i class="fas fa-code"></i> Practice & Coding Platforms</h4>
+                <ul>
+                    <li>LeetCode - Algorithm practice</li>
+                    <li>HackerRank - Coding challenges</li>
+                    <li>CodeSignal - Technical interview prep</li>
+                    <li>FreeCodeCamp - Web development</li>
+                </ul>
+            </div>
+            <div class="resource-category">
+                <h4><i class="fas fa-book-reader"></i> Academic Resources</h4>
+                <ul>
+                    <li>Google Scholar - Academic papers</li>
+                    <li>IEEE Xplore - Technical literature</li>
+                    <li>ACM Digital Library - Computing research</li>
+                    <li>ResearchGate - Academic collaboration</li>
+                </ul>
+            </div>
+        </div>
+
+        <button class="download-all-btn" onclick="downloadAllResources()">
+            <i class="fas fa-download"></i> Download All Resources (ZIP)
+        </button>
+    </div>
+    </div>
+
+    <script>
+        // Open PDF in new tab/window (primary method)
+        function openPDFinNewTab(pdfUrl, pdfTitle) {
+            const windowFeatures = 'width=' + screen.width + ',height=' + screen.height + ',fullscreen=yes';
+            window.open(pdfUrl, '_blank', windowFeatures);
+            showNotification(`Opening "${pdfTitle}" in new window`);
+        }
+
+        function openPDFinSameWindow(pdfUrl, pdfTitle) {
+            window.open(pdfUrl, '_self');
+        }
+
+        function downloadPDF(pdfUrl, filename) {
+            const link = document.createElement('a');
+            link.href = pdfUrl;
+            link.download = filename;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showNotification(`Downloading "${filename}"`);
+        }
+
+        function openPDFinWindow(pdfUrl, pdfTitle) {
+            const windowPreview = document.getElementById('windowPreview');
+            const windowIframe = document.getElementById('windowIframe');
+            const windowTitle = document.getElementById('windowTitle');
+
+            windowIframe.src = pdfUrl;
+            windowTitle.textContent = pdfTitle;
+            windowPreview.style.display = 'block';
+            windowPreview.style.zIndex = '1000';
+        }
+
+        function closeWindow() {
+            const windowPreview = document.getElementById('windowPreview');
+            const windowIframe = document.getElementById('windowIframe');
+            windowIframe.src = '';
+            windowPreview.style.display = 'none';
+        }
+
+        function minimizeWindow() {
+            const windowPreview = document.getElementById('windowPreview');
+            windowPreview.style.display = 'none';
+            showNotification('Window minimized');
+        }
+
+        function maximizeWindow() {
+            const windowPreview = document.getElementById('windowPreview');
+            if (windowPreview.style.width === '100%' && windowPreview.style.height === '100%') {
+                windowPreview.style.width = '90%';
+                windowPreview.style.height = '85%';
+                windowPreview.style.top = '50%';
+                windowPreview.style.left = '50%';
+                windowPreview.style.transform = 'translate(-50%, -50%)';
+            } else {
+                windowPreview.style.width = '100%';
+                windowPreview.style.height = '100%';
+                windowPreview.style.top = '0';
+                windowPreview.style.left = '0';
+                windowPreview.style.transform = 'none';
+                windowPreview.style.borderRadius = '0';
+            }
+        }
+
+        function showNotification(message) {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+                color: #000;
+                padding: 15px 25px;
+                border-radius: 10px;
+                box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
+                z-index: 1001;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                animation: slideIn 0.3s ease;
+                border: 1px solid rgba(255, 215, 0, 0.3);
+            `;
+
+            notification.innerHTML = `
+                <i class="fas fa-info-circle"></i>
+                <span>${message}</span>
+            `;
+
+            document.body.appendChild(notification);
+
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 3000);
+
+            if (!document.querySelector('#notification-styles')) {
+                const style = document.createElement('style');
+                style.id = 'notification-styles';
+                style.textContent = `
+                    @keyframes slideIn {
+                        from { transform: translateX(100%); opacity: 0; }
+                        to { transform: translateX(0); opacity: 1; }
+                    }
+                    @keyframes slideOut {
+                        from { transform: translateX(0); opacity: 1; }
+                        to { transform: translateX(100%); opacity: 0; }
+                    }
+                `;
+                document.head.appendChild(style);
+            }
+        }
+
+        function downloadAllResources() {
+            const pdfList = [
+                'Python Programming Fundamentals.pdf',
+                'Python Practice Exercises.pdf',
+                'Database Design Principles.pdf',
+                'SQL Complete Reference Guide.pdf',
+                'Digital Logic Circuits.pdf',
+                'Boolean Algebra & Karnaugh Maps.pdf',
+                'E-Business Models & Strategies.pdf',
+                'Digital Marketing for E-Business.pdf',
+                'Computer Organization Guide.pdf',
+                'CPU Architecture & Design.pdf',
+                'Academic Writing Guide.pdf',
+                'Research Paper Writing.pdf'
+            ];
+
+            const content = `Course Resources Package
+========================
+
+This ZIP file contains:
+${pdfList.map(pdf => `• ${pdf}`).join('\n')}
+
+Total: 12 PDF files
+
+Extract this ZIP file to access all course materials.
+
+Note: For actual PDF downloads, click on individual download buttons.
+
+Generated: ${new Date().toLocaleDateString()}`;
+
+            const blob = new Blob([content], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'course-resources-package.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            window.URL.revokeObjectURL(url);
+
+            showNotification('Resource list downloaded. Replace URLs with actual PDFs.');
+        }
+
+        document.addEventListener('keydown', function (event) {
+            if (event.key === 'Escape') {
+                const windowPreview = document.getElementById('windowPreview');
+                if (windowPreview.style.display === 'block') {
+                    closeWindow();
+                }
+            }
+        });
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const links = document.querySelectorAll('a[href^="http"]');
+            links.forEach(link => {
+                if (!link.hasAttribute('target')) {
+                    link.setAttribute('target', '_blank');
+                }
+            });
+
+            const downloadButtons = document.querySelectorAll('.pdf-action-btn');
+            downloadButtons.forEach(button => {
+                button.setAttribute('title', 'Download PDF');
+            });
+        });
+    </script>
+</body>
+
+</html>

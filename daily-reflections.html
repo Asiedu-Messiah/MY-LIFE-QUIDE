@@ -1,0 +1,2517 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily Reflections - My Life Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --dawn: #FFEEDD;
+            --morning: #FFF9C4;
+            --noon: #E3F2FD;
+            --evening: #F3E5F5;
+            --night: #E8EAF6;
+
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #ff6b6b;
+            --accent-light: #ff9e9e;
+            --peace: #4ecdc4;
+            --hope: #a5d6a7;
+            --faith: #b39ddb;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 20px;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.05rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-peace {
+            background: var(--peace);
+        }
+
+        .btn-hope {
+            background: var(--hope);
+            color: var(--dark);
+        }
+
+        .btn-faith {
+            background: var(--faith);
+            color: var(--dark);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* ===== HEADER ===== */
+        .reflections-header {
+            background: linear-gradient(135deg, rgba(74, 111, 165, 0.95), rgba(22, 96, 136, 0.95)),
+                url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .reflections-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .reflections-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.3);
+            font-weight: 800;
+        }
+
+        .reflections-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .today-date {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            padding: 20px;
+            border-radius: 15px;
+            display: inline-block;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== DAILY FOCUS ===== */
+        .daily-focus {
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .focus-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .focus-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .focus-header h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        .focus-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 30px;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        .focus-content {
+            padding: 50px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+        }
+
+        @media (max-width: 992px) {
+            .focus-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .bible-verse-card {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+            border-left: 5px solid var(--primary);
+        }
+
+        .verse-of-day {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .verse-reference {
+            font-weight: 600;
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .verse-actions {
+            margin-top: 30px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .reflection-prompt {
+            background: linear-gradient(135deg, var(--dawn), var(--morning));
+            border-radius: 15px;
+            padding: 40px;
+        }
+
+        .prompt-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .prompt-text {
+            font-size: 1.3rem;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            color: var(--dark);
+        }
+
+        .prompt-questions {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .question-item {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        .question-item::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        /* ===== TIME-BASED REFLECTIONS ===== */
+        .time-reflections {
+            background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+        }
+
+        .time-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .time-tab {
+            padding: 18px 35px;
+            background: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: var(--shadow-light);
+        }
+
+        .time-tab.active {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .time-content {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .time-content.active {
+            display: block;
+        }
+
+        .time-content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 992px) {
+            .time-content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .reflection-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .reflection-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .card-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+        }
+
+        .card-title {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .card-content {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .scripture-box {
+            background: linear-gradient(135deg, #fff8e1, #ffecb3);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #ffb300;
+        }
+
+        .prayer-box {
+            background: linear-gradient(135deg, #e8f5e9, #c8e6c9);
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #4caf50;
+        }
+
+        .action-items {
+            background: linear-gradient(135deg, #e3f2fd, #bbdefb);
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 25px;
+        }
+
+        .action-title {
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== JOURNAL SECTION ===== */
+        .journal-section {
+            background: white;
+        }
+
+        .journal-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .journal-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .journal-header h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .journal-form {
+            padding: 50px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 12px;
+            font-weight: 600;
+            color: var(--secondary);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            line-height: 1.7;
+            transition: var(--transition);
+            resize: vertical;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+
+        textarea.form-control {
+            min-height: 200px;
+        }
+
+        .mood-selector {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .mood-btn {
+            padding: 12px 25px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .mood-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .mood-btn:hover:not(.active) {
+            background: #d1d9e0;
+        }
+
+        .form-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        /* ===== REFLECTION HISTORY ===== */
+        .reflection-history {
+            background: linear-gradient(135deg, #f9f9f9, #f0f0f0);
+        }
+
+        .history-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            background: white;
+            border: 2px solid var(--light-gray);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        .history-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 35px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            border-left: 5px solid;
+            position: relative;
+        }
+
+        .history-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .history-card.dawn {
+            border-left-color: #FFB74D;
+        }
+
+        .history-card.morning {
+            border-left-color: #FFD54F;
+        }
+
+        .history-card.noon {
+            border-left-color: #4FC3F7;
+        }
+
+        .history-card.evening {
+            border-left-color: #BA68C8;
+        }
+
+        .history-card.night {
+            border-left-color: #7986CB;
+        }
+
+        .history-date {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .history-mood {
+            position: absolute;
+            top: 35px;
+            right: 35px;
+            font-size: 1.5rem;
+        }
+
+        .history-content {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 25px;
+            max-height: 200px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .history-content.expanded {
+            max-height: none;
+        }
+
+        .read-more {
+            background: linear-gradient(to top, white, rgba(255, 255, 255, 0.9));
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 30px 0 10px;
+            text-align: center;
+            cursor: pointer;
+            color: var(--primary);
+            font-weight: 600;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* ===== GROWTH TRACKER ===== */
+        .growth-tracker {
+            background: white;
+        }
+
+        .tracker-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .tracker-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            margin: 0 auto 20px;
+        }
+
+        .stat-card-value {
+            font-size: 2.8rem;
+            font-weight: 800;
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        .stat-card-label {
+            color: var(--gray);
+            font-size: 1.1rem;
+        }
+
+        .progress-chart {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-top: 50px;
+        }
+
+        .chart-title {
+            text-align: center;
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+        }
+
+        .chart-container {
+            height: 300px;
+            position: relative;
+        }
+
+        /* ===== FOOTER ===== */
+        .reflections-footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* ===== MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: var(--border-radius);
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+            background: var(--light-gray);
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .reflections-title {
+                font-size: 3.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .history-grid {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .reflections-title {
+                font-size: 2.5rem;
+            }
+
+            .reflections-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .time-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .time-tab {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .focus-stats {
+                gap: 20px;
+            }
+
+            .stat-value {
+                font-size: 2rem;
+            }
+
+            .back-btn {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .reflections-title {
+                font-size: 2rem;
+            }
+
+            .focus-content {
+                padding: 30px;
+            }
+
+            .journal-form {
+                padding: 30px;
+            }
+
+            .history-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--secondary), #0d4a6b);
+        }
+
+        /* ===== STREAK ANIMATION ===== */
+        .streak-flame {
+            display: inline-block;
+            animation: flame 1.5s infinite alternate;
+        }
+
+        @keyframes flame {
+            0% {
+                transform: scale(1);
+                color: #FF9800;
+            }
+
+            100% {
+                transform: scale(1.2);
+                color: #FF5722;
+            }
+        }
+
+        /* ===== QUOTE CARDS ===== */
+        .quote-card {
+            background: linear-gradient(135deg, var(--faith), #9575CD);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            font-size: 8rem;
+            opacity: 0.2;
+            font-family: Georgia, serif;
+        }
+
+        .quote-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            line-height: 1.7;
+            position: relative;
+            z-index: 1;
+        }
+
+        .quote-author {
+            margin-top: 20px;
+            font-weight: 600;
+            text-align: right;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== HEADER ===== -->
+    <section class="reflections-header">
+        <div class="container">
+            <a href="index.html" class="btn back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Main
+            </a>
+            <div class="header-content">
+                <h1 class="reflections-title">Daily Reflections</h1>
+                <p class="reflections-subtitle">"Let the morning bring me word of your unfailing love, for I have put my
+                    trust in you. Show me the way I should go, for to you I entrust my life." - Psalm 143:8</p>
+                <div class="today-date" id="todayDate">
+                    <!-- Date will be inserted by JavaScript -->
+                </div>
+                <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; opacity: 0.9;">
+                    Begin each day with intentional reflection, prayer, and Scripture. Track your spiritual growth and
+                    document your journey with God.
+                </p>
+                <button class="btn btn-accent" onclick="startTodaysReflection()">
+                    <i class="fas fa-pen-alt"></i> Start Today's Reflection
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== DAILY FOCUS ===== -->
+    <section class="daily-focus">
+        <div class="container">
+            <h2 class="section-title">Today's Spiritual Focus</h2>
+
+            <div class="focus-container fade-in">
+                <div class="focus-header">
+                    <h2>Daily Devotional & Reflection</h2>
+                    <p style="opacity: 0.9; font-size: 1.2rem;">Your personalized guide for today's spiritual journey
+                    </p>
+
+                    <div class="focus-stats">
+                        <div class="stat-item">
+                            <div class="stat-value" id="currentStreak">0</div>
+                            <div class="stat-label">Day Streak</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="reflectionCount">0</div>
+                            <div class="stat-label">Total Reflections</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="weeklyAverage">0</div>
+                            <div class="stat-label">Weekly Average</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="focus-content">
+                    <div class="bible-verse-card">
+                        <div class="verse-of-day" id="verseOfDay">
+                            "Come to me, all you who are weary and burdened, and I will give you rest."
+                        </div>
+                        <div class="verse-reference" id="verseReference">- Matthew 11:28</div>
+
+                        <div class="verse-actions">
+                            <button class="btn btn-secondary" onclick="saveVerse()">
+                                <i class="far fa-bookmark"></i> Save Verse
+                            </button>
+                            <button class="btn" style="background: var(--light-gray); color: var(--dark);"
+                                onclick="shareVerse()">
+                                <i class="fas fa-share"></i> Share
+                            </button>
+                            <button class="btn btn-peace" onclick="getNewVerse()">
+                                <i class="fas fa-redo"></i> New Verse
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="reflection-prompt">
+                        <div class="prompt-title">
+                            <i class="fas fa-lightbulb"></i> Today's Reflection Prompt
+                        </div>
+                        <div class="prompt-text" id="dailyPrompt">
+                            What area of your life needs more of God's peace today? How can you actively surrender that
+                            area to Him throughout your day?
+                        </div>
+
+                        <div class="prompt-questions">
+                            <div class="question-item">What am I grateful for today?</div>
+                            <div class="question-item">What challenges am I currently facing?</div>
+                            <div class="question-item">How have I experienced God's presence recently?</div>
+                            <div class="question-item">What is one thing I can do today to grow spiritually?</div>
+                        </div>
+
+                        <button class="btn btn-accent" style="margin-top: 25px;" onclick="scrollToJournal()">
+                            <i class="fas fa-pen-fancy"></i> Write Reflection
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== TIME-BASED REFLECTIONS ===== -->
+    <section class="time-reflections">
+        <div class="container">
+            <h2 class="section-title">Time-Based Reflections</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--gray); font-size: 1.2rem;">
+                Connect with God throughout your day with these guided reflections for different times.
+            </p>
+
+            <div class="time-tabs">
+                <button class="time-tab active" data-time="dawn" onclick="showTimeReflection('dawn')">
+                    <i class="fas fa-sunrise"></i> Dawn (5-7 AM)
+                </button>
+                <button class="time-tab" data-time="morning" onclick="showTimeReflection('morning')">
+                    <i class="fas fa-sun"></i> Morning (7-11 AM)
+                </button>
+                <button class="time-tab" data-time="noon" onclick="showTimeReflection('noon')">
+                    <i class="fas fa-cloud-sun"></i> Midday (11 AM-2 PM)
+                </button>
+                <button class="time-tab" data-time="evening" onclick="showTimeReflection('evening')">
+                    <i class="fas fa-sunset"></i> Evening (5-8 PM)
+                </button>
+                <button class="time-tab" data-time="night" onclick="showTimeReflection('night')">
+                    <i class="fas fa-moon"></i> Night (8-11 PM)
+                </button>
+            </div>
+
+            <!-- Dawn Reflection -->
+            <div class="time-content active" id="dawnReflection">
+                <div class="time-content-grid">
+                    <div class="reflection-card">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #FFB74D, #FF9800);">
+                                <i class="fas fa-sunrise"></i>
+                            </div>
+                            <h3 class="card-title">Dawn Reflection: New Beginnings</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>As the sun rises, remember that God's mercies are new every morning. This is a fresh
+                                start, a new opportunity to walk with Him.</p>
+
+                            <div class="scripture-box">
+                                <strong><i class="fas fa-bible"></i> Scripture Focus:</strong><br>
+                                "The steadfast love of the LORD never ceases; his mercies never come to an end; they are
+                                new every morning; great is your faithfulness." - Lamentations 3:22-23
+                            </div>
+
+                            <p>Begin your day with gratitude. Before checking your phone or starting tasks, take five
+                                minutes to thank God for three specific things.</p>
+
+                            <div class="prayer-box">
+                                <strong><i class="fas fa-pray"></i> Morning Prayer:</strong><br>
+                                "Lord, thank you for this new day. As the sun rises, fill me with your light. Guide my
+                                thoughts, words, and actions today. Help me to see opportunities to serve You and
+                                others."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reflection-card">
+                        <div class="action-items">
+                            <div class="action-title">
+                                <i class="fas fa-tasks"></i> Dawn Action Items
+                            </div>
+                            <div class="question-item">Spend 5 minutes in silence before speaking</div>
+                            <div class="question-item">Read one chapter of Proverbs (today's date)</div>
+                            <div class="question-item">Set one spiritual intention for the day</div>
+                            <div class="question-item">Pray for your family members by name</div>
+                        </div>
+
+                        <div class="quote-card">
+                            <div class="quote-text">
+                                "Each morning we are born again. What we do today matters most."
+                            </div>
+                            <div class="quote-author">- Buddha</div>
+                        </div>
+
+                        <button class="btn" style="background: #FFB74D; color: white; width: 100%; margin-top: 20px;"
+                            onclick="markTimeCompleted('dawn')">
+                            <i class="far fa-check-circle"></i> Mark Dawn Reflection Complete
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Morning Reflection -->
+            <div class="time-content" id="morningReflection">
+                <div class="time-content-grid">
+                    <div class="reflection-card">
+                        <div class="card-header">
+                            <div class="card-icon" style="background: linear-gradient(135deg, #FFD54F, #FFC107);">
+                                <i class="fas fa-sun"></i>
+                            </div>
+                            <h3 class="card-title">Morning Reflection: Purpose & Focus</h3>
+                        </div>
+                        <div class="card-content">
+                            <p>The morning hours set the tone for your entire day. This is the time to align your plans
+                                with God's purposes for you.</p>
+
+                            <div class="scripture-box">
+                                <strong><i class="fas fa-bible"></i> Scripture Focus:</strong><br>
+                                "This is the day that the LORD has made; let us rejoice and be glad in it." - Psalm
+                                118:24
+                            </div>
+
+                            <p>Review your schedule for the day. As you look at each commitment, ask: "How can I honor
+                                God in this?"</p>
+
+                            <div class="prayer-box">
+                                <strong><i class="fas fa-pray"></i> Morning Prayer:</strong><br>
+                                "Father, I offer this day to You. Help me to work with excellence, speak with kindness,
+                                and serve with love. When challenges come, remind me of Your presence and strength."
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reflection-card">
+                        <div class="action-items">
+                            <div class="action-title">
+                                <i class="fas fa-tasks"></i> Morning Action Items
+                            </div>
+                            <div class="question-item">Review today's schedule with prayer</div>
+                            <div class="question-item">Send an encouraging text to someone</div>
+                            <div class="question-item">Listen to worship music during your commute</div>
+                            <div class="question-item">Memorize one Bible verse for the day</div>
+                        </div>
+
+                        <button class="btn" style="background: #FFD54F; color: white; width: 100%; margin-top: 20px;"
+                            onclick="markTimeCompleted('morning')">
+                            <i class="far fa-check-circle"></i> Mark Morning Reflection Complete
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Add Noon, Evening, Night reflections similarly -->
+
+        </div>
+    </section>
+
+    <!-- ===== JOURNAL SECTION ===== -->
+    <section class="journal-section" id="journalSection">
+        <div class="container">
+            <div class="journal-container fade-in">
+                <div class="journal-header">
+                    <h2>Today's Reflection Journal</h2>
+                    <p style="opacity: 0.9; font-size: 1.2rem;">Document your thoughts, prayers, and insights</p>
+                </div>
+
+                <form class="journal-form" id="reflectionForm">
+                    <div class="form-group">
+                        <label for="reflectionTitle">
+                            <i class="fas fa-heading"></i> Reflection Title
+                        </label>
+                        <input type="text" id="reflectionTitle" class="form-control"
+                            placeholder="e.g., Finding Peace in Busyness" value="Reflection for Today">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <i class="fas fa-smile"></i> How are you feeling today?
+                        </label>
+                        <div class="mood-selector">
+                            <button type="button" class="mood-btn active" data-mood="peaceful">
+                                <i class="fas fa-peace"></i> Peaceful
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="grateful">
+                                <i class="fas fa-gratitude"></i> Grateful
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="anxious">
+                                <i class="fas fa-wind"></i> Anxious
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="joyful">
+                                <i class="fas fa-laugh-beam"></i> Joyful
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="weary">
+                                <i class="fas fa-tired"></i> Weary
+                            </button>
+                            <button type="button" class="mood-btn" data-mood="hopeful">
+                                <i class="fas fa-dove"></i> Hopeful
+                            </button>
+                        </div>
+                        <input type="hidden" id="selectedMood" value="peaceful">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="gratitudeEntry">
+                            <i class="fas fa-heart"></i> Today I'm Thankful For...
+                        </label>
+                        <textarea id="gratitudeEntry" class="form-control"
+                            placeholder="List 3-5 things you're grateful for today. Big or small, everything counts!"
+                            rows="3"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="scriptureReflection">
+                            <i class="fas fa-bible"></i> Scripture Reflection
+                        </label>
+                        <textarea id="scriptureReflection" class="form-control"
+                            placeholder="What Bible verse spoke to you today? What did you learn from it?"
+                            rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="prayerEntry">
+                            <i class="fas fa-pray"></i> Today's Prayers
+                        </label>
+                        <textarea id="prayerEntry" class="form-control"
+                            placeholder="Write your prayers, concerns, and praises here..." rows="5"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="lessonsEntry">
+                            <i class="fas fa-lightbulb"></i> Lessons & Insights
+                        </label>
+                        <textarea id="lessonsEntry" class="form-control"
+                            placeholder="What did God teach you today? What insights did you gain?" rows="4"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="tomorrowFocus">
+                            <i class="fas fa-arrow-right"></i> Focus for Tomorrow
+                        </label>
+                        <textarea id="tomorrowFocus" class="form-control"
+                            placeholder="What will you focus on tomorrow? Set one spiritual goal." rows="3"></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="saveAsDraft()">
+                            <i class="fas fa-save"></i> Save as Draft
+                        </button>
+                        <button type="submit" class="btn btn-accent">
+                            <i class="fas fa-cloud-upload-alt"></i> Save Today's Reflection
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== REFLECTION HISTORY ===== -->
+    <section class="reflection-history">
+        <div class="container">
+            <h2 class="section-title">Reflection History</h2>
+
+            <div class="history-filters">
+                <button class="filter-btn active" data-filter="all" onclick="filterReflections('all')">
+                    All Reflections
+                </button>
+                <button class="filter-btn" data-filter="week" onclick="filterReflections('week')">
+                    This Week
+                </button>
+                <button class="filter-btn" data-filter="month" onclick="filterReflections('month')">
+                    This Month
+                </button>
+                <button class="filter-btn" data-filter="favorites" onclick="filterReflections('favorites')">
+                    <i class="fas fa-star"></i> Favorites
+                </button>
+            </div>
+
+            <div class="history-grid" id="reflectionsHistory">
+                <!-- Reflections will be loaded dynamically -->
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <button class="btn btn-secondary" onclick="exportReflections()">
+                    <i class="fas fa-download"></i> Export All Reflections
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== GROWTH TRACKER ===== -->
+    <section class="growth-tracker">
+        <div class="container">
+            <h2 class="section-title">Spiritual Growth Tracker</h2>
+
+            <div class="tracker-container">
+                <div class="tracker-stats">
+                    <div class="stat-card fade-in">
+                        <div class="stat-card-icon"
+                            style="background: linear-gradient(135deg, var(--primary), var(--secondary));">
+                            <i class="fas fa-fire streak-flame"></i>
+                        </div>
+                        <div class="stat-card-value" id="streakCount">0</div>
+                        <div class="stat-card-label">Current Streak</div>
+                    </div>
+
+                    <div class="stat-card fade-in">
+                        <div class="stat-card-icon" style="background: linear-gradient(135deg, var(--peace), #26a69a);">
+                            <i class="fas fa-calendar-check"></i>
+                        </div>
+                        <div class="stat-card-value" id="monthlyReflections">0</div>
+                        <div class="stat-card-label">This Month</div>
+                    </div>
+
+                    <div class="stat-card fade-in">
+                        <div class="stat-card-icon" style="background: linear-gradient(135deg, var(--hope), #8bc34a);">
+                            <i class="fas fa-book-open"></i>
+                        </div>
+                        <div class="stat-card-value" id="scripturesRecorded">0</div>
+                        <div class="stat-card-label">Scriptures Recorded</div>
+                    </div>
+
+                    <div class="stat-card fade-in">
+                        <div class="stat-card-icon" style="background: linear-gradient(135deg, var(--faith), #9575CD);">
+                            <i class="fas fa-pray"></i>
+                        </div>
+                        <div class="stat-card-value" id="prayersRecorded">0</div>
+                        <div class="stat-card-label">Prayers Documented</div>
+                    </div>
+                </div>
+
+                <div class="progress-chart fade-in">
+                    <h3 class="chart-title">Monthly Consistency</h3>
+                    <div class="chart-container" id="consistencyChart">
+                        <!-- Chart will be generated by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="reflections-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Reflection Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Daily Devotional Guides</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Prayer Journal Templates</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Scripture Reading Plans</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Reflection Prompts Archive</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Back to Main Page</a></li>
+                        <li><a href="prayer-request.html"><i class="fas fa-chevron-right"></i> Prayer Requests</a></li>
+                        <li><a href="story-of-encouragement.html"><i class="fas fa-chevron-right"></i> Stories of
+                                Encouragement</a>
+                        </li>
+                        <li><a href="quotes.html"><i class="fas fa-chevron-right"></i> Encouraging Quotes</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <p style="color: #aaa; margin-bottom: 20px;">Join our community of believers growing together
+                        through daily reflection and prayer.</p>
+
+                </div>
+
+                <div class="footer-column">
+                    <h4>Daily Reminders</h4>
+                    <p style="color: #aaa; margin-bottom: 20px;">Set up daily reminders for your reflection time to
+                        build consistent spiritual habits.</p>
+                    <button class="btn btn-accent" onclick="setupReminder()">
+                        <i class="fas fa-bell"></i> Set Daily Reminder
+                    </button>
+                </div>
+            </div>
+
+            <div class="copyright">
+                &copy; Daily Reflections - My Life Journey. All rights reserved. | "Your word is a lamp to my feet
+                and a light to my path." - Psalm 119:105
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== REFLECTION DETAIL MODAL ===== -->
+    <div class="modal" id="reflectionDetailModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeDetailModal()">&times;</span>
+            <div id="modalContent">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let reflections = JSON.parse(localStorage.getItem('dailyReflections')) || [];
+        let savedVerses = JSON.parse(localStorage.getItem('savedVerses')) || [];
+        let completedTimes = JSON.parse(localStorage.getItem('completedTimes')) || {};
+        let currentMood = 'peaceful';
+        let currentFilter = 'all';
+        let verseIndex = 0;
+
+        // ===== BIBLE VERSES =====
+        const bibleVerses = [
+            {
+                verse: "Come to me, all you who are weary and burdened, and I will give you rest.",
+                reference: "Matthew 11:28"
+            },
+            {
+                verse: "Trust in the LORD with all your heart and lean not on your own understanding; in all your ways submit to him, and he will make your paths straight.",
+                reference: "Proverbs 3:5-6"
+            },
+            {
+                verse: "I can do all things through Christ who strengthens me.",
+                reference: "Philippians 4:13"
+            },
+            {
+                verse: "The LORD is my shepherd, I lack nothing.",
+                reference: "Psalm 23:1"
+            },
+            {
+                verse: "Be still, and know that I am God.",
+                reference: "Psalm 46:10"
+            },
+            {
+                verse: "Do not be anxious about anything, but in every situation, by prayer and petition, with thanksgiving, present your requests to God.",
+                reference: "Philippians 4:6"
+            }
+        ];
+
+        // ===== REFLECTION PROMPTS =====
+        const reflectionPrompts = [
+            "What area of your life needs more of God's peace today? How can you actively surrender that area to Him throughout your day?",
+            "Think about a recent challenge. How did God provide for you in that situation? What did you learn about His character?",
+            "Who in your life needs encouragement today? How can you be a blessing to them?",
+            "What habit or thought pattern do you need God's help to change? Write a prayer asking for transformation.",
+            "Reflect on God's faithfulness in your life. List three specific times He has provided for you.",
+            "What is distracting you from focusing on God today? How can you create space for Him in your schedule?"
+        ];
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function () {
+            // Set today's date
+            updateTodayDate();
+
+            // Initialize verse of the day
+            setVerseOfTheDay();
+
+            // Initialize reflection prompt
+            setDailyPrompt();
+
+            // Initialize mood buttons
+            initMoodButtons();
+
+            // Load reflection history
+            loadReflectionHistory();
+
+            // Update statistics
+            updateStatistics();
+
+            // Initialize time reflection tabs
+            initTimeTabs();
+
+            // Set up form submission
+            setupFormSubmission();
+
+            // Check for existing today's reflection
+            checkForTodaysReflection();
+
+            // Initialize chart
+            initializeChart();
+
+            // Check time-based reflections
+            checkTimeReflections();
+        });
+
+        // ===== DATE FUNCTIONS =====
+        function updateTodayDate() {
+            const today = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const dateString = today.toLocaleDateString('en-US', options);
+            document.getElementById('todayDate').textContent = dateString;
+
+            // Update form date
+            const todayFormatted = today.toISOString().split('T')[0];
+            if (!document.getElementById('reflectionDate')) {
+                const dateInput = document.createElement('input');
+                dateInput.type = 'hidden';
+                dateInput.id = 'reflectionDate';
+                dateInput.value = todayFormatted;
+                document.getElementById('reflectionForm').appendChild(dateInput);
+            }
+        }
+
+        // ===== VERSE FUNCTIONS =====
+        function setVerseOfTheDay() {
+            // Use the day of the year to determine which verse to show
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            verseIndex = dayOfYear % bibleVerses.length;
+
+            const verse = bibleVerses[verseIndex];
+            document.getElementById('verseOfDay').textContent = `"${verse.verse}"`;
+            document.getElementById('verseReference').textContent = `- ${verse.reference}`;
+        }
+
+        function getNewVerse() {
+            verseIndex = (verseIndex + 1) % bibleVerses.length;
+            const verse = bibleVerses[verseIndex];
+            document.getElementById('verseOfDay').textContent = `"${verse.verse}"`;
+            document.getElementById('verseReference').textContent = `- ${verse.reference}`;
+            showNotification('New verse loaded!', 'success');
+        }
+
+        function saveVerse() {
+            const verse = {
+                verse: document.getElementById('verseOfDay').textContent.replace(/"/g, ''),
+                reference: document.getElementById('verseReference').textContent.replace('- ', ''),
+                date: new Date().toISOString()
+            };
+
+            savedVerses.push(verse);
+            localStorage.setItem('savedVerses', JSON.stringify(savedVerses));
+            showNotification('Verse saved to your collection!', 'success');
+        }
+
+        function shareVerse() {
+            const verse = document.getElementById('verseOfDay').textContent;
+            const reference = document.getElementById('verseReference').textContent;
+            const shareText = `${verse}\n${reference}\n\nShared from My Daily Reflections`;
+
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Bible Verse of the Day',
+                    text: shareText
+                });
+            } else {
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showNotification('Verse copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        // ===== PROMPT FUNCTIONS =====
+        function setDailyPrompt() {
+            const today = new Date();
+            const dayOfMonth = today.getDate();
+            const promptIndex = (dayOfMonth - 1) % reflectionPrompts.length;
+            document.getElementById('dailyPrompt').textContent = reflectionPrompts[promptIndex];
+        }
+
+        // ===== MOOD SELECTION =====
+        function initMoodButtons() {
+            const moodButtons = document.querySelectorAll('.mood-btn');
+            moodButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Remove active class from all buttons
+                    moodButtons.forEach(btn => btn.classList.remove('active'));
+
+                    // Add active class to clicked button
+                    this.classList.add('active');
+
+                    // Update current mood
+                    currentMood = this.getAttribute('data-mood');
+                    document.getElementById('selectedMood').value = currentMood;
+                });
+            });
+        }
+
+        // ===== FORM HANDLING =====
+        function setupFormSubmission() {
+            document.getElementById('reflectionForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                saveReflection();
+            });
+        }
+
+        function saveReflection() {
+            const today = new Date().toISOString().split('T')[0];
+
+            // Check if reflection already exists for today
+            const existingIndex = reflections.findIndex(r => r.date.split('T')[0] === today);
+
+            const reflection = {
+                id: existingIndex >= 0 ? reflections[existingIndex].id : Date.now(),
+                title: document.getElementById('reflectionTitle').value,
+                date: new Date().toISOString(),
+                mood: currentMood,
+                gratitude: document.getElementById('gratitudeEntry').value,
+                scripture: document.getElementById('scriptureReflection').value,
+                prayers: document.getElementById('prayerEntry').value,
+                lessons: document.getElementById('lessonsEntry').value,
+                tomorrowFocus: document.getElementById('tomorrowFocus').value,
+                favorite: false
+            };
+
+            if (existingIndex >= 0) {
+                // Update existing reflection
+                reflections[existingIndex] = reflection;
+                showNotification('Today\'s reflection updated!', 'success');
+            } else {
+                // Add new reflection
+                reflections.unshift(reflection);
+                showNotification('Reflection saved successfully!', 'success');
+            }
+
+            // Save to localStorage
+            localStorage.setItem('dailyReflections', JSON.stringify(reflections));
+
+            // Update statistics
+            updateStatistics();
+
+            // Reload history
+            loadReflectionHistory();
+
+            // Clear draft
+            localStorage.removeItem('reflectionDraft');
+
+            // Optional: Scroll to history section
+            document.querySelector('.reflection-history').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function saveAsDraft() {
+            const draft = {
+                title: document.getElementById('reflectionTitle').value,
+                mood: currentMood,
+                gratitude: document.getElementById('gratitudeEntry').value,
+                scripture: document.getElementById('scriptureReflection').value,
+                prayers: document.getElementById('prayerEntry').value,
+                lessons: document.getElementById('lessonsEntry').value,
+                tomorrowFocus: document.getElementById('tomorrowFocus').value,
+                timestamp: new Date().toISOString()
+            };
+
+            localStorage.setItem('reflectionDraft', JSON.stringify(draft));
+            showNotification('Draft saved!', 'success');
+        }
+
+        function loadDraft() {
+            const draft = JSON.parse(localStorage.getItem('reflectionDraft'));
+            if (draft) {
+                document.getElementById('reflectionTitle').value = draft.title;
+                document.getElementById('gratitudeEntry').value = draft.gratitude;
+                document.getElementById('scriptureReflection').value = draft.scripture;
+                document.getElementById('prayerEntry').value = draft.prayers;
+                document.getElementById('lessonsEntry').value = draft.lessons;
+                document.getElementById('tomorrowFocus').value = draft.tomorrowFocus;
+
+                // Set mood
+                const moodButtons = document.querySelectorAll('.mood-btn');
+                moodButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    if (btn.getAttribute('data-mood') === draft.mood) {
+                        btn.classList.add('active');
+                        currentMood = draft.mood;
+                        document.getElementById('selectedMood').value = draft.mood;
+                    }
+                });
+
+                showNotification('Draft loaded!', 'success');
+            }
+        }
+
+        // ===== REFLECTION HISTORY =====
+        function loadReflectionHistory() {
+            const container = document.getElementById('reflectionsHistory');
+            container.innerHTML = '';
+
+            let filteredReflections = reflections;
+
+            // Apply filter
+            const today = new Date();
+            switch (currentFilter) {
+                case 'week':
+                    const weekAgo = new Date(today);
+                    weekAgo.setDate(weekAgo.getDate() - 7);
+                    filteredReflections = reflections.filter(r => new Date(r.date) >= weekAgo);
+                    break;
+                case 'month':
+                    const monthAgo = new Date(today);
+                    monthAgo.setMonth(monthAgo.getMonth() - 1);
+                    filteredReflections = reflections.filter(r => new Date(r.date) >= monthAgo);
+                    break;
+                case 'favorites':
+                    filteredReflections = reflections.filter(r => r.favorite);
+                    break;
+            }
+
+            if (filteredReflections.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow-light);">
+                        <i class="fas fa-book-open" style="font-size: 3.5rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666; margin-bottom: 15px;">No reflections found</h3>
+                        <p style="color: #888; max-width: 500px; margin: 0 auto;">
+                            ${currentFilter === 'favorites' ? 'You haven\'t marked any reflections as favorites yet.' : 'Start your reflection journey today!'}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            filteredReflections.forEach(reflection => {
+                const reflectionDate = new Date(reflection.date);
+                const dateString = reflectionDate.toLocaleDateString('en-US', {
+                    weekday: 'short',
+                    month: 'short',
+                    day: 'numeric',
+                    year: 'numeric'
+                });
+
+                const timeString = reflectionDate.toLocaleTimeString('en-US', {
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+
+                // Determine time of day for border color
+                const hour = reflectionDate.getHours();
+                let timeClass = 'noon';
+                if (hour >= 5 && hour < 7) timeClass = 'dawn';
+                else if (hour >= 7 && hour < 11) timeClass = 'morning';
+                else if (hour >= 11 && hour < 14) timeClass = 'noon';
+                else if (hour >= 17 && hour < 20) timeClass = 'evening';
+                else if (hour >= 20 || hour < 5) timeClass = 'night';
+
+                // Get mood icon
+                const moodIcons = {
+                    peaceful: 'fas fa-peace',
+                    grateful: 'fas fa-gratitude',
+                    anxious: 'fas fa-wind',
+                    joyful: 'fas fa-laugh-beam',
+                    weary: 'fas fa-tired',
+                    hopeful: 'fas fa-dove'
+                };
+
+                const reflectionElement = document.createElement('div');
+                reflectionElement.className = `history-card ${timeClass} fade-in`;
+                reflectionElement.innerHTML = `
+                    <div class="history-date">
+                        <i class="far fa-calendar"></i> ${dateString} at ${timeString}
+                    </div>
+                    <div class="history-mood">
+                        <i class="${moodIcons[reflection.mood] || 'fas fa-smile'}"></i>
+                    </div>
+                    <h3 style="margin-bottom: 15px; color: var(--secondary);">${reflection.title}</h3>
+                    <div class="history-content">
+                        ${reflection.gratitude ? `<p><strong>Gratitude:</strong> ${truncateText(reflection.gratitude, 100)}</p>` : ''}
+                        ${reflection.scripture ? `<p><strong>Scripture:</strong> ${truncateText(reflection.scripture, 100)}</p>` : ''}
+                        ${reflection.lessons ? `<p><strong>Insights:</strong> ${truncateText(reflection.lessons, 100)}</p>` : ''}
+                        <div class="read-more" onclick="toggleReadMore(this)">Read more...</div>
+                    </div>
+                    <div class="history-content expanded" style="display: none;">
+                        ${reflection.gratitude ? `<p><strong>Gratitude:</strong> ${reflection.gratitude}</p>` : ''}
+                        ${reflection.scripture ? `<p><strong>Scripture Reflection:</strong> ${reflection.scripture}</p>` : ''}
+                        ${reflection.prayers ? `<p><strong>Prayers:</strong> ${reflection.prayers}</p>` : ''}
+                        ${reflection.lessons ? `<p><strong>Lessons & Insights:</strong> ${reflection.lessons}</p>` : ''}
+                        ${reflection.tomorrowFocus ? `<p><strong>Tomorrow's Focus:</strong> ${reflection.tomorrowFocus}</p>` : ''}
+                        <div class="read-more" onclick="toggleReadMore(this)">Show less</div>
+                    </div>
+                    <div class="history-actions">
+                        <button class="btn btn-secondary" style="padding: 8px 15px; font-size: 0.9rem;" onclick="viewReflectionDetail(${reflection.id})">
+                            <i class="fas fa-expand"></i> View Full
+                        </button>
+                        <button class="btn ${reflection.favorite ? 'btn-accent' : ''}" style="padding: 8px 15px; font-size: 0.9rem;" onclick="toggleFavorite(${reflection.id})">
+                            <i class="${reflection.favorite ? 'fas' : 'far'} fa-star"></i> Favorite
+                        </button>
+                    </div>
+                `;
+                container.appendChild(reflectionElement);
+            });
+        }
+
+        function truncateText(text, maxLength) {
+            if (text.length <= maxLength) return text;
+            return text.substring(0, maxLength) + '...';
+        }
+
+        function toggleReadMore(button) {
+            const card = button.closest('.history-card');
+            const regularContent = card.querySelector('.history-content:not(.expanded)');
+            const expandedContent = card.querySelector('.history-content.expanded');
+
+            if (regularContent.style.display !== 'none') {
+                regularContent.style.display = 'none';
+                expandedContent.style.display = 'block';
+            } else {
+                regularContent.style.display = 'block';
+                expandedContent.style.display = 'none';
+            }
+        }
+
+        function filterReflections(filter) {
+            currentFilter = filter;
+
+            // Update active button
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-filter') === filter) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Reload reflections
+            loadReflectionHistory();
+        }
+
+        function viewReflectionDetail(id) {
+            const reflection = reflections.find(r => r.id === id);
+            if (!reflection) return;
+
+            const reflectionDate = new Date(reflection.date);
+            const dateString = reflectionDate.toLocaleDateString('en-US', {
+                weekday: 'long',
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric'
+            });
+            const timeString = reflectionDate.toLocaleTimeString('en-US', {
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+
+            const moodLabels = {
+                peaceful: 'Peaceful',
+                grateful: 'Grateful',
+                anxious: 'Anxious',
+                joyful: 'Joyful',
+                weary: 'Weary',
+                hopeful: 'Hopeful'
+            };
+
+            const modalContent = document.getElementById('modalContent');
+            modalContent.innerHTML = `
+                <h2 style="color: var(--secondary); margin-bottom: 10px;">${reflection.title}</h2>
+                <div style="color: var(--gray); margin-bottom: 30px;">
+                    <i class="far fa-calendar"></i> ${dateString} at ${timeString} | 
+                    <i class="fas fa-smile"></i> ${moodLabels[reflection.mood] || reflection.mood}
+                </div>
+                
+                ${reflection.gratitude ? `
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-heart"></i> Gratitude</h3>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; line-height: 1.7;">${reflection.gratitude.replace(/\n/g, '<br>')}</div>
+                    </div>
+                ` : ''}
+                
+                ${reflection.scripture ? `
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-bible"></i> Scripture Reflection</h3>
+                        <div style="background: #fff8e1; padding: 20px; border-radius: 10px; line-height: 1.7; border-left: 4px solid #ffb300;">${reflection.scripture.replace(/\n/g, '<br>')}</div>
+                    </div>
+                ` : ''}
+                
+                ${reflection.prayers ? `
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-pray"></i> Prayers</h3>
+                        <div style="background: #e8f5e9; padding: 20px; border-radius: 10px; line-height: 1.7; border-left: 4px solid #4caf50;">${reflection.prayers.replace(/\n/g, '<br>')}</div>
+                    </div>
+                ` : ''}
+                
+                ${reflection.lessons ? `
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-lightbulb"></i> Lessons & Insights</h3>
+                        <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; line-height: 1.7; border-left: 4px solid #2196f3;">${reflection.lessons.replace(/\n/g, '<br>')}</div>
+                    </div>
+                ` : ''}
+                
+                ${reflection.tomorrowFocus ? `
+                    <div style="margin-bottom: 25px;">
+                        <h3 style="color: var(--primary); margin-bottom: 10px;"><i class="fas fa-arrow-right"></i> Tomorrow's Focus</h3>
+                        <div style="background: #f3e5f5; padding: 20px; border-radius: 10px; line-height: 1.7; border-left: 4px solid #9c27b0;">${reflection.tomorrowFocus.replace(/\n/g, '<br>')}</div>
+                    </div>
+                ` : ''}
+                
+                <div style="margin-top: 40px; display: flex; gap: 15px;">
+                    <button class="btn btn-secondary" onclick="editReflection(${reflection.id})">
+                        <i class="fas fa-edit"></i> Edit
+                    </button>
+                    <button class="btn ${reflection.favorite ? 'btn-accent' : ''}" onclick="toggleFavorite(${reflection.id})">
+                        <i class="${reflection.favorite ? 'fas' : 'far'} fa-star"></i> ${reflection.favorite ? 'Unfavorite' : 'Favorite'}
+                    </button>
+                    <button class="btn" style="background: var(--light-gray); color: var(--dark);" onclick="deleteReflection(${reflection.id})">
+                        <i class="fas fa-trash"></i> Delete
+                    </button>
+                </div>
+            `;
+
+            document.getElementById('reflectionDetailModal').style.display = 'flex';
+        }
+
+        function closeDetailModal() {
+            document.getElementById('reflectionDetailModal').style.display = 'none';
+        }
+
+        function editReflection(id) {
+            const reflection = reflections.find(r => r.id === id);
+            if (!reflection) return;
+
+            // Populate form with reflection data
+            document.getElementById('reflectionTitle').value = reflection.title;
+            document.getElementById('gratitudeEntry').value = reflection.gratitude;
+            document.getElementById('scriptureReflection').value = reflection.scripture;
+            document.getElementById('prayerEntry').value = reflection.prayers;
+            document.getElementById('lessonsEntry').value = reflection.lessons;
+            document.getElementById('tomorrowFocus').value = reflection.tomorrowFocus;
+
+            // Set mood
+            const moodButtons = document.querySelectorAll('.mood-btn');
+            moodButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('data-mood') === reflection.mood) {
+                    btn.classList.add('active');
+                    currentMood = reflection.mood;
+                    document.getElementById('selectedMood').value = reflection.mood;
+                }
+            });
+
+            // Scroll to form
+            document.getElementById('journalSection').scrollIntoView({ behavior: 'smooth' });
+
+            // Close modal
+            closeDetailModal();
+
+            showNotification('Reflection loaded for editing', 'success');
+        }
+
+        function toggleFavorite(id) {
+            const reflectionIndex = reflections.findIndex(r => r.id === id);
+            if (reflectionIndex >= 0) {
+                reflections[reflectionIndex].favorite = !reflections[reflectionIndex].favorite;
+                localStorage.setItem('dailyReflections', JSON.stringify(reflections));
+                loadReflectionHistory();
+
+                // Update modal if open
+                if (document.getElementById('reflectionDetailModal').style.display === 'flex') {
+                    viewReflectionDetail(id);
+                }
+
+                showNotification(reflections[reflectionIndex].favorite ? 'Added to favorites!' : 'Removed from favorites', 'success');
+            }
+        }
+
+        function deleteReflection(id) {
+            if (confirm('Are you sure you want to delete this reflection? This action cannot be undone.')) {
+                reflections = reflections.filter(r => r.id !== id);
+                localStorage.setItem('dailyReflections', JSON.stringify(reflections));
+                loadReflectionHistory();
+                updateStatistics();
+                closeDetailModal();
+                showNotification('Reflection deleted', 'info');
+            }
+        }
+
+        // ===== STATISTICS =====
+        function updateStatistics() {
+            // Calculate streak
+            let streak = 0;
+            const today = new Date();
+            today.setHours(0, 0, 0, 0);
+
+            for (let i = 0; i < reflections.length; i++) {
+                const reflectionDate = new Date(reflections[i].date);
+                reflectionDate.setHours(0, 0, 0, 0);
+
+                const diffDays = Math.floor((today - reflectionDate) / (1000 * 60 * 60 * 24));
+
+                if (diffDays === i) {
+                    streak++;
+                } else {
+                    break;
+                }
+            }
+
+            // Update streak display
+            document.getElementById('currentStreak').textContent = streak;
+            document.getElementById('streakCount').textContent = streak;
+
+            // Update reflection count
+            document.getElementById('reflectionCount').textContent = reflections.length;
+
+            // Calculate monthly reflections
+            const thisMonth = new Date().getMonth();
+            const thisYear = new Date().getFullYear();
+            const monthlyReflections = reflections.filter(r => {
+                const date = new Date(r.date);
+                return date.getMonth() === thisMonth && date.getFullYear() === thisYear;
+            }).length;
+            document.getElementById('monthlyReflections').textContent = monthlyReflections;
+
+            // Calculate weekly average
+            const last30Days = new Date();
+            last30Days.setDate(last30Days.getDate() - 30);
+            const recentReflections = reflections.filter(r => new Date(r.date) >= last30Days).length;
+            const weeklyAverage = Math.round((recentReflections / 30) * 7);
+            document.getElementById('weeklyAverage').textContent = weeklyAverage;
+
+            // Calculate scriptures recorded
+            const scripturesRecorded = reflections.filter(r => r.scripture && r.scripture.trim() !== '').length;
+            document.getElementById('scripturesRecorded').textContent = scripturesRecorded;
+
+            // Calculate prayers recorded
+            const prayersRecorded = reflections.filter(r => r.prayers && r.prayers.trim() !== '').length;
+            document.getElementById('prayersRecorded').textContent = prayersRecorded;
+        }
+
+        // ===== CHART FUNCTIONS =====
+        function initializeChart() {
+            // Create a simple bar chart for monthly consistency
+            const container = document.getElementById('consistencyChart');
+            const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+            const currentMonth = new Date().getMonth();
+
+            // Get last 6 months
+            const months = [];
+            const data = [];
+
+            for (let i = 5; i >= 0; i--) {
+                const monthIndex = (currentMonth - i + 12) % 12;
+                months.push(monthNames[monthIndex]);
+
+                // Count reflections for this month
+                const monthReflections = reflections.filter(r => {
+                    const date = new Date(r.date);
+                    return date.getMonth() === monthIndex && date.getFullYear() === new Date().getFullYear();
+                }).length;
+
+                data.push(monthReflections);
+            }
+
+            // Create chart HTML
+            const maxReflections = Math.max(...data, 1);
+            const chartHeight = 250;
+
+            let chartHTML = '<div style="display: flex; align-items: flex-end; height: 100%; gap: 20px; padding: 0 20px;">';
+
+            data.forEach((value, index) => {
+                const barHeight = (value / maxReflections) * chartHeight;
+                const color = value > 0 ?
+                    `linear-gradient(to top, var(--primary), var(--secondary))` :
+                    '#e9ecef';
+
+                chartHTML += `
+                    <div style="flex: 1; text-align: center;">
+                        <div style="height: ${barHeight}px; background: ${color}; border-radius: 5px 5px 0 0; position: relative;">
+                            <div style="position: absolute; top: -25px; left: 0; right: 0; font-weight: 600; color: var(--secondary);">${value}</div>
+                        </div>
+                        <div style="margin-top: 10px; font-weight: 600; color: var(--gray);">${months[index]}</div>
+                    </div>
+                `;
+            });
+
+            chartHTML += '</div>';
+            container.innerHTML = chartHTML;
+        }
+
+        // ===== TIME-BASED REFLECTIONS =====
+        function initTimeTabs() {
+            // Set active tab based on current time
+            const hour = new Date().getHours();
+            let activeTab = 'noon';
+
+            if (hour >= 5 && hour < 7) activeTab = 'dawn';
+            else if (hour >= 7 && hour < 11) activeTab = 'morning';
+            else if (hour >= 11 && hour < 14) activeTab = 'noon';
+            else if (hour >= 17 && hour < 20) activeTab = 'evening';
+            else if (hour >= 20 || hour < 5) activeTab = 'night';
+
+            showTimeReflection(activeTab);
+        }
+
+        function showTimeReflection(time) {
+            // Update active tab
+            document.querySelectorAll('.time-tab').forEach(tab => {
+                tab.classList.remove('active');
+                if (tab.getAttribute('data-time') === time) {
+                    tab.classList.add('active');
+                }
+            });
+
+            // Show corresponding content
+            document.querySelectorAll('.time-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${time}Reflection`).classList.add('active');
+        }
+
+        function markTimeCompleted(time) {
+            const today = new Date().toISOString().split('T')[0];
+            if (!completedTimes[today]) {
+                completedTimes[today] = [];
+            }
+
+            if (!completedTimes[today].includes(time)) {
+                completedTimes[today].push(time);
+                localStorage.setItem('completedTimes', JSON.stringify(completedTimes));
+                showNotification(`${time.charAt(0).toUpperCase() + time.slice(1)} reflection completed!`, 'success');
+            }
+        }
+
+        function checkTimeReflections() {
+            const today = new Date().toISOString().split('T')[0];
+            const completed = completedTimes[today] || [];
+
+            // Update UI to show completed reflections
+            completed.forEach(time => {
+                const tab = document.querySelector(`.time-tab[data-time="${time}"]`);
+                if (tab) {
+                    const icon = document.createElement('i');
+                    icon.className = 'fas fa-check-circle';
+                    icon.style.marginLeft = '10px';
+                    icon.style.color = '#4CAF50';
+                    tab.appendChild(icon);
+                }
+            });
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function startTodaysReflection() {
+            document.getElementById('journalSection').scrollIntoView({ behavior: 'smooth' });
+
+            // Check for draft
+            const draft = localStorage.getItem('reflectionDraft');
+            if (draft && confirm('You have a saved draft. Would you like to load it?')) {
+                loadDraft();
+            }
+        }
+
+        function scrollToJournal() {
+            document.getElementById('journalSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function checkForTodaysReflection() {
+            const today = new Date().toISOString().split('T')[0];
+            const todaysReflection = reflections.find(r => r.date.split('T')[0] === today);
+
+            if (todaysReflection) {
+                // Show message that today's reflection is already completed
+                const startBtn = document.querySelector('.btn-accent[onclick="startTodaysReflection()"]');
+                if (startBtn) {
+                    startBtn.innerHTML = '<i class="fas fa-check"></i> Today\'s Reflection Complete';
+                    startBtn.style.background = '#4CAF50';
+                    startBtn.onclick = function () {
+                        viewReflectionDetail(todaysReflection.id);
+                    };
+                }
+            }
+        }
+
+        function exportReflections() {
+            const dataStr = JSON.stringify(reflections, null, 2);
+            const dataBlob = new Blob([dataStr], { type: 'application/json' });
+            const url = URL.createObjectURL(dataBlob);
+
+            const link = document.createElement('a');
+            link.href = url;
+            link.download = `daily-reflections-${new Date().toISOString().split('T')[0]}.json`;
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+
+            showNotification('Reflections exported successfully!', 'success');
+        }
+
+        function setupReminder() {
+            if (Notification.permission === 'granted') {
+                showNotification('Daily reminders are already enabled!', 'success');
+            } else if (Notification.permission !== 'denied') {
+                Notification.requestPermission().then(permission => {
+                    if (permission === 'granted') {
+                        showNotification('Daily reminders enabled! You will receive a notification each day for your reflection time.', 'success');
+                    }
+                });
+            } else {
+                showNotification('Please enable notifications in your browser settings to get daily reminders.', 'info');
+            }
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: ${type === 'success' ? '#4CAF50' : type === 'error' ? '#F44336' : '#2196F3'};
+                color: white;
+                padding: 18px 30px;
+                border-radius: 15px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+                z-index: 9999;
+                animation: slideUp 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+                max-width: 400px;
+                font-weight: 600;
+                font-size: 1.05rem;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+
+            // Add fade out animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateY(0); }
+                    to { opacity: 0; transform: translateY(-20px); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // ===== ANIMATIONS =====
+        function initAnimations() {
+            // Add fade-in class to elements as they come into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '50px'
+            });
+
+            // Observe all elements with fade-in class
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Load draft if exists and no today's reflection
+            const today = new Date().toISOString().split('T')[0];
+            const todaysReflection = reflections.find(r => r.date.split('T')[0] === today);
+            const draft = localStorage.getItem('reflectionDraft');
+
+            if (draft && !todaysReflection) {
+                const loadDraftBtn = document.createElement('button');
+                loadDraftBtn.className = 'btn btn-hope';
+                loadDraftBtn.innerHTML = '<i class="fas fa-file-import"></i> Load Yesterday\'s Draft';
+                loadDraftBtn.style.marginLeft = '15px';
+                loadDraftBtn.onclick = loadDraft;
+
+                document.querySelector('.form-actions').appendChild(loadDraftBtn);
+            }
+        }
+
+        // ===== PRINT FUNCTIONALITY =====
+        function printReflection(id) {
+            const reflection = reflections.find(r => r.id === id);
+            if (!reflection) return;
+
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Daily Reflection - ${new Date(reflection.date).toLocaleDateString()}</title>
+                    <style>
+                        body { font-family: Georgia, serif; line-height: 1.8; padding: 40px; max-width: 800px; margin: 0 auto; }
+                        h1 { color: #166088; margin-bottom: 30px; border-bottom: 2px solid #4a6fa5; padding-bottom: 15px; }
+                        .meta { color: #666; margin-bottom: 30px; font-style: italic; }
+                        .section { margin-bottom: 30px; }
+                        .section-title { color: #4a6fa5; margin-bottom: 10px; font-weight: 600; }
+                        .content { background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 4px solid #4a6fa5; }
+                        @media print {
+                            body { padding: 0; }
+                            .no-print { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>${reflection.title}</h1>
+                    <div class="meta">${new Date(reflection.date).toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</div>
+                    
+                    ${reflection.gratitude ? `
+                        <div class="section">
+                            <div class="section-title">Gratitude</div>
+                            <div class="content">${reflection.gratitude.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    ` : ''}
+                    
+                    ${reflection.scripture ? `
+                        <div class="section">
+                            <div class="section-title">Scripture Reflection</div>
+                            <div class="content">${reflection.scripture.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    ` : ''}
+                    
+                    ${reflection.prayers ? `
+                        <div class="section">
+                            <div class="section-title">Prayers</div>
+                            <div class="content">${reflection.prayers.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    ` : ''}
+                    
+                    ${reflection.lessons ? `
+                        <div class="section">
+                            <div class="section-title">Lessons & Insights</div>
+                            <div class="content">${reflection.lessons.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    ` : ''}
+                    
+                    ${reflection.tomorrowFocus ? `
+                        <div class="section">
+                            <div class="section-title">Tomorrow's Focus</div>
+                            <div class="content">${reflection.tomorrowFocus.replace(/\n/g, '<br>')}</div>
+                        </div>
+                    ` : ''}
+                    
+                    <div class="no-print" style="margin-top: 50px; text-align: center;">
+                        <button onclick="window.print()" style="padding: 12px 25px; background: #4a6fa5; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: 600;">Print Reflection</button>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // Add print button to modal view
+        function addPrintButtonToModal(id) {
+            const modalActions = document.querySelector('#modalContent div:last-child');
+            if (modalActions) {
+                const printBtn = document.createElement('button');
+                printBtn.className = 'btn';
+                printBtn.innerHTML = '<i class="fas fa-print"></i> Print';
+                printBtn.style.background = '#6c757d';
+                printBtn.onclick = function () {
+                    printReflection(id);
+                };
+                modalActions.appendChild(printBtn);
+            }
+        }
+
+        // Modify viewReflectionDetail to include print button
+        const originalViewReflectionDetail = viewReflectionDetail;
+        viewReflectionDetail = function (id) {
+            originalViewReflectionDetail(id);
+            setTimeout(() => addPrintButtonToModal(id), 100);
+        };
+    </script>
+</body>
+
+</html>

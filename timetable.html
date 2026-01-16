@@ -1,0 +1,1512 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Golden Academic Timetable</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #fff;
+            background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 50%, #0c0c0c 100%);
+            min-height: 100vh;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Gold gradient overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Subtle gold particles */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image:
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 1px, transparent 1px),
+                radial-gradient(circle at 30% 40%, rgba(212, 175, 55, 0.04) 1px, transparent 1px),
+                radial-gradient(circle at 70% 60%, rgba(212, 175, 55, 0.03) 1px, transparent 1px);
+            background-size: 100px 100px, 150px 150px, 200px 200px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .timetable-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: linear-gradient(135deg,
+                    rgba(26, 26, 26, 0.9) 0%,
+                    rgba(18, 18, 18, 0.9) 100%);
+            border-radius: 20px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .timetable-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    #d4af37,
+                    #ffd700,
+                    #d4af37,
+                    transparent);
+        }
+
+        .timetable-header h1 {
+            font-size: 2.8em;
+            font-weight: 700;
+            margin-bottom: 10px;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 50%, #ffd700 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .timetable-header p {
+            font-size: 1.2em;
+            color: #c0c0c0;
+            font-weight: 400;
+            margin-bottom: 25px;
+        }
+
+        /* Navigation Buttons */
+        .nav-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .day-btn {
+            background: linear-gradient(135deg,
+                    rgba(26, 26, 26, 0.9) 0%,
+                    rgba(18, 18, 18, 0.9) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            color: #c0c0c0;
+            padding: 12px 25px;
+            border-radius: 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            min-width: 110px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .day-btn:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            color: #ffd700;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+        }
+
+        .day-btn.active {
+            background: linear-gradient(135deg,
+                    rgba(212, 175, 55, 0.2) 0%,
+                    rgba(255, 215, 0, 0.15) 100%);
+            border-color: #ffd700;
+            color: #ffd700;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        }
+
+        .day-btn.active::before {
+            content: '✦';
+            position: absolute;
+            top: 5px;
+            right: 8px;
+            color: #ffd700;
+            font-size: 0.8em;
+        }
+
+        /* Timetable Container */
+        .timetable-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: linear-gradient(135deg,
+                    rgba(26, 26, 26, 0.95) 0%,
+                    rgba(18, 18, 18, 0.95) 100%);
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.6);
+            position: relative;
+        }
+
+        .timetable-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    #d4af37,
+                    #ffd700,
+                    #d4af37);
+        }
+
+        /* Color Legend */
+        .subject-colors {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            padding: 25px;
+            background: rgba(15, 15, 15, 0.8);
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            flex-wrap: wrap;
+            backdrop-filter: blur(10px);
+        }
+
+        .color-legend {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 0.95em;
+            font-weight: 600;
+            color: #c0c0c0;
+            padding: 8px 15px;
+            border-radius: 10px;
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .color-dot {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .color-dot::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: inherit;
+            filter: brightness(1.2);
+        }
+
+        .color-dot[data-color="lecture"] {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+        }
+
+        .color-dot[data-color="deep-study"] {
+            background: linear-gradient(135deg, #d4af37, #b8860b);
+        }
+
+        .color-dot[data-color="light-study"] {
+            background: linear-gradient(135deg, #ffd700, #daa520);
+        }
+
+        .color-dot[data-color="programming"] {
+            background: linear-gradient(135deg, #ffd700 30%, #d4af37);
+        }
+
+        .color-dot[data-color="review"] {
+            background: linear-gradient(135deg, #daa520, #ffd700);
+        }
+
+        .color-dot[data-color="break"] {
+            background: linear-gradient(135deg, #8b7355, #a67c00);
+        }
+
+        /* Day Schedule */
+        .day-schedule {
+            display: none;
+            padding: 35px;
+            background: linear-gradient(135deg,
+                    rgba(22, 22, 22, 0.8) 0%,
+                    rgba(18, 18, 18, 0.8) 100%);
+        }
+
+        .day-schedule.active {
+            display: block;
+            animation: slideIn 0.5s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .day-title {
+            font-size: 2.2em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 15px;
+            position: relative;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .day-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    #ffd700,
+                    #d4af37,
+                    transparent);
+            border-radius: 2px;
+        }
+
+        /* Time Slots */
+        .time-slots-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .time-slot {
+            display: grid;
+            grid-template-columns: 160px 1fr 200px 1fr;
+            gap: 25px;
+            padding: 22px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg,
+                    rgba(30, 30, 30, 0.7) 0%,
+                    rgba(25, 25, 25, 0.7) 100%);
+            backdrop-filter: blur(10px);
+        }
+
+        .time-slot::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.1;
+            z-index: 0;
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+        }
+
+        .time-slot::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 5px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffd700, #d4af37);
+            opacity: 0.8;
+        }
+
+        .time-slot>div {
+            position: relative;
+            z-index: 1;
+        }
+
+        .time-slot:hover {
+            transform: translateY(-3px);
+            border-color: rgba(212, 175, 55, 0.4);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
+        }
+
+        /* Slot Type Variations */
+        .time-slot.lecture {
+            background: linear-gradient(135deg,
+                    rgba(212, 175, 55, 0.08) 0%,
+                    rgba(255, 215, 0, 0.05) 100%);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+        .time-slot.deep-study {
+            background: linear-gradient(135deg,
+                    rgba(184, 134, 11, 0.1) 0%,
+                    rgba(212, 175, 55, 0.07) 100%);
+            border-color: rgba(184, 134, 11, 0.25);
+        }
+
+        .time-slot.light-study {
+            background: linear-gradient(135deg,
+                    rgba(218, 165, 32, 0.08) 0%,
+                    rgba(255, 215, 0, 0.04) 100%);
+            border-color: rgba(218, 165, 32, 0.2);
+        }
+
+        .time-slot.programming {
+            background: linear-gradient(135deg,
+                    rgba(255, 215, 0, 0.1) 0%,
+                    rgba(212, 175, 55, 0.06) 100%);
+            border-color: rgba(255, 215, 0, 0.25);
+        }
+
+        .time-slot.review {
+            background: linear-gradient(135deg,
+                    rgba(218, 165, 32, 0.07) 0%,
+                    rgba(255, 215, 0, 0.03) 100%);
+            border-color: rgba(218, 165, 32, 0.18);
+        }
+
+        .time-slot.break {
+            background: linear-gradient(135deg,
+                    rgba(139, 115, 85, 0.08) 0%,
+                    rgba(166, 124, 0, 0.04) 100%);
+            border-color: rgba(139, 115, 85, 0.2);
+        }
+
+        .time {
+            font-weight: 700;
+            font-size: 1em;
+            color: #ffd700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .time::before {
+            content: '🕒';
+            font-size: 0.9em;
+        }
+
+        .activity {
+            font-weight: 600;
+            font-size: 1.15em;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .subject {
+            font-weight: 600;
+            color: #d4af37;
+            font-size: 1em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .subject::before {
+            content: '📘';
+            font-size: 0.9em;
+            opacity: 0.8;
+        }
+
+        .notes {
+            color: #c0c0c0;
+            font-size: 0.92em;
+            font-style: italic;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .notes::before {
+            content: '💡';
+            font-size: 0.9em;
+            opacity: 0.7;
+        }
+
+        /* Textbook Link Styles */
+        .textbook-link {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 30px;
+            padding: 14px 30px;
+            background: linear-gradient(135deg,
+                    rgba(212, 175, 55, 0.2) 0%,
+                    rgba(255, 215, 0, 0.15) 100%);
+            color: #ffd700;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .textbook-link:hover {
+            background: linear-gradient(135deg,
+                    rgba(212, 175, 55, 0.3) 0%,
+                    rgba(255, 215, 0, 0.25) 100%);
+            border-color: #ffd700;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.25);
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: linear-gradient(135deg,
+                    rgba(26, 26, 26, 0.9) 0%,
+                    rgba(18, 18, 18, 0.9) 100%);
+            padding: 45px;
+            margin-top: 40px;
+            border-top: 1px solid rgba(212, 175, 55, 0.2);
+            position: relative;
+        }
+
+        .tips-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg,
+                    transparent,
+                    #d4af37,
+                    #ffd700,
+                    #d4af37,
+                    transparent);
+        }
+
+        .tips-title {
+            font-size: 1.9em;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 40px;
+            background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .tip-category {
+            background: linear-gradient(135deg,
+                    rgba(30, 30, 30, 0.8) 0%,
+                    rgba(25, 25, 25, 0.8) 100%);
+            padding: 28px;
+            border-radius: 15px;
+            border: 1px solid rgba(212, 175, 55, 0.15);
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tip-category:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.3);
+            box-shadow: 0 15px 35px rgba(212, 175, 55, 0.15);
+        }
+
+        .tip-category::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(90deg, #ffd700, #d4af37);
+            opacity: 0.7;
+        }
+
+        .tip-category h4 {
+            font-size: 1.25em;
+            margin-bottom: 20px;
+            color: #ffd700;
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.2);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .tip-category h4::before {
+            content: '🎯';
+            font-size: 1em;
+        }
+
+        .tip-category p {
+            margin-bottom: 12px;
+            color: #e0e0e0;
+            line-height: 1.7;
+            padding-left: 5px;
+        }
+
+        .tip-category p strong {
+            color: #ffd700;
+            font-weight: 600;
+        }
+
+        .tip-category p:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .time-slot {
+                grid-template-columns: 140px 1fr 180px 1fr;
+                gap: 20px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 15px;
+            }
+
+            .timetable-header h1 {
+                font-size: 2.2em;
+            }
+
+            .timetable-header {
+                padding: 20px;
+            }
+
+            .time-slot {
+                grid-template-columns: 1fr;
+                gap: 12px;
+                text-align: center;
+                padding: 20px;
+            }
+
+            .nav-buttons {
+                gap: 10px;
+            }
+
+            .day-btn {
+                min-width: 90px;
+                padding: 10px 20px;
+                font-size: 0.95em;
+            }
+
+            .subject-colors {
+                gap: 15px;
+                padding: 20px;
+            }
+
+            .tips-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .day-schedule {
+                padding: 25px;
+            }
+
+            .day-title {
+                font-size: 1.8em;
+            }
+
+            .tips-section {
+                padding: 30px;
+            }
+
+            .tip-category {
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .timetable-header h1 {
+                font-size: 1.9em;
+            }
+
+            .textbook-link {
+                padding: 12px 25px;
+                font-size: 0.95em;
+            }
+
+            .day-title {
+                font-size: 1.6em;
+            }
+
+            .time-slot {
+                padding: 18px;
+                margin-bottom: 10px;
+            }
+
+            .tips-section {
+                padding: 25px 20px;
+            }
+
+            .tip-category {
+                padding: 20px;
+            }
+
+            .color-legend {
+                padding: 6px 12px;
+                font-size: 0.85em;
+            }
+
+            .color-dot {
+                width: 16px;
+                height: 16px;
+            }
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(20, 20, 20, 0.8);
+            border-radius: 5px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #d4af37, #ffd700);
+            border-radius: 5px;
+            border: 2px solid rgba(20, 20, 20, 0.8);
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+        }
+
+        /* Glowing effect for active elements */
+        .glow {
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+            }
+
+            to {
+                box-shadow: 0 0 30px rgba(212, 175, 55, 0.4),
+                    0 0 40px rgba(212, 175, 55, 0.1);
+            }
+        }
+
+        /* Gold accent elements */
+        .gold-accent {
+            background: linear-gradient(135deg, #ffd700, #d4af37);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 2px 10px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Status indicator */
+        .status-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 8px 15px;
+            background: rgba(30, 30, 30, 0.9);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            border-radius: 10px;
+            color: #ffd700;
+            font-size: 0.85em;
+            font-weight: 600;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Luxury border effects */
+        .luxury-border {
+            position: relative;
+        }
+
+        .luxury-border::before,
+        .luxury-border::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #ffd700;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .luxury-border::before {
+            top: -10px;
+            left: -10px;
+        }
+
+        .luxury-border::after {
+            bottom: -10px;
+            right: -10px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Status Indicator -->
+    <div class="status-indicator">
+        <span id="currentDayDisplay">Monday</span>
+        <span style="opacity: 0.7; margin: 0 5px;">•</span>
+        <span id="currentTime">🕒 5:00 AM</span>
+    </div>
+
+    <!-- Timetable Page -->
+    <div class="timetable-page" id="timetablePage">
+        <div class="timetable-header">
+            <h1>💰 Golden Academic Schedule</h1>
+            <p>Investing Time Wisely • Six Precious Courses • Wealth of Knowledge</p>
+            <a href="textbook.html" class="textbook-link">
+                <span>📚</span>
+                <span>View Golden Resources</span>
+            </a>
+        </div>
+
+        <div class="nav-buttons">
+            <button class="day-btn active" onclick="showDay('monday')">Monday</button>
+            <button class="day-btn" onclick="showDay('tuesday')">Tuesday</button>
+            <button class="day-btn" onclick="showDay('wednesday')">Wednesday</button>
+            <button class="day-btn" onclick="showDay('thursday')">Thursday</button>
+            <button class="day-btn" onclick="showDay('friday')">Friday</button>
+            <button class="day-btn" onclick="showDay('saturday')">Saturday</button>
+        </div>
+
+        <div class="timetable-container">
+            <div class="subject-colors">
+                <div class="color-legend">
+                    <div class="color-dot" data-color="lecture"></div>
+                    <span>Lecture Time</span>
+                </div>
+                <div class="color-legend">
+                    <div class="color-dot" data-color="deep-study"></div>
+                    <span>Deep Study</span>
+                </div>
+                <div class="color-legend">
+                    <div class="color-dot" data-color="light-study"></div>
+                    <span>Light Study</span>
+                </div>
+                <div class="color-legend">
+                    <div class="color-dot" data-color="programming"></div>
+                    <span>Programming Practice</span>
+                </div>
+                <div class="color-legend">
+                    <div class="color-dot" data-color="review"></div>
+                    <span>Review</span>
+                </div>
+                <div class="color-legend">
+                    <div class="color-dot" data-color="break"></div>
+                    <span>Break</span>
+                </div>
+            </div>
+
+            <!-- MONDAY SCHEDULE -->
+            <div class="day-schedule active" id="monday">
+                <h2 class="day-title">MONDAY</h2>
+                <div class="time-slots-container">
+                    <div class="time-slot review">
+                        <div class="time">5:00-7:20 AM</div>
+                        <div class="activity">Morning Study</div>
+                        <div class="subject">Free / Self-Study</div>
+                        <div class="notes">Review previous topics</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">7:30-9:20 AM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">DCIT 211 - Database Fundamentals</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">9:30-11:20 AM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">CBAS 210 - Academic Writing</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">11:30 AM-1:20 PM</div>
+                        <div class="activity">Lunch Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">1:30-3:30 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 211 - Database Fundamentals</div>
+                        <div class="notes">Review lecture notes</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">3:30-4:00 PM</div>
+                        <div class="activity">Short Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">4:00-6:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">CBAS 210 - Academic Writing</div>
+                        <div class="notes">Writing practice</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">6:00-7:00 PM</div>
+                        <div class="activity">Dinner Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot deep-study">
+                        <div class="time">7:00-9:00 PM</div>
+                        <div class="activity">Deep Study</div>
+                        <div class="subject">DCIT 201 - Programming 1</div>
+                        <div class="notes">Coding practice</div>
+                    </div>
+                    <div class="time-slot review">
+                        <div class="time">9:00-10:00 PM</div>
+                        <div class="activity">Evening Review</div>
+                        <div class="subject">All Subjects</div>
+                        <div class="notes">Quick recap of today</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TUESDAY SCHEDULE -->
+            <div class="day-schedule" id="tuesday">
+                <h2 class="day-title">TUESDAY</h2>
+                <div class="time-slots-container">
+                    <div class="time-slot review">
+                        <div class="time">5:00-5:20 PM</div>
+                        <div class="activity">Evening Preparation</div>
+                        <div class="subject">Free / Self-Study</div>
+                        <div class="notes">Prepare for lectures</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">5:30-6:20 PM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">DCIT 201 - Programming 1</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">6:30-7:20 PM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">DCIT 211 - Database Fundamentals</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">7:30-8:00 PM</div>
+                        <div class="activity">Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot deep-study">
+                        <div class="time">8:00-10:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 201 - Programming 1</div>
+                        <div class="notes">Programming exercises</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">10:00 AM-12:00 PM</div>
+                        <div class="activity">Morning Study</div>
+                        <div class="subject">DCIT 203 - Digital & Logic Systems</div>
+                        <div class="notes">Concept review</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">12:00-1:00 PM</div>
+                        <div class="activity">Lunch Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">1:00-3:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 207 - Computer Org & Architecture</div>
+                        <div class="notes">Reading & notes</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">3:00-3:30 PM</div>
+                        <div class="activity">Short Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">3:30-5:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 209 - E-Business Architecture</div>
+                        <div class="notes">Case studies</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WEDNESDAY SCHEDULE -->
+            <div class="day-schedule" id="wednesday">
+                <h2 class="day-title">WEDNESDAY</h2>
+                <div class="time-slots-container">
+                    <div class="time-slot review">
+                        <div class="time">5:00 AM-1:20 PM</div>
+                        <div class="activity">Morning/Afternoon Study</div>
+                        <div class="subject">Free / Self-Study</div>
+                        <div class="notes">Work on assignments</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">1:30-3:20 PM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">DCIT 209 - E-Business Architecture</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">3:30-5:20 PM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">DCIT 203 - Digital & Logic Systems Design</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">5:30-6:30 PM</div>
+                        <div class="activity">Dinner Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot deep-study">
+                        <div class="time">6:30-8:30 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 209 - E-Business Architecture</div>
+                        <div class="notes">Review concepts</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">8:30-10:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 203 - Digital & Logic Systems</div>
+                        <div class="notes">Practice problems</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- THURSDAY SCHEDULE -->
+            <div class="day-schedule" id="thursday">
+                <h2 class="day-title">THURSDAY</h2>
+                <div class="time-slots-container">
+                    <div class="time-slot review">
+                        <div class="time">5:00-7:20 AM</div>
+                        <div class="activity">Morning Study</div>
+                        <div class="subject">Free / Self-Study</div>
+                        <div class="notes">Review weak topics</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">7:30-9:20 AM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">DCIT 207 - Computer Org & Architecture</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">9:30-10:30 AM</div>
+                        <div class="activity">Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot deep-study">
+                        <div class="time">10:30 AM-12:30 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 207 - Computer Org & Architecture</div>
+                        <div class="notes">Deep concept study</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">12:30-1:30 PM</div>
+                        <div class="activity">Lunch Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">1:30-3:30 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 211 - Database Fundamentals</div>
+                        <div class="notes">SQL practice</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">3:30-4:00 PM</div>
+                        <div class="activity">Short Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot programming">
+                        <div class="time">4:00-6:00 PM</div>
+                        <div class="activity">Programming Practice</div>
+                        <div class="subject">DCIT 201 - Programming 1</div>
+                        <div class="notes">Coding projects</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">6:00-7:00 PM</div>
+                        <div class="activity">Dinner Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">7:00-9:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">CBAS 210 - Academic Writing</div>
+                        <div class="notes">Essay writing</div>
+                    </div>
+                    <div class="time-slot review">
+                        <div class="time">9:00-10:00 PM</div>
+                        <div class="activity">Evening Review</div>
+                        <div class="subject">All Subjects</div>
+                        <div class="notes">Weekly progress check</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FRIDAY SCHEDULE -->
+            <div class="day-schedule" id="friday">
+                <h2 class="day-title">FRIDAY</h2>
+                <div class="time-slots-container">
+                    <div class="time-slot review">
+                        <div class="time">5:00-9:20 AM</div>
+                        <div class="activity">Morning Study</div>
+                        <div class="subject">Free / Self-Study</div>
+                        <div class="notes">Prepare for lecture</div>
+                    </div>
+                    <div class="time-slot lecture">
+                        <div class="time">9:30-11:20 AM</div>
+                        <div class="activity">LECTURE</div>
+                        <div class="subject">DCIT 201 - Programming 1</div>
+                        <div class="notes">Attend class</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">11:30 AM-12:30 PM</div>
+                        <div class="activity">Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot deep-study">
+                        <div class="time">12:30-2:30 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 201 - Programming 1</div>
+                        <div class="notes">Advanced concepts</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">2:30-3:00 PM</div>
+                        <div class="activity">Short Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">3:00-5:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 203 - Digital & Logic Systems</div>
+                        <div class="notes">Circuit design practice</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">5:00-6:00 PM</div>
+                        <div class="activity">Dinner Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">6:00-8:00 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 209 - E-Business Architecture</div>
+                        <div class="notes">Research & analysis</div>
+                    </div>
+                    <div class="time-slot programming">
+                        <div class="time">8:00-10:00 PM</div>
+                        <div class="activity">Programming Practice</div>
+                        <div class="subject">DCIT 211 - Database Fundamentals</div>
+                        <div class="notes">Database design</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SATURDAY SCHEDULE -->
+            <div class="day-schedule" id="saturday">
+                <h2 class="day-title">SATURDAY</h2>
+                <div class="time-slots-container">
+                    <div class="time-slot review">
+                        <div class="time">5:00-8:00 AM</div>
+                        <div class="activity">Morning Review</div>
+                        <div class="subject">All Courses</div>
+                        <div class="notes">Weekly recap</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">8:00-9:00 AM</div>
+                        <div class="activity">Breakfast & Planning</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot deep-study">
+                        <div class="time">9:00-11:00 AM</div>
+                        <div class="activity">Deep Study Session</div>
+                        <div class="subject">DCIT 207 - Computer Org & Architecture</div>
+                        <div class="notes">Complex concepts</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">11:00-11:15 AM</div>
+                        <div class="activity">Short Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot programming">
+                        <div class="time">11:15 AM-1:15 PM</div>
+                        <div class="activity">Programming Project</div>
+                        <div class="subject">DCIT 201 - Programming 1</div>
+                        <div class="notes">Work on assignments</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">1:15-2:15 PM</div>
+                        <div class="activity">Lunch Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">2:15-4:15 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 203 - Digital & Logic Systems</div>
+                        <div class="notes">Practice problems</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">4:15-4:30 PM</div>
+                        <div class="activity">Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">4:30-6:30 PM</div>
+                        <div class="activity">Study Session</div>
+                        <div class="subject">DCIT 209 - E-Business Architecture</div>
+                        <div class="notes">Case study analysis</div>
+                    </div>
+                    <div class="time-slot break">
+                        <div class="time">6:30-7:30 PM</div>
+                        <div class="activity">Dinner Break</div>
+                        <div class="subject">-</div>
+                        <div class="notes">-</div>
+                    </div>
+                    <div class="time-slot light-study">
+                        <div class="time">7:30-9:00 PM</div>
+                        <div class="activity">Review Session</div>
+                        <div class="subject">CBAS 210 - Academic Writing</div>
+                        <div class="notes">Essay structure & grammar</div>
+                    </div>
+                    <div class="time-slot review">
+                        <div class="time">9:00-10:00 PM</div>
+                        <div class="activity">Weekly Planning</div>
+                        <div class="subject">All Courses</div>
+                        <div class="notes">Plan next week's study</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TIPS SECTION -->
+            <div class="tips-section">
+                <h3 class="tips-title">💰 Golden Study Strategies</h3>
+                <div class="tips-grid">
+                    <div class="tip-category">
+                        <h4>🎯 DCIT 201 - Programming 1</h4>
+                        <p><strong>Strategy:</strong> Code daily, start with simple exercises and gradually increase
+                            complexity</p>
+                        <p><strong>Practice:</strong> Work on small projects to apply concepts</p>
+                        <p><strong>Resources:</strong> Use online coding platforms (LeetCode, HackerRank)</p>
+                        <p><strong>Focus:</strong> Understand algorithms and problem-solving approaches</p>
+                    </div>
+                    <div class="tip-category">
+                        <h4>🎯 DCIT 211 - Database Fundamentals</h4>
+                        <p><strong>Strategy:</strong> Practice SQL queries regularly</p>
+                        <p><strong>Practice:</strong> Design small databases for real-world scenarios</p>
+                        <p><strong>Resources:</strong> Use MySQL or SQLite for hands-on practice</p>
+                        <p><strong>Focus:</strong> Master normalization and relationships</p>
+                    </div>
+                    <div class="tip-category">
+                        <h4>🎯 DCIT 203 - Digital & Logic Systems Design</h4>
+                        <p><strong>Strategy:</strong> Draw circuit diagrams repeatedly</p>
+                        <p><strong>Practice:</strong> Solve truth tables and Karnaugh maps</p>
+                        <p><strong>Resources:</strong> Use simulation software (Logisim)</p>
+                        <p><strong>Focus:</strong> Understand gates, flip-flops, and sequential circuits</p>
+                    </div>
+                    <div class="tip-category">
+                        <h4>🎯 DCIT 209 - E-Business Architecture</h4>
+                        <p><strong>Strategy:</strong> Study real-world e-business models</p>
+                        <p><strong>Practice:</strong> Analyze successful e-commerce platforms</p>
+                        <p><strong>Resources:</strong> Read case studies and industry reports</p>
+                        <p><strong>Focus:</strong> Understand business processes and technology integration</p>
+                    </div>
+                    <div class="tip-category">
+                        <h4>🎯 DCIT 207 - Computer Org & Architecture</h4>
+                        <p><strong>Strategy:</strong> Visualize computer components and their interactions</p>
+                        <p><strong>Practice:</strong> Trace data flow through CPU components</p>
+                        <p><strong>Resources:</strong> Use diagrams and animations</p>
+                        <p><strong>Focus:</strong> Memory hierarchy, CPU design, I/O systems</p>
+                    </div>
+                    <div class="tip-category">
+                        <h4>🎯 CBAS 210 - Academic Writing</h4>
+                        <p><strong>Strategy:</strong> Write regularly, even short pieces</p>
+                        <p><strong>Practice:</strong> Focus on structure, clarity, and argument development</p>
+                        <p><strong>Resources:</strong> Use citation guides (APA/MLA)</p>
+                        <p><strong>Focus:</strong> Thesis statements, evidence, and proper formatting</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentDay = 'monday';
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', function () {
+            initializeApp();
+        });
+
+        function initializeApp() {
+            // Set up event listeners
+            setupEventListeners();
+
+            // Set current day based on actual day
+            setCurrentDay();
+
+            // Add keyboard navigation
+            setupKeyboardNavigation();
+
+            // Update current time display
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 60000);
+
+            // Trigger initial animations
+            animateTimeSlots();
+
+            // Add visual effects
+            addVisualEffects();
+        }
+
+        function setupEventListeners() {
+            // Time slot hover effects
+            const timeSlots = document.querySelectorAll('.time-slot');
+            timeSlots.forEach(slot => {
+                slot.addEventListener('mouseenter', handleSlotHover);
+                slot.addEventListener('mouseleave', handleSlotLeave);
+            });
+        }
+
+        function showDay(day) {
+            // Update current day
+            currentDay = day;
+
+            // Update status indicator
+            document.getElementById('currentDayDisplay').textContent =
+                day.charAt(0).toUpperCase() + day.slice(1);
+
+            // Update active button
+            const dayButtons = document.querySelectorAll('.day-btn');
+            dayButtons.forEach(btn => {
+                btn.classList.remove('active');
+                if (btn.getAttribute('onclick').includes(day)) {
+                    btn.classList.add('active');
+                }
+            });
+
+            // Hide all day schedules
+            const daySchedules = document.querySelectorAll('.day-schedule');
+            daySchedules.forEach(schedule => {
+                schedule.classList.remove('active');
+            });
+
+            // Show selected day with animation
+            const selectedDay = document.getElementById(day);
+            if (selectedDay) {
+                setTimeout(() => {
+                    selectedDay.classList.add('active');
+                    animateTimeSlots();
+                }, 150);
+            }
+        }
+
+        // Animation functions
+        function animateTimeSlots() {
+            const activeSchedule = document.querySelector('.day-schedule.active');
+            if (!activeSchedule) return;
+
+            const timeSlots = activeSchedule.querySelectorAll('.time-slot');
+            timeSlots.forEach((slot, index) => {
+                slot.style.opacity = '0';
+                slot.style.transform = 'translateY(20px)';
+
+                setTimeout(() => {
+                    slot.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+                    slot.style.opacity = '1';
+                    slot.style.transform = 'translateY(0)';
+                }, index * 100);
+            });
+        }
+
+        // Interactive features
+        function handleSlotHover(event) {
+            const slot = event.currentTarget;
+
+            // Add glow effect
+            slot.classList.add('glow');
+            slot.style.borderColor = 'rgba(212, 175, 55, 0.6)';
+        }
+
+        function handleSlotLeave(event) {
+            const slot = event.currentTarget;
+
+            // Remove glow effect
+            slot.classList.remove('glow');
+            slot.style.borderColor = '';
+        }
+
+        // Utility functions
+        function setCurrentDay() {
+            const today = new Date();
+            const dayNames = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+            const currentDayName = dayNames[today.getDay()];
+
+            // If it's Sunday, show Monday (since Sunday is rest day)
+            if (currentDayName === 'sunday') {
+                showDay('monday');
+            } else if (currentDayName === 'saturday') {
+                showDay('saturday');
+            } else {
+                showDay(currentDayName);
+            }
+        }
+
+        // Update current time display
+        function updateCurrentTime() {
+            const now = new Date();
+            const hours = now.getHours().toString().padStart(2, '0');
+            const minutes = now.getMinutes().toString().padStart(2, '0');
+            const period = hours >= 12 ? 'PM' : 'AM';
+            const displayHours = hours % 12 || 12;
+
+            document.getElementById('currentTime').textContent =
+                `🕒 ${displayHours}:${minutes} ${period}`;
+        }
+
+        // Keyboard navigation
+        function setupKeyboardNavigation() {
+            document.addEventListener('keydown', function (event) {
+                const days = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+                const currentIndex = days.indexOf(currentDay);
+
+                switch (event.key) {
+                    case 'ArrowLeft':
+                        event.preventDefault();
+                        if (currentIndex > 0) {
+                            showDay(days[currentIndex - 1]);
+                        }
+                        break;
+                    case 'ArrowRight':
+                        event.preventDefault();
+                        if (currentIndex < days.length - 1) {
+                            showDay(days[currentIndex + 1]);
+                        }
+                        break;
+                    case '1':
+                    case '2':
+                    case '3':
+                    case '4':
+                    case '5':
+                    case '6':
+                        event.preventDefault();
+                        const dayIndex = parseInt(event.key) - 1;
+                        if (dayIndex < days.length) {
+                            showDay(days[dayIndex]);
+                        }
+                        break;
+                }
+            });
+        }
+
+        // Add visual effects
+        function addVisualEffects() {
+            // Add subtle sparkle effects to gold elements
+            const goldElements = document.querySelectorAll('.gold-accent, .time, .subject');
+            goldElements.forEach(el => {
+                setInterval(() => {
+                    el.style.textShadow = `0 0 ${5 + Math.random() * 10}px rgba(212, 175, 55, ${0.3 + Math.random() * 0.3})`;
+                }, 2000);
+            });
+
+            // Add occasional gold particle effects
+            setInterval(createGoldParticle, 3000);
+        }
+
+        function createGoldParticle() {
+            const particle = document.createElement('div');
+            particle.style.cssText = `
+                position: fixed;
+                width: 4px;
+                height: 4px;
+                background: radial-gradient(circle, #ffd700, #d4af37);
+                border-radius: 50%;
+                pointer-events: none;
+                z-index: 9999;
+                animation: fall 3s linear forwards;
+            `;
+
+            // Random position at top
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.top = '-10px';
+
+            document.body.appendChild(particle);
+
+            // Remove after animation
+            setTimeout(() => particle.remove(), 3000);
+        }
+
+        // Add CSS for particle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes fall {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+
+</html>

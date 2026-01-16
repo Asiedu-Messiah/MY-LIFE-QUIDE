@@ -1,0 +1,2477 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stories of Encouragement - My Life Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #ff6b6b;
+            --accent-light: #ff9e9e;
+            --hope: #a5d6a7;
+            --faith: #b39ddb;
+            --courage: #ffb74d;
+            --perseverance: #4ecdc4;
+            --light: #f8f9fa;
+            --dark: #343a40;
+            --gray: #6c757d;
+            --light-gray: #e9ecef;
+            --shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+            --shadow-light: 0 4px 15px rgba(0, 0, 0, 0.08);
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            --border-radius: 20px;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.8;
+            color: var(--dark);
+            background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 35px;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.05rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            letter-spacing: 0.5px;
+        }
+
+        .btn:hover {
+            background: var(--secondary);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background: var(--secondary);
+        }
+
+        .btn-accent {
+            background: var(--accent);
+        }
+
+        .btn-hope {
+            background: var(--hope);
+            color: var(--dark);
+        }
+
+        .btn-faith {
+            background: var(--faith);
+            color: var(--dark);
+        }
+
+        .btn-courage {
+            background: var(--courage);
+            color: var(--dark);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 700;
+            line-height: 1.3;
+            margin-bottom: 1.2rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        section {
+            padding: 100px 0;
+        }
+
+        /* ===== HERO SECTION ===== */
+        .stories-hero {
+            background: linear-gradient(rgba(74, 111, 165, 0.9), rgba(22, 96, 136, 0.9)),
+                url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: white;
+            padding: 150px 0 100px;
+            position: relative;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .stories-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.05)"/></svg>');
+            background-size: cover;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .stories-title {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 3px 3px 15px rgba(0, 0, 0, 0.3);
+            font-weight: 800;
+        }
+
+        .stories-subtitle {
+            font-size: 1.5rem;
+            margin-bottom: 2.5rem;
+            opacity: 0.95;
+            font-weight: 300;
+            font-style: italic;
+        }
+
+        .back-btn {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            background: rgba(255, 255, 255, 0.2);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== INSPIRATION QUOTE ===== */
+        .inspiration-quote {
+            background: white;
+            padding: 80px 0;
+            text-align: center;
+            border-bottom: 1px solid var(--light-gray);
+        }
+
+        .quote-container {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: var(--primary);
+            opacity: 0.2;
+            margin-bottom: 20px;
+        }
+
+        .main-quote {
+            font-size: 2.2rem;
+            font-style: italic;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            line-height: 1.6;
+            position: relative;
+            padding: 0 50px;
+        }
+
+        .quote-author {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--gray);
+        }
+
+        /* ===== STORY CATEGORIES ===== */
+        .story-categories {
+            background: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+            color: var(--secondary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 5px;
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            text-align: center;
+            padding-bottom: 30px;
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .category-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: var(--shadow);
+        }
+
+        .category-icon {
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-icon::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(0, 0, 0, 0.1), rgba(0, 0, 0, 0));
+        }
+
+        .category-faith .category-icon {
+            background: linear-gradient(135deg, var(--faith), #8e77b0);
+        }
+
+        .category-hope .category-icon {
+            background: linear-gradient(135deg, var(--hope), #8bc34a);
+        }
+
+        .category-courage .category-icon {
+            background: linear-gradient(135deg, var(--courage), #ff9800);
+        }
+
+        .category-perseverance .category-icon {
+            background: linear-gradient(135deg, var(--perseverance), #26a69a);
+        }
+
+        .category-overcoming .category-icon {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+        }
+
+        .category-modern .category-icon {
+            background: linear-gradient(135deg, var(--accent), #e53935);
+        }
+
+        .category-content {
+            padding: 30px;
+        }
+
+        .category-content h3 {
+            font-size: 1.8rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .category-content p {
+            color: var(--gray);
+            margin-bottom: 25px;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .story-count {
+            display: inline-block;
+            background: var(--light-gray);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 0.95rem;
+        }
+
+        /* ===== FEATURED STORIES ===== */
+        .featured-stories {
+            background: white;
+        }
+
+        .stories-slider {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .story-slide {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .story-slide.active {
+            display: block;
+        }
+
+        .story-image {
+            height: 400px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .story-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            padding: 40px;
+            color: white;
+        }
+
+        .story-title {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: white;
+        }
+
+        .story-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            opacity: 0.9;
+        }
+
+        .story-content {
+            padding: 50px;
+            font-size: 1.15rem;
+            line-height: 1.9;
+        }
+
+        .story-quote {
+            background: var(--light);
+            padding: 30px;
+            border-left: 5px solid var(--primary);
+            margin: 30px 0;
+            font-style: italic;
+            font-size: 1.3rem;
+            color: var(--secondary);
+        }
+
+        .slider-nav {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            gap: 20px;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 12px;
+        }
+
+        .slider-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--light-gray);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .slider-dot.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        .slider-arrow {
+            background: var(--primary);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 1.2rem;
+        }
+
+        .slider-arrow:hover {
+            background: var(--secondary);
+            transform: scale(1.1);
+        }
+
+        /* ===== BIBLE STORIES ===== */
+        .bible-stories {
+            background: linear-gradient(135deg, #f0f7ff, #e6f0ff);
+        }
+
+        .bible-stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .bible-story-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+        }
+
+        .bible-story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .bible-story-header {
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .bible-story-header h3 {
+            color: white;
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .bible-reference {
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        .bible-story-content {
+            padding: 30px;
+        }
+
+        .bible-story-content p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .bible-lesson {
+            background: var(--hope);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border-left: 4px solid var(--secondary);
+        }
+
+        .lesson-title {
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ===== MODERN STORIES ===== */
+        .modern-stories {
+            background: white;
+        }
+
+        .story-filters {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 12px 28px;
+            background: var(--light-gray);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: var(--transition);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .filter-btn.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .filter-btn:hover:not(.active) {
+            background: #d1d9e0;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .story-card {
+            background: white;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .story-card-image {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .story-card-category {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .story-card-content {
+            padding: 30px;
+        }
+
+        .story-card-title {
+            font-size: 1.6rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+            line-height: 1.4;
+        }
+
+        .story-card-excerpt {
+            color: var(--gray);
+            margin-bottom: 25px;
+            line-height: 1.7;
+            font-size: 1.05rem;
+        }
+
+        .story-card-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid var(--light-gray);
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .read-time {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ===== PERSONAL STORIES ===== */
+        .personal-stories {
+            background: linear-gradient(135deg, #fff9f9, #fff0f0);
+        }
+
+        .personal-stories-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .story-journal {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 50px;
+            box-shadow: var(--shadow);
+            margin-bottom: 50px;
+        }
+
+        .journal-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .journal-header h3 {
+            font-size: 2.2rem;
+            color: var(--secondary);
+        }
+
+        .journal-form textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 20px;
+            border: 2px solid var(--light-gray);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-family: inherit;
+            line-height: 1.7;
+            transition: var(--transition);
+            margin-bottom: 25px;
+        }
+
+        .journal-form textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(74, 111, 165, 0.2);
+        }
+
+        .journal-actions {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .my-stories-list {
+            margin-top: 50px;
+        }
+
+        .my-story-item {
+            background: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: var(--shadow-light);
+            transition: var(--transition);
+            border-left: 5px solid var(--primary);
+        }
+
+        .my-story-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow);
+        }
+
+        .my-story-date {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .my-story-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        .my-story-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* ===== SHARE STORY MODAL ===== */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 50px;
+            border-radius: var(--border-radius);
+            max-width: 700px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: slideUp 0.5s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: var(--gray);
+            transition: var(--transition);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+            background: var(--light-gray);
+        }
+
+        /* ===== FOOTER ===== */
+        .stories-footer {
+            background: var(--dark);
+            color: white;
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h4 {
+            color: white;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--accent);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: white;
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid #444;
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1024px) {
+            .stories-title {
+                font-size: 3.2rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .story-content {
+                padding: 40px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .stories-title {
+                font-size: 2.5rem;
+            }
+
+            .stories-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+
+            .main-quote {
+                font-size: 1.8rem;
+                padding: 0 20px;
+            }
+
+            .story-image {
+                height: 300px;
+            }
+
+            .story-title {
+                font-size: 2rem;
+            }
+
+            .story-content {
+                padding: 30px;
+            }
+
+            .journal-form {
+                padding: 30px;
+            }
+
+            .back-btn {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stories-title {
+                font-size: 2rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .story-filters {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .filter-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+
+            .modal-content {
+                padding: 30px 20px;
+            }
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--primary), var(--secondary));
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--secondary), #0d4a6b);
+        }
+
+        /* ===== BOOKMARK STYLES ===== */
+        .bookmark-btn {
+            background: transparent;
+            border: none;
+            color: var(--gray);
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .bookmark-btn.bookmarked {
+            color: var(--accent);
+        }
+
+        .bookmark-btn:hover {
+            color: var(--accent);
+            transform: scale(1.2);
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== HERO SECTION ===== -->
+    <section class="stories-hero">
+        <div class="container">
+            <a href="index.html" class="btn back-btn">
+                <i class="fas fa-arrow-left"></i> Back to Main
+            </a>
+            <div class="hero-content">
+                <h1 class="stories-title">Stories of Encouragement</h1>
+                <p class="stories-subtitle">"We overcome by the blood of the Lamb and the word of our testimony" -
+                    Revelation 12:11</p>
+                <p style="font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; opacity: 0.9;">
+                    Discover inspiring stories of faith, hope, courage, and perseverance. From ancient biblical accounts
+                    to modern-day testimonies, these stories will strengthen your faith and renew your hope.
+                </p>
+                <a href="#share-story" class="btn btn-accent">
+                    <i class="fas fa-pen-fancy"></i> Share Your Story
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== INSPIRATION QUOTE ===== -->
+    <section class="inspiration-quote">
+        <div class="container">
+            <div class="quote-container">
+                <div class="quote-icon">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <div class="main-quote">
+                    "Stories have power. They can break the silence of oppression, heal the wounds of the past, and
+                    inspire us to become the people God created us to be."
+                </div>
+                <div class="quote-author">- Unknown</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== STORY CATEGORIES ===== -->
+    <section class="story-categories">
+        <div class="container">
+            <h2 class="section-title">Categories of Encouragement</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: var(--gray); font-size: 1.2rem;">
+                Explore stories organized by themes that speak to different seasons and challenges of life.
+            </p>
+
+            <div class="categories-grid">
+                <div class="category-card category-faith fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-cross"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Stories of Faith</h3>
+                        <p>Accounts of people who trusted God against all odds, showing that faith can move mountains
+                            and change impossible situations.</p>
+                        <div class="story-count">12 Stories</div>
+                    </div>
+                </div>
+
+                <div class="category-card category-hope fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-dove"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Stories of Hope</h3>
+                        <p>Testimonies of finding light in darkness, hope in despair, and experiencing God's restoration
+                            in broken situations.</p>
+                        <div class="story-count">8 Stories</div>
+                    </div>
+                </div>
+
+                <div class="category-card category-courage fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Stories of Courage</h3>
+                        <p>Brave individuals who stood firm in their convictions, faced fears, and overcame challenges
+                            through God's strength.</p>
+                        <div class="story-count">10 Stories</div>
+                    </div>
+                </div>
+
+                <div class="category-card category-perseverance fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-mountain"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Stories of Perseverance</h3>
+                        <p>Inspiring journeys of those who kept going despite setbacks, showing that endurance produces
+                            character and hope.</p>
+                        <div class="story-count">7 Stories</div>
+                    </div>
+                </div>
+
+                <div class="category-card category-overcoming fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Overcoming Adversity</h3>
+                        <p>Powerful testimonies of victory over illness, loss, addiction, and other life challenges
+                            through God's grace.</p>
+                        <div class="story-count">9 Stories</div>
+                    </div>
+                </div>
+
+                <div class="category-card category-modern fade-in">
+                    <div class="category-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="category-content">
+                        <h3>Modern-Day Testimonies</h3>
+                        <p>Contemporary stories of God's work in today's world - in careers, relationships, studies, and
+                            everyday life.</p>
+                        <div class="story-count">15+ Stories</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== FEATURED STORIES ===== -->
+    <section class="featured-stories">
+        <div class="container">
+            <h2 class="section-title">Featured Stories</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: var(--gray); font-size: 1.2rem;">
+                Dive deep into these powerful, featured stories that have inspired countless people.
+            </p>
+
+            <div class="stories-slider">
+                <!-- Story 1 -->
+                <div class="story-slide active" id="story1">
+                    <div class="story-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1542662565-7e4b66bae529?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="story-overlay">
+                            <h3 class="story-title">The Student Who Believed Against All Odds</h3>
+                            <div class="story-meta">
+                                <span><i class="fas fa-user"></i> Michael Chen</span>
+                                <span><i class="fas fa-calendar"></i> March 2023</span>
+                                <span><i class="fas fa-tag"></i> Academic / Faith</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <p>Michael was failing his computer science courses during his first year of university. Coming
+                            from a non-technical background, he struggled to understand programming concepts that seemed
+                            natural to his classmates. After three failed exams, his academic advisor suggested he
+                            consider changing majors.</p>
+
+                        <p>But Michael felt a deep conviction that God had called him to study computer science. He
+                            began praying daily for understanding and wisdom. He started a prayer group with other
+                            struggling students, and they met every morning before classes to pray for academic
+                            breakthrough.</p>
+
+                        <div class="story-quote">
+                            "I didn't pray for easier assignments; I prayed for a stronger mind. I didn't ask God to
+                            change my circumstances; I asked Him to change me through them."
+                        </div>
+
+                        <p>Michael began implementing a strict study schedule, dedicating specific times for prayer and
+                            study. He reached out to professors for help and formed study groups. Slowly, concepts that
+                            once seemed impenetrable began to make sense. By his third year, Michael was not only
+                            passing but excelling - he became a teaching assistant for the very courses he had once
+                            failed.</p>
+
+                        <p>Today, Michael works as a software engineer and mentors other students from non-technical
+                            backgrounds. His story reminds us that with God, our weaknesses can become our greatest
+                            strengths when we submit our struggles to Him.</p>
+
+                        <div
+                            style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <button class="bookmark-btn" onclick="toggleBookmark('story1')">
+                                    <i class="far fa-bookmark"></i> Bookmark
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="shareStory('story1')">
+                                    <i class="fas fa-share"></i> Share This Story
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 2 -->
+                <div class="story-slide" id="story2">
+                    <div class="story-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="story-overlay">
+                            <h3 class="story-title">From Anxiety to Peace: Sarah's Journey</h3>
+                            <div class="story-meta">
+                                <span><i class="fas fa-user"></i> Sarah Johnson</span>
+                                <span><i class="fas fa-calendar"></i> January 2023</span>
+                                <span><i class="fas fa-tag"></i> Mental Health / Healing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <p>For years, Sarah lived with debilitating anxiety that affected every area of her life. As a
+                            university student, panic attacks during exams became routine. She would spend nights awake
+                            worrying about assignments, relationships, and her future. Despite medication and therapy,
+                            she felt trapped in a cycle of fear.</p>
+
+                        <p>The turning point came during a campus ministry event where a speaker shared about God's
+                            peace that surpasses understanding. Sarah began studying what the Bible says about fear and
+                            anxiety. She started a journal where she wrote down every anxious thought and then wrote
+                            God's promises beside them.</p>
+
+                        <div class="story-quote">
+                            "Peace isn't the absence of trouble, but the presence of God in the midst of trouble. I
+                            learned to exchange my anxiety for His peace, one scripture at a time."
+                        </div>
+
+                        <p>Sarah implemented practical spiritual disciplines: morning prayer walks, scripture
+                            meditation, and gratitude lists. She joined a small group where she could be vulnerable
+                            about her struggles. Slowly, the panic attacks decreased in frequency and intensity.</p>
+
+                        <p>Today, Sarah leads a support group for students dealing with anxiety. She's completing her
+                            degree in psychology and hopes to become a Christian counselor. Her story demonstrates that
+                            God's peace is available even in our most anxious moments, and that healing often comes
+                            through both spiritual and practical steps.</p>
+
+                        <div
+                            style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <button class="bookmark-btn" onclick="toggleBookmark('story2')">
+                                    <i class="far fa-bookmark"></i> Bookmark
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="shareStory('story2')">
+                                    <i class="fas fa-share"></i> Share This Story
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 3 -->
+                <div class="story-slide" id="story3">
+                    <div class="story-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="story-overlay">
+                            <h3 class="story-title">The Family That Chose Forgiveness</h3>
+                            <div class="story-meta">
+                                <span><i class="fas fa-user"></i> The Williams Family</span>
+                                <span><i class="fas fa-calendar"></i> November 2022</span>
+                                <span><i class="fas fa-tag"></i> Family / Reconciliation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <p>A decade of silence separated the Williams siblings after a bitter inheritance dispute. What
+                            began as a minor disagreement escalated into lawyers, accusations, and severed
+                            relationships. Family gatherings became impossible, and even the mention of one sibling's
+                            name would cause tension.</p>
+
+                        <p>The breakthrough came when the youngest sibling, David, began praying specifically for family
+                            reconciliation. He felt God prompting him to take the first step toward forgiveness, even
+                            though he felt he was the wronged party. After much prayer, he wrote a letter to each
+                            sibling expressing his desire for reconciliation.</p>
+
+                        <div class="story-quote">
+                            "Forgiveness isn't saying what happened was okay. It's saying I'm no longer willing to carry
+                            the weight of what happened. God helped us lay down our rights to be right."
+                        </div>
+
+                        <p>The response was mixed initially, but one by one, siblings began responding. They agreed to
+                            meet with a Christian counselor who specialized in family reconciliation. Through months of
+                            difficult conversations, prayer, and guided discussions, healing began to take place.</p>
+
+                        <p>Today, the Williams family not only reconciled but started a family foundation that helps
+                            other families navigate conflicts. They host annual family reunions and have become
+                            advocates for biblical conflict resolution. Their story shows that no relationship is beyond
+                            God's healing power when we choose forgiveness.</p>
+
+                        <div
+                            style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <button class="bookmark-btn" onclick="toggleBookmark('story3')">
+                                    <i class="far fa-bookmark"></i> Bookmark
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="shareStory('story3')">
+                                    <i class="fas fa-share"></i> Share This Story
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 4 -->
+                <div class="story-slide" id="story4">
+                    <div class="story-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1588776814546-6c747c58d2a5?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="story-overlay">
+                            <h3 class="story-title">From Errors to Excellence: Maya’s Coding Journey</h3>
+                            <div class="story-meta">
+                                <span><i class="fas fa-user"></i> Maya Patel</span>
+                                <span><i class="fas fa-calendar"></i> May 2022</span>
+                                <span><i class="fas fa-tag"></i> Programming / Perseverance</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <p>Maya always loved technology, but when she tried to write her first program in Python,
+                            nothing worked. Syntax errors, runtime errors, and unexpected crashes made her feel
+                            incompetent. Her classmates seemed to understand coding effortlessly, while she spent hours
+                            staring at her screen, unsure of where she went wrong.</p>
+
+                        <p>Instead of giving up, Maya started documenting every mistake. She created a personal “error
+                            journal,” recording the bugs she encountered and the solutions she discovered. She prayed
+                            for patience and clarity and spent mornings watching tutorials and reading coding blogs.
+                            Slowly, she began understanding concepts like loops, data structures, and algorithms.</p>
+
+                        <div class="story-quote">
+                            "Every bug is a teacher, and every crash is an opportunity to learn something new."
+                        </div>
+
+                        <p>Months later, Maya built her first complete application—a task tracker with reminders and a
+                            simple user interface. Her professor was impressed, and her peers began asking her for
+                            advice. Today, Maya works as a front-end developer, mentoring young coders and teaching them
+                            that persistence, practice, and faith in one’s abilities can transform struggles into
+                            mastery. She believes that every error is part of the path to success.</p>
+
+                        <div
+                            style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <button class="bookmark-btn" onclick="toggleBookmark('story4')">
+                                    <i class="far fa-bookmark"></i> Bookmark
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="shareStory('story4')">
+                                    <i class="fas fa-share"></i> Share This Story
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 5 -->
+                <div class="story-slide" id="story5">
+                    <div class="story-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="story-overlay">
+                            <h3 class="story-title">Alex and the App That Couldn’t Quit</h3>
+                            <div class="story-meta">
+                                <span><i class="fas fa-user"></i> Alex Johnson</span>
+                                <span><i class="fas fa-calendar"></i> August 2021</span>
+                                <span><i class="fas fa-tag"></i> Mobile Dev / Persistence</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <p>Alex dreamed of creating an app that would help small businesses track inventory. On paper,
+                            it seemed simple, but once he started coding, the complexity overwhelmed him. Features
+                            conflicted, the database wouldn’t connect properly, and the interface kept breaking.
+                            Frustrated, Alex considered giving up and switching to design, where he felt safer.</p>
+
+                        <p>One night, he reflected on why he started. He remembered his grandmother, who owned a small
+                            store and struggled to manage stock. He realized he wanted to help people like her. That
+                            night, Alex prayed for focus and guidance, then returned to his code with a fresh
+                            perspective. He broke the app into smaller modules, testing each independently, and
+                            gradually everything started working together.</p>
+
+                        <div class="story-quote">
+                            "When the code won’t run, it’s not the end—it’s an invitation to think smarter and try
+                            again."
+                        </div>
+
+                        <p>After six months of persistent effort, Alex launched the app. Local business owners began
+                            using it and reporting improvements in efficiency. Today, Alex runs a small software company
+                            and mentors young developers, teaching that coding is not just about talent—it’s about
+                            persistence, patience, and problem-solving. Every failed build is simply a step toward a
+                            successful product.</p>
+
+                        <div
+                            style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <button class="bookmark-btn" onclick="toggleBookmark('story5')">
+                                    <i class="far fa-bookmark"></i> Bookmark
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="shareStory('story5')">
+                                    <i class="fas fa-share"></i> Share This Story
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 6 -->
+                <div class="story-slide" id="story6">
+                    <div class="story-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1581091870627-3a35f2d2aa4b?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="story-overlay">
+                            <h3 class="story-title">Lina’s Late-Night Coding Breakthrough</h3>
+                            <div class="story-meta">
+                                <span><i class="fas fa-user"></i> Lina Gomez</span>
+                                <span><i class="fas fa-calendar"></i> January 2023</span>
+                                <span><i class="fas fa-tag"></i> Web Dev / Determination</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <p>Lina started learning JavaScript while working a part-time job. Every evening, after long
+                            shifts, she would sit at her tiny desk and try to make sense of callbacks, asynchronous
+                            functions, and APIs. At first, her projects were full of errors and confusing behavior. She
+                            felt exhausted and doubted whether she had what it takes to become a programmer.</p>
+
+                        <p>Instead of quitting, Lina created a schedule that balanced work, coding, and rest. She joined
+                            online coding communities, asked questions, and watched live coding sessions. Slowly, she
+                            began understanding not just how to write code, but why it worked. Her small projects became
+                            increasingly sophisticated, and she started contributing to open-source repositories.</p>
+
+                        <div class="story-quote">
+                            "The night may be long, but persistence turns those quiet hours into breakthroughs."
+                        </div>
+
+                        <p>One late night, after weeks of debugging, Lina finally built a fully functional web app for
+                            tracking personal habits. Seeing it run without errors filled her with pride and reinforced
+                            her belief that persistence pays off. Today, Lina works as a full-stack developer, mentoring
+                            other late-night learners, showing them that discipline, faith, and consistent effort can
+                            turn struggle into success.</p>
+
+                        <div
+                            style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <button class="bookmark-btn" onclick="toggleBookmark('story6')">
+                                    <i class="far fa-bookmark"></i> Bookmark
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="shareStory('story6')">
+                                    <i class="fas fa-share"></i> Share This Story
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Story 7 -->
+                <div class="story-slide" id="story7">
+                    <div class="story-image"
+                        style="background-image: url('https://images.unsplash.com/photo-1556157382-97eda2d62296?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+                        <div class="story-overlay">
+                            <h3 class="story-title">From Copy-Paste to Creativity: Jamal’s Programming Leap</h3>
+                            <div class="story-meta">
+                                <span><i class="fas fa-user"></i> Jamal Lewis</span>
+                                <span><i class="fas fa-calendar"></i> March 2022</span>
+                                <span><i class="fas fa-tag"></i> Coding / Innovation</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="story-content">
+                        <p>Jamal began coding by copying tutorials and sample projects online. At first, he felt like he
+                            was cheating—he didn’t understand why the code worked. But he kept going, experimenting and
+                            making small modifications. Slowly, he learned the logic behind each line, turning mindless
+                            copy-pasting into understanding.</p>
+
+                        <p>When Jamal tried to create his first original project—a budget tracker with automated
+                            notifications—he struggled. The app crashed repeatedly, features conflicted, and he spent
+                            days debugging. Frustrated, he considered returning to simpler tutorials. Then he reminded
+                            himself of why he started: to create solutions that help people manage their lives better.
+                            He prayed for focus and clarity, and approached the problem step by step, documenting each
+                            function and testing frequently.</p>
+
+                        <div class="story-quote">
+                            "Mastery isn’t about starting perfect; it’s about learning from every failure until your
+                            ideas come alive."
+                        </div>
+
+                        <p>After weeks of effort, Jamal completed the app. Friends and family loved it, and local small
+                            business owners requested similar tools. Jamal now runs a startup creating productivity apps
+                            and teaches beginners that coding is a journey of patience, problem-solving, and creativity.
+                            Every failure is an opportunity to innovate and grow.</p>
+
+                        <div
+                            style="margin-top: 40px; display: flex; justify-content: space-between; align-items: center;">
+                            <div>
+                                <button class="bookmark-btn" onclick="toggleBookmark('story7')">
+                                    <i class="far fa-bookmark"></i> Bookmark
+                                </button>
+                            </div>
+                            <div>
+                                <button class="btn btn-secondary" onclick="shareStory('story7')">
+                                    <i class="fas fa-share"></i> Share This Story
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+
+                <!-- Slider Navigation -->
+                <div class="slider-nav">
+                    <div class="slider-arrow" onclick="prevStory()">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+
+                    <div class="slider-dots">
+                        <div class="slider-dot active" onclick="goToStory(0)"></div>
+                        <div class="slider-dot" onclick="goToStory(1)"></div>
+                        <div class="slider-dot" onclick="goToStory(2)"></div>
+                    </div>
+
+                    <div class="slider-arrow" onclick="nextStory()">
+                        <i class="fas fa-chevron-right"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== BIBLE STORIES ===== -->
+    <section class="bible-stories">
+        <div class="container">
+            <h2 class="section-title">Timeless Bible Stories</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: var(--gray); font-size: 1.2rem;">
+                Ancient stories with eternal truths that continue to encourage us today.
+            </p>
+
+            <div class="bible-stories-grid">
+                <!-- Joseph -->
+                <div class="bible-story-card fade-in">
+                    <div class="bible-story-header">
+                        <h3>Joseph: From Pit to Palace</h3>
+                        <div class="bible-reference">Genesis 37-50</div>
+                    </div>
+                    <div class="bible-story-content">
+                        <p>Joseph's journey is one of the most dramatic stories of faith and perseverance in the Bible.
+                            Sold into slavery by his own brothers, falsely accused and imprisoned, yet he never lost
+                            faith in God's plan.</p>
+                        <p>Despite years of injustice, Joseph remained faithful. He interpreted dreams in prison, which
+                            eventually led to his promotion to second-in-command of Egypt. When famine struck, he was
+                            able to save not only Egypt but also his own family who had betrayed him.</p>
+                        <div class="bible-lesson">
+                            <div class="lesson-title">
+                                <i class="fas fa-lightbulb"></i> Lesson for Today
+                            </div>
+                            <p>What people intend for evil, God can use for good. Our present struggles may be preparing
+                                us for future purposes we can't yet imagine.</p>
+                        </div>
+                        <button class="btn btn-faith" style="margin-top: 20px;" onclick="readFullStory('joseph')">
+                            <i class="fas fa-book-open"></i> Read Full Story
+                        </button>
+                    </div>
+                </div>
+                <!-- David -->
+                <div class="bible-story-card fade-in">
+                    <div class="bible-story-header">
+                        <h3>David: From Shepherd to King</h3>
+                        <div class="bible-reference">1 Samuel 16-31; 2 Samuel 1-5</div>
+                    </div>
+                    <div class="bible-story-content">
+                        <p>David's life is a testament to courage, faith, and the heart of a true servant of God.
+                            Anointed as a young shepherd, he rose to prominence by trusting in God's guidance and facing
+                            Goliath, the giant.</p>
+                        <p>Even after being pursued by King Saul, David remained humble and patient, relying on God's
+                            timing.
+                            Eventually, he became the king of Israel, uniting the nation and establishing a dynasty
+                            according to God's plan.</p>
+                        <div class="bible-lesson">
+                            <div class="lesson-title">
+                                <i class="fas fa-lightbulb"></i> Lesson for Today
+                            </div>
+                            <p>God often chooses the unlikely to accomplish great things. Courage, faith, and patience
+                                can lead to fulfilling His purposes.</p>
+                        </div>
+                        <button class="btn btn-faith" style="margin-top: 20px;" onclick="readFullStory('david')">
+                            <i class="fas fa-book-open"></i> Read Full Story
+                        </button>
+                    </div>
+                </div>
+
+                <!-- David and Goliath -->
+                <div class="bible-story-card fade-in">
+                    <div class="bible-story-header">
+                        <h3>David and Goliath: Faith Over Fear</h3>
+                        <div class="bible-reference">1 Samuel 17</div>
+                    </div>
+                    <div class="bible-story-content">
+                        <p>David, a young shepherd boy, faced Goliath, a giant warrior feared by all of Israel.
+                            Armed with only a sling and his faith in God, David stepped forward when no one else would.
+                        </p>
+                        <p>With courage and trust in God, David struck Goliath down with a single stone, demonstrating
+                            that faith and God's power are stronger than any obstacle or fear.</p>
+                        <div class="bible-lesson">
+                            <div class="lesson-title">
+                                <i class="fas fa-lightbulb"></i> Lesson for Today
+                            </div>
+                            <p>God can use even the seemingly small and weak to accomplish great things. Trust in Him,
+                                and fear loses its power.</p>
+                        </div>
+                        <button class="btn btn-faith" style="margin-top: 20px;"
+                            onclick="readFullStory('david-goliath')">
+                            <i class="fas fa-book-open"></i> Read Full Story
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Esther -->
+                <div class="bible-story-card fade-in">
+                    <div class="bible-story-header">
+                        <h3>Esther: Courage for Such a Time</h3>
+                        <div class="bible-reference">Book of Esther</div>
+                    </div>
+                    <div class="bible-story-content">
+                        <p>Esther, a young Jewish woman, became queen of Persia during a time when her people faced
+                            extermination. Risking her own life, she approached the king unsummoned - an act that could
+                            have resulted in death.</p>
+                        <p>Her cousin Mordecai's words, "Who knows but that you have come to your royal position for
+                            such a time as this?" challenged her to see her position not as privilege but as divine
+                            placement for a purpose.</p>
+                        <div class="bible-lesson">
+                            <div class="lesson-title">
+                                <i class="fas fa-lightbulb"></i> Lesson for Today
+                            </div>
+                            <p>God positions us in specific places for specific purposes. Our influence, no matter how
+                                small it seems, can be used by God to bring about significant change.</p>
+                        </div>
+                        <button class="btn btn-courage" style="margin-top: 20px;" onclick="readFullStory('esther')">
+                            <i class="fas fa-book-open"></i> Read Full Story
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Ruth -->
+                <div class="bible-story-card fade-in">
+                    <div class="bible-story-header">
+                        <h3>Ruth: Loyalty and Redemption</h3>
+                        <div class="bible-reference">Book of Ruth</div>
+                    </div>
+                    <div class="bible-story-content">
+                        <p>After losing her husband, Ruth chose to stay with her mother-in-law Naomi rather than return
+                            to her own people. Her famous declaration, "Your people will be my people and your God my
+                            God," shows extraordinary loyalty and faith.</p>
+                        <p>Through her faithfulness in difficult circumstances, Ruth not only found provision but became
+                            part of the lineage of King David and ultimately Jesus Christ.</p>
+                        <div class="bible-lesson">
+                            <div class="lesson-title">
+                                <i class="fas fa-lightbulb"></i> Lesson for Today
+                            </div>
+                            <p>Faithfulness in small things and loyalty in relationships can lead to blessings we never
+                                imagined. God honors our commitments even when the future seems uncertain.</p>
+                        </div>
+                        <button class="btn btn-hope" style="margin-top: 20px;" onclick="readFullStory('ruth')">
+                            <i class="fas fa-book-open"></i> Read Full Story
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== MODERN STORIES ===== -->
+    <section class="modern-stories">
+        <div class="container">
+            <h2 class="section-title">Modern Stories of Encouragement</h2>
+            <p
+                style="text-align: center; max-width: 800px; margin: 0 auto 50px; color: var(--gray); font-size: 1.2rem;">
+                Contemporary testimonies of God's faithfulness in today's world.
+            </p>
+
+            <div class="story-filters">
+                <button class="filter-btn active" data-filter="all">All Stories</button>
+                <button class="filter-btn" data-filter="academic">Academic</button>
+                <button class="filter-btn" data-filter="career">Career</button>
+                <button class="filter-btn" data-filter="health">Health</button>
+                <button class="filter-btn" data-filter="relationships">Relationships</button>
+                <button class="filter-btn" data-filter="faith">Faith Journey</button>
+            </div>
+
+            <div class="stories-grid" id="modernStoriesGrid">
+                <!-- Stories will be dynamically loaded -->
+            </div>
+
+            <div style="text-align: center; margin-top: 60px;">
+                <button class="btn btn-accent" onclick="loadMoreStories()">
+                    <i class="fas fa-plus-circle"></i> Load More Stories
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== PERSONAL STORIES ===== -->
+    <section class="personal-stories" id="share-story">
+        <div class="container">
+            <div class="personal-stories-container">
+                <div class="story-journal fade-in">
+                    <div class="journal-header">
+                        <h3>Share Your Story</h3>
+                        <p style="color: var(--gray); max-width: 600px; margin: 0 auto;">Your testimony has power. Share
+                            how God has worked in your life to encourage others on their journey.</p>
+                    </div>
+
+                    <form class="journal-form" id="storyForm">
+                        <textarea
+                            placeholder="Write your story here... What challenges have you faced? How did God meet you in those moments? What did you learn? Your story could be exactly what someone needs to hear today."></textarea>
+
+                        <div class="journal-actions">
+                            <button type="button" class="btn btn-secondary" onclick="saveAsDraft()">
+                                <i class="fas fa-save"></i> Save as Draft
+                            </button>
+                            <button type="submit" class="btn btn-accent">
+                                <i class="fas fa-share-alt"></i> Share Your Story
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <div class="my-stories-list">
+                    <h3 style="text-align: center; margin-bottom: 40px; color: var(--secondary);">My Stories</h3>
+                    <div id="myStoriesContainer">
+                        <!-- User's stories will appear here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SHARE STORY MODAL ===== -->
+    <div class="modal" id="shareStoryModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeShareModal()">&times;</span>
+            <h2 style="margin-bottom: 20px;">Share Your Story with Others</h2>
+            <p style="margin-bottom: 25px; color: var(--gray);">Your story could encourage someone going through similar
+                struggles. Would you like to share it anonymously with our community?</p>
+
+            <form id="shareForm">
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--secondary);">Share
+                        As:</label>
+                    <div style="display: flex; gap: 15px; flex-wrap: wrap;">
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="radio" name="shareType" value="anonymous" checked> Anonymous
+                        </label>
+                        <label style="display: flex; align-items: center; gap: 8px; cursor: pointer;">
+                            <input type="radio" name="shareType" value="named"> With My Name
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom: 25px;">
+                    <label
+                        style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--secondary);">Category:</label>
+                    <select
+                        style="width: 100%; padding: 12px; border: 2px solid var(--light-gray); border-radius: 10px; font-size: 1rem; font-family: inherit;">
+                        <option value="">Select a category</option>
+                        <option value="faith">Faith Journey</option>
+                        <option value="academic">Academic Struggle</option>
+                        <option value="health">Health Challenge</option>
+                        <option value="relationship">Relationship Restoration</option>
+                        <option value="career">Career Guidance</option>
+                        <option value="grief">Overcoming Grief</option>
+                    </select>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button type="button" class="btn btn-secondary" onclick="closeShareModal()"
+                        style="margin-right: 15px;">Not Now</button>
+                    <button type="submit" class="btn btn-accent">
+                        <i class="fas fa-share-alt"></i> Share to Encourage Others
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="stories-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h4>Story Resources</h4>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> How to Share Your Testimony</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Bible Stories for Difficult Times</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Journaling Prompts</a></li>
+                        <li><a href="#"><i class="fas fa-chevron-right"></i> Stories by Topic</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> Back to Main Page</a></li>
+                        <li><a href="prayer-request.html"><i class="fas fa-chevron-right"></i> Prayer Requests</a></li>
+                        <li><a href="quotes.html"><i class="fas fa-chevron-right"></i> Encouraging Quotes</a></li>
+                        <li><a href="timetable.html"><i class="fas fa-chevron-right"></i> My Timetable</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Community</h4>
+                    <p style="color: #aaa; margin-bottom: 20px;">Join our community of encouragement and share your
+                        story with others who understand the journey.</p>
+
+                </div>
+
+
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; Stories of Encouragement - My Life Journey. All rights reserved. | "Let us hold unswervingly
+            to the hope we profess, for he who promised is faithful." - Hebrews 10:23
+        </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let currentSlide = 0;
+        let totalSlides = 3;
+        let bookmarkedStories = JSON.parse(localStorage.getItem('bookmarkedStories')) || [];
+        let userStories = JSON.parse(localStorage.getItem('userStories')) || [];
+        let modernStories = [];
+        let currentFilter = 'all';
+        let loadedStoryCount = 0;
+
+        // ===== INITIALIZATION =====
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize story slider
+            updateSliderDots();
+
+            // Initialize filter buttons
+            initFilterButtons();
+
+            // Initialize modern stories
+            initializeModernStories();
+            loadModernStories();
+
+            // Load user's stories
+            loadUserStories();
+
+            // Setup event listeners
+            setupEventListeners();
+
+            // Initialize animations
+            initAnimations();
+
+            // Auto-advance slider
+            setInterval(nextStory, 10000);
+        });
+
+        // ===== STORY SLIDER =====
+        function goToStory(index) {
+            // Hide current slide
+            document.querySelectorAll('.story-slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Show selected slide
+            document.querySelectorAll('.story-slide')[index].classList.add('active');
+
+            // Update current slide and dots
+            currentSlide = index;
+            updateSliderDots();
+        }
+
+        function nextStory() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            goToStory(currentSlide);
+        }
+
+        function prevStory() {
+            currentSlide = (currentSlide - 1 + totalSlides) % totalSlides;
+            goToStory(currentSlide);
+        }
+
+        function updateSliderDots() {
+            document.querySelectorAll('.slider-dot').forEach((dot, index) => {
+                dot.classList.toggle('active', index === currentSlide);
+            });
+        }
+
+        // ===== BOOKMARK FUNCTIONALITY =====
+        function toggleBookmark(storyId) {
+            const button = document.querySelector(`#${storyId} .bookmark-btn`);
+            const icon = button.querySelector('i');
+
+            if (bookmarkedStories.includes(storyId)) {
+                // Remove bookmark
+                bookmarkedStories = bookmarkedStories.filter(id => id !== storyId);
+                icon.className = 'far fa-bookmark';
+                button.classList.remove('bookmarked');
+                showNotification('Story removed from bookmarks', 'info');
+            } else {
+                // Add bookmark
+                bookmarkedStories.push(storyId);
+                icon.className = 'fas fa-bookmark';
+                button.classList.add('bookmarked');
+                showNotification('Story bookmarked!', 'success');
+            }
+
+            // Save to localStorage
+            localStorage.setItem('bookmarkedStories', JSON.stringify(bookmarkedStories));
+        }
+
+        // ===== SHARE FUNCTIONALITY =====
+        function shareStory(storyId) {
+            const storyElement = document.getElementById(storyId);
+            const title = storyElement.querySelector('.story-title').textContent;
+            const excerpt = storyElement.querySelector('.story-content p').textContent.substring(0, 150) + '...';
+
+            // Create shareable text
+            const shareText = `${title}\n\n${excerpt}\n\nRead the full story at: ${window.location.href}#${storyId}`;
+
+            // Use Web Share API if available
+            if (navigator.share) {
+                navigator.share({
+                    title: title,
+                    text: excerpt,
+                    url: window.location.href + '#' + storyId
+                }).then(() => {
+                    showNotification('Story shared successfully!', 'success');
+                }).catch(console.error);
+            } else {
+                // Fallback to copying to clipboard
+                navigator.clipboard.writeText(shareText).then(() => {
+                    showNotification('Story link copied to clipboard!', 'success');
+                });
+            }
+        }
+
+        // ===== MODERN STORIES =====
+        function initializeModernStories() {
+            modernStories = [
+                {
+                    id: 1,
+                    title: "How I Overcome Procrastination in My Studies",
+                    excerpt: "After failing two courses due to chronic procrastination, I discovered spiritual and practical strategies that transformed my study habits...",
+                    category: "academic",
+                    image: "https://images.unsplash.com/photo-1456513080510-3445092c4a74?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    readTime: "5 min",
+                    date: "Apr 15, 2023"
+                },
+                {
+                    id: 2,
+                    title: "Finding God's Purpose in a Career Change",
+                    excerpt: "Laid off from my corporate job, I felt lost until I discovered that sometimes God closes doors to redirect us to our true calling...",
+                    category: "career",
+                    image: "https://images.unsplash.com/photo-1551836026-d5c2c5af78e4?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    readTime: "7 min",
+                    date: "Mar 28, 2023"
+                },
+                {
+                    id: 3,
+                    title: "Healing from Chronic Illness Through Faith",
+                    excerpt: "Diagnosed with a chronic condition at 22, my journey taught me that healing isn't always physical - sometimes it's learning to trust God in suffering...",
+                    category: "health",
+                    image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    readTime: "8 min",
+                    date: "Feb 10, 2023"
+                },
+                {
+                    id: 4,
+                    title: "Rebuilding Trust After Betrayal",
+                    excerpt: "When my closest friend betrayed my trust, I learned that forgiveness is a process and God can restore what's broken in ways we never imagined...",
+                    category: "relationships",
+                    image: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    readTime: "6 min",
+                    date: "Jan 22, 2023"
+                },
+                {
+                    id: 5,
+                    title: "From Doubt to Deep Faith: My Spiritual Journey",
+                    excerpt: "As a science student, I struggled with faith until I realized that science and faith aren't enemies but different ways of understanding truth...",
+                    category: "faith",
+                    image: "https://images.unsplash.com/photo-1532012197267-da84d127e765?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    readTime: "9 min",
+                    date: "Dec 5, 2022"
+                },
+                {
+                    id: 6,
+                    title: "Balancing Studies, Work, and Spiritual Life",
+                    excerpt: "Working two jobs while studying full-time nearly broke me until I discovered biblical principles for balance and priorities...",
+                    category: "academic",
+                    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=600&q=80",
+                    readTime: "6 min",
+                    date: "Nov 18, 2022"
+                }
+            ];
+        }
+
+        function loadModernStories() {
+            const container = document.getElementById('modernStoriesGrid');
+            container.innerHTML = '';
+
+            let filteredStories = modernStories;
+
+            // Apply filter
+            if (currentFilter !== 'all') {
+                filteredStories = modernStories.filter(story => story.category === currentFilter);
+            }
+
+            // Load first 6 stories or all if less than 6
+            const storiesToShow = filteredStories.slice(0, Math.min(6, filteredStories.length));
+            loadedStoryCount = storiesToShow.length;
+
+            if (storiesToShow.length === 0) {
+                container.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow-light);">
+                        <i class="fas fa-book-open" style="font-size: 3.5rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h3 style="color: #666; margin-bottom: 15px;">No stories found in this category</h3>
+                        <p style="color: #888; max-width: 500px; margin: 0 auto;">Try selecting a different category or check back soon for new stories.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            storiesToShow.forEach(story => {
+                const storyElement = document.createElement('div');
+                storyElement.className = 'story-card fade-in';
+                storyElement.innerHTML = `
+                    <div class="story-card-image" style="background-image: url('${story.image}');">
+                        <div class="story-card-category">${story.category.charAt(0).toUpperCase() + story.category.slice(1)}</div>
+                    </div>
+                    <div class="story-card-content">
+                        <h4 class="story-card-title">${story.title}</h4>
+                        <p class="story-card-excerpt">${story.excerpt}</p>
+                        <div class="story-card-meta">
+                            <div class="read-time">
+                                <i class="far fa-clock"></i> ${story.readTime} read
+                            </div>
+                            <div>${story.date}</div>
+                        </div>
+                    </div>
+                `;
+
+                // Add click event to read story
+                storyElement.addEventListener('click', function () {
+                    openStoryModal(story.id);
+                });
+
+                container.appendChild(storyElement);
+            });
+        }
+
+        function loadMoreStories() {
+            const container = document.getElementById('modernStoriesGrid');
+            let filteredStories = modernStories;
+
+            if (currentFilter !== 'all') {
+                filteredStories = modernStories.filter(story => story.category === currentFilter);
+            }
+
+            // Load next 3 stories
+            const nextStories = filteredStories.slice(loadedStoryCount, loadedStoryCount + 3);
+
+            if (nextStories.length === 0) {
+                showNotification('No more stories to load', 'info');
+                return;
+            }
+
+            nextStories.forEach(story => {
+                const storyElement = document.createElement('div');
+                storyElement.className = 'story-card fade-in';
+                storyElement.innerHTML = `
+                    <div class="story-card-image" style="background-image: url('${story.image}');">
+                        <div class="story-card-category">${story.category.charAt(0).toUpperCase() + story.category.slice(1)}</div>
+                    </div>
+                    <div class="story-card-content">
+                        <h4 class="story-card-title">${story.title}</h4>
+                        <p class="story-card-excerpt">${story.excerpt}</p>
+                        <div class="story-card-meta">
+                            <div class="read-time">
+                                <i class="far fa-clock"></i> ${story.readTime} read
+                            </div>
+                            <div>${story.date}</div>
+                        </div>
+                    </div>
+                `;
+
+                storyElement.addEventListener('click', function () {
+                    openStoryModal(story.id);
+                });
+
+                container.appendChild(storyElement);
+            });
+
+            loadedStoryCount += nextStories.length;
+
+            // Scroll to newly loaded stories
+            const lastStory = container.lastElementChild;
+            lastStory.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        // ===== FILTER BUTTONS =====
+        function initFilterButtons() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function () {
+                    // Update active button
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    this.classList.add('active');
+
+                    // Update filter and reload stories
+                    currentFilter = this.getAttribute('data-filter');
+                    loadedStoryCount = 0;
+                    loadModernStories();
+                });
+            });
+        }
+
+        // ===== USER STORIES =====
+        function loadUserStories() {
+            const container = document.getElementById('myStoriesContainer');
+
+            if (userStories.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 40px; background: white; border-radius: var(--border-radius); box-shadow: var(--shadow-light);">
+                        <i class="fas fa-pen" style="font-size: 3rem; color: #ccc; margin-bottom: 20px;"></i>
+                        <h4 style="color: #666; margin-bottom: 15px;">No stories yet</h4>
+                        <p style="color: #888; max-width: 500px; margin: 0 auto;">Share your first story using the form above. Your testimony could encourage someone today!</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = '';
+
+            // Sort by date (newest first)
+            userStories.sort((a, b) => new Date(b.date) - new Date(a.date));
+
+            userStories.forEach((story, index) => {
+                const storyElement = document.createElement('div');
+                storyElement.className = 'my-story-item fade-in';
+                storyElement.innerHTML = `
+                    <div class="my-story-date">
+                        <i class="far fa-calendar"></i> ${formatDate(story.date)}
+                    </div>
+                    <div class="my-story-content">${story.content}</div>
+                    <div class="my-story-actions">
+                        <button class="btn btn-secondary" onclick="editStory(${index})">
+                            <i class="fas fa-edit"></i> Edit
+                        </button>
+                        <button class="btn btn-accent" onclick="shareUserStory(${index})">
+                            <i class="fas fa-share-alt"></i> Share
+                        </button>
+                        <button class="btn" style="background: #f8f9fa; color: var(--dark);" onclick="deleteStory(${index})">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </div>
+                `;
+                container.appendChild(storyElement);
+            });
+        }
+
+        function saveUserStory(content) {
+            const newStory = {
+                content: content,
+                date: new Date().toISOString()
+            };
+
+            userStories.unshift(newStory);
+            localStorage.setItem('userStories', JSON.stringify(userStories));
+            loadUserStories();
+            showNotification('Story saved successfully!', 'success');
+        }
+
+        function editStory(index) {
+            const story = userStories[index];
+            const newContent = prompt('Edit your story:', story.content);
+
+            if (newContent && newContent !== story.content) {
+                userStories[index].content = newContent;
+                userStories[index].date = new Date().toISOString();
+                localStorage.setItem('userStories', JSON.stringify(userStories));
+                loadUserStories();
+                showNotification('Story updated!', 'success');
+            }
+        }
+
+        function deleteStory(index) {
+            if (confirm('Are you sure you want to delete this story?')) {
+                userStories.splice(index, 1);
+                localStorage.setItem('userStories', JSON.stringify(userStories));
+                loadUserStories();
+                showNotification('Story deleted', 'info');
+            }
+        }
+
+        function shareUserStory(index) {
+            const story = userStories[index];
+            const modal = document.getElementById('shareStoryModal');
+            modal.style.display = 'flex';
+
+            // Setup form submission
+            document.getElementById('shareForm').onsubmit = function (e) {
+                e.preventDefault();
+                const shareType = document.querySelector('input[name="shareType"]:checked').value;
+
+                if (shareType === 'anonymous') {
+                    showNotification('Story shared anonymously with the community!', 'success');
+                } else {
+                    showNotification('Story shared with your name! Thank you for your courage.', 'success');
+                }
+
+                closeShareModal();
+                return false;
+            };
+        }
+
+        // ===== FORM HANDLING =====
+        function setupEventListeners() {
+            // Story form submission
+            document.getElementById('storyForm').addEventListener('submit', function (e) {
+                e.preventDefault();
+                const textarea = this.querySelector('textarea');
+                const content = textarea.value.trim();
+
+                if (content.length < 50) {
+                    showNotification('Please write a bit more (at least 50 characters)', 'info');
+                    return;
+                }
+
+                saveUserStory(content);
+                textarea.value = '';
+
+                // Ask if they want to share with community
+                setTimeout(() => {
+                    if (confirm('Would you like to share this story with our community to encourage others?')) {
+                        shareUserStory(0); // Share the most recent story
+                    }
+                }, 500);
+            });
+        }
+
+        function saveAsDraft() {
+            const textarea = document.querySelector('#storyForm textarea');
+            const content = textarea.value.trim();
+
+            if (content.length === 0) {
+                showNotification('Nothing to save', 'info');
+                return;
+            }
+
+            localStorage.setItem('storyDraft', content);
+            showNotification('Draft saved!', 'success');
+        }
+
+        function loadDraft() {
+            const draft = localStorage.getItem('storyDraft');
+            if (draft) {
+                document.querySelector('#storyForm textarea').value = draft;
+                showNotification('Draft loaded', 'info');
+            }
+        }
+
+        // ===== MODAL FUNCTIONS =====
+        function openStoryModal(storyId) {
+            const story = modernStories.find(s => s.id === storyId);
+            if (!story) return;
+
+            // In a real app, this would open a modal with the full story
+            // For now, we'll show an alert with the option to read more
+            const readMore = confirm(`"${story.title}"\n\n${story.excerpt}\n\nWould you like to read the full story?`);
+
+            if (readMore) {
+                // Scroll to featured stories and highlight
+                document.querySelector('.featured-stories').scrollIntoView({ behavior: 'smooth' });
+                showNotification('Check our featured stories for complete testimonies!', 'info');
+            }
+        }
+
+        function openShareModal() {
+            document.getElementById('shareStoryModal').style.display = 'flex';
+        }
+
+        function closeShareModal() {
+            document.getElementById('shareStoryModal').style.display = 'none';
+        }
+
+        // ===== BIBLE STORIES =====
+        function readFullStory(story) {
+            const stories = {
+                joseph: {
+                    title: "Joseph: From Pit to Palace",
+                    reference: "Genesis 37-50",
+                    summary: "A story of betrayal, faithfulness, and divine providence showing how God can use even painful circumstances for good."
+                },
+                esther: {
+                    title: "Esther: Courage for Such a Time",
+                    reference: "Book of Esther",
+                    summary: "A story of courage and divine timing demonstrating how God positions people for specific purposes."
+                },
+                ruth: {
+                    title: "Ruth: Loyalty and Redemption",
+                    reference: "Book of Ruth",
+                    summary: "A story of loyalty, faithfulness, and redemption showing how God honors commitment and provides in unexpected ways."
+                }
+            };
+
+            const selected = stories[story];
+            alert(`${selected.title}\n\nBible Reference: ${selected.reference}\n\n${selected.summary}\n\nOpen your Bible to read the full account!`);
+        }
+
+        // ===== UTILITY FUNCTIONS =====
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            return date.toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'long',
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: ${type === 'success' ? '#28a745' : type === 'error' ? '#dc3545' : '#17a2b8'};
+                color: white;
+                padding: 18px 30px;
+                border-radius: 15px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+                z-index: 9999;
+                animation: slideUp 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+                max-width: 400px;
+                font-weight: 600;
+                font-size: 1.05rem;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+
+            // Add fade out animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateY(0); }
+                    to { opacity: 0; transform: translateY(-20px); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        function initAnimations() {
+            // Add fade-in class to elements as they come into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '50px'
+            });
+
+            // Observe all elements with fade-in class
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Load draft if exists
+            const draft = localStorage.getItem('storyDraft');
+            if (draft) {
+                const loadDraftBtn = document.createElement('button');
+                loadDraftBtn.className = 'btn';
+                loadDraftBtn.innerHTML = '<i class="fas fa-file-import"></i> Load Draft';
+                loadDraftBtn.style.marginLeft = '15px';
+                loadDraftBtn.onclick = loadDraft;
+
+                document.querySelector('.journal-actions').appendChild(loadDraftBtn);
+            }
+        }
+
+        // ===== BIBLE VERSE OF THE DAY =====
+        function getBibleVerse() {
+            const verses = [
+                {
+                    verse: "For I know the plans I have for you, declares the LORD, plans for welfare and not for evil, to give you a future and a hope.",
+                    reference: "Jeremiah 29:11"
+                },
+                {
+                    verse: "And we know that for those who love God all things work together for good, for those who are called according to his purpose.",
+                    reference: "Romans 8:28"
+                },
+                {
+                    verse: "I can do all things through him who strengthens me.",
+                    reference: "Philippians 4:13"
+                },
+                {
+                    verse: "The LORD is my strength and my shield; in him my heart trusts, and I am helped; my heart exults, and with my song I give thanks to him.",
+                    reference: "Psalm 28:7"
+                }
+            ];
+
+            const today = new Date();
+            const dayOfYear = Math.floor((today - new Date(today.getFullYear(), 0, 0)) / 1000 / 60 / 60 / 24);
+            const verse = verses[dayOfYear % verses.length];
+
+            // Update hero section with verse
+            const hero = document.querySelector('.stories-hero .hero-content');
+            const verseElement = document.createElement('div');
+            verseElement.style.cssText = `
+                margin-top: 40px;
+                padding: 20px;
+                background: rgba(255,255,255,0.15);
+                border-radius: 15px;
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255,255,255,0.2);
+                font-style: italic;
+                font-size: 1.2rem;
+            `;
+            verseElement.innerHTML = `
+                <div>${verse.verse}</div>
+                <div style="margin-top: 10px; font-weight: 600; font-size: 1rem; font-style: normal;">- ${verse.reference}</div>
+            `;
+
+            hero.appendChild(verseElement);
+        }
+
+        // Call this on page load
+        getBibleVerse();
+
+        // ===== PRINT/SAVE STORY =====
+        function printStory(storyId) {
+            const storyElement = document.getElementById(storyId);
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <html>
+                <head>
+                    <title>Story of Encouragement</title>
+                    <style>
+                        body { font-family: Georgia, serif; line-height: 1.8; padding: 40px; max-width: 800px; margin: 0 auto; }
+                        h1 { color: #166088; margin-bottom: 30px; }
+                        .meta { color: #666; margin-bottom: 30px; font-style: italic; }
+                        .content { font-size: 1.1rem; }
+                        .quote { background: #f8f9fa; padding: 20px; border-left: 4px solid #4a6fa5; margin: 30px 0; font-style: italic; }
+                        @media print {
+                            body { padding: 0; }
+                            .no-print { display: none; }
+                        }
+                    </style>
+                </head>
+                <body>
+                    <h1>${storyElement.querySelector('.story-title').textContent}</h1>
+                    <div class="meta">${storyElement.querySelector('.story-meta').innerHTML}</div>
+                    <div class="content">${storyElement.querySelector('.story-content').innerHTML}</div>
+                    <div class="no-print" style="margin-top: 50px; text-align: center;">
+                        <button onclick="window.print()" style="padding: 10px 20px; background: #4a6fa5; color: white; border: none; border-radius: 5px; cursor: pointer;">Print Story</button>
+                    </div>
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+        }
+
+        // Add print buttons to featured stories
+        document.addEventListener('DOMContentLoaded', function () {
+            // Add print button to each featured story
+            document.querySelectorAll('.story-slide').forEach(slide => {
+                const actions = slide.querySelector('.story-content > div:last-child');
+                const printBtn = document.createElement('button');
+                printBtn.className = 'btn';
+                printBtn.innerHTML = '<i class="fas fa-print"></i> Print';
+                printBtn.style.background = '#6c757d';
+                printBtn.onclick = function () {
+                    printStory(slide.id);
+                };
+
+                actions.querySelector('div:first-child').appendChild(printBtn);
+            });
+        });
+    </script>
+</body>
+
+</html>

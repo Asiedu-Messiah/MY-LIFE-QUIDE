@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Daily Growth Planner</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        :root {
+            --primary-dark: #0f172a;
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --accent-gold: #f59e0b;
+            --accent-red: #dc2626;
+            --success-green: #10b981;
+            --card-bg: rgba(30, 41, 59, 0.7);
+            --text-light: #f8fafc;
+            --text-muted: #cbd5e1;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: var(--text-light);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* God First Page */
+        #god-first {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0c0b1d 0%, #1a1b2e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            text-align: center;
+            padding: 30px;
+        }
+
+        .god-first-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        #god-first h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #f59e0b, #f97316);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        #god-first .verse {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+            font-style: italic;
+            margin: 30px 0;
+            padding: 20px;
+            border-left: 4px solid var(--accent-gold);
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 0 10px 10px 0;
+        }
+
+        #god-first p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .prayer-moment {
+            background: rgba(59, 130, 246, 0.1);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 30px 0;
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .prayer-moment h3 {
+            color: var(--secondary-blue);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .god-first-btn {
+            display: inline-block;
+            padding: 16px 45px;
+            background: linear-gradient(135deg, var(--accent-gold), #ea580c);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 8px 25px rgba(245, 158, 11, 0.3);
+            transition: all 0.3s;
+        }
+
+        .god-first-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.4);
+            background: linear-gradient(135deg, #fbbf24, #d97706);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: none;
+        }
+
+        /* Header */
+        .main-header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding: 30px;
+            background: var(--card-bg);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .date-display {
+            font-size: 1.1rem;
+            color: var(--accent-gold);
+            margin-bottom: 10px;
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(to right, var(--text-light), var(--secondary-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .daily-mantra {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            border-left: 3px solid var(--success-green);
+        }
+
+        /* Goals Grid */
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .goal-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .goal-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .goal-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 1.8rem;
+        }
+
+        .spiritual .goal-icon {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .professional .goal-icon {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+        }
+
+        .personal .goal-icon {
+            background: linear-gradient(135deg, #10b981, #059669);
+        }
+
+        .health .goal-icon {
+            background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        }
+
+        .goal-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .goal-subtitle {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .goal-list {
+            list-style: none;
+            margin: 20px 0;
+        }
+
+        .goal-item {
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            border-left: 3px solid transparent;
+        }
+
+        .goal-item:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border-left-color: var(--secondary-blue);
+        }
+
+        .goal-item i {
+            margin-right: 12px;
+            color: var(--secondary-blue);
+        }
+
+        .action-steps {
+            background: rgba(16, 185, 129, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin-top: 25px;
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+
+        .action-steps h4 {
+            color: var(--success-green);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-step {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 24px;
+            height: 24px;
+            background: var(--success-green);
+            color: white;
+            border-radius: 50%;
+            text-align: center;
+            line-height: 24px;
+            margin-right: 12px;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* Progress Section */
+        .progress-section {
+            background: var(--card-bg);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 40px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .progress-title {
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .progress-stats {
+            display: flex;
+            gap: 20px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 15px 25px;
+            background: rgba(15, 23, 42, 0.5);
+            border-radius: 15px;
+            min-width: 120px;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .progress-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .progress-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .progress-label {
+            min-width: 150px;
+            font-weight: 500;
+        }
+
+        .progress-bar-container {
+            flex: 1;
+            height: 12px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 6px;
+            transition: width 1s ease;
+        }
+
+        .spiritual-progress {
+            background: linear-gradient(90deg, #f59e0b, #fbbf24);
+        }
+
+        .professional-progress {
+            background: linear-gradient(90deg, #3b82f6, #60a5fa);
+        }
+
+        .personal-progress {
+            background: linear-gradient(90deg, #10b981, #34d399);
+        }
+
+        .health-progress {
+            background: linear-gradient(90deg, #8b5cf6, #a78bfa);
+        }
+
+        /* Daily Commitment */
+        .commitment-section {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, rgba(30, 64, 175, 0.2), rgba(15, 23, 42, 0.8));
+            border-radius: 20px;
+            margin-bottom: 40px;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+        }
+
+        .commitment-title {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--text-light);
+        }
+
+        .commitment-text {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            max-width: 700px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .commitment-actions {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .start-day-btn {
+            background: linear-gradient(135deg, var(--success-green), #059669);
+            color: white;
+        }
+
+        .start-day-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+        }
+
+        .reset-btn {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--text-light);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .reset-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-quote {
+            font-style: italic;
+            color: var(--accent-gold);
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #god-first h1 {
+                font-size: 2.8rem;
+            }
+
+            .god-first-btn {
+                padding: 14px 35px;
+                font-size: 1.1rem;
+            }
+
+            .goals-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .main-title {
+                font-size: 2.2rem;
+            }
+
+            .progress-stats {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .stat-box {
+                min-width: 100px;
+                padding: 12px 20px;
+            }
+
+            .commitment-actions {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .action-btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #god-first h1 {
+                font-size: 2.2rem;
+            }
+
+            .goal-card {
+                padding: 20px;
+            }
+
+            .goal-header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .goal-icon {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+
+            .progress-header {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .progress-item {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+
+            .progress-bar-container {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- God First Page -->
+    <div id="god-first">
+        <div class="god-first-content">
+            <h1>PUT GOD FIRST</h1>
+            <p>Before planning the day's work, I start with the foundation of faith. Success without spiritual grounding
+                is empty achievement.</p>
+
+            <div class="verse">
+                "But seek first his kingdom and his righteousness, and all these things will be given to you as well." -
+                Matthew 6:33
+            </div>
+
+            <p>Every goal, every achievement, every step forward begins with aligning my will with divine purpose.
+                Today's work is an offering, not just a to-do list.</p>
+
+            <div class="prayer-moment">
+                <h3><i class="fas fa-hands-praying"></i> Morning Prayer Focus</h3>
+                <p>Lord, guide my hands and mind today. Let my work reflect Your excellence. Help me to serve through my
+                    skills, to learn with humility, and to grow in wisdom. May my progress bring glory to You.</p>
+            </div>
+
+            <button class="god-first-btn" id="continue-btn">
+                Begin Daily Planning <i class="fas fa-arrow-right"></i>
+            </button>
+
+            <p style="margin-top: 30px; color: #94a3b8; font-size: 0.95rem;">
+                <i class="fas fa-lightbulb"></i> Today's intention: Work as worship, growth as gratitude
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" id="main-container">
+        <!-- Header -->
+        <header class="main-header">
+            <div class="date-display" id="current-date">
+                <!-- Date will be inserted by JavaScript -->
+            </div>
+            <h1 class="main-title">My Daily Growth Plan</h1>
+            <div class="daily-mantra">
+                <i class="fas fa-quote-left"></i> Today I build the future through disciplined action and faithful
+                execution. Small steps, daily practiced, create lasting change.
+            </div>
+        </header>
+
+        <!-- Goals Grid -->
+        <div class="goals-grid">
+            <!-- Spiritual Growth -->
+            <div class="goal-card spiritual">
+                <div class="goal-header">
+                    <div class="goal-icon">
+                        <i class="fas fa-pray"></i>
+                    </div>
+                    <div>
+                        <h3 class="goal-title">Spiritual Foundation</h3>
+                        <p class="goal-subtitle">Nourish the soul, align with purpose</p>
+                    </div>
+                </div>
+                <ul class="goal-list">
+                    <li class="goal-item">
+                        <i class="fas fa-bible"></i>
+                        <span>Morning prayer and scripture reading (15 min)</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-journal-whills"></i>
+                        <span>Gratitude journal - 3 specific things I'm thankful for</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-hands"></i>
+                        <span>Silent meditation before starting work (5 min)</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-heart"></i>
+                        <span>One intentional act of kindness today</span>
+                    </li>
+                </ul>
+                <div class="action-steps">
+                    <h4><i class="fas fa-play-circle"></i> How I'll Achieve This</h4>
+                    <div class="action-step">
+                        <span class="step-number">1</span>
+                        <span>Wake up 30 minutes earlier than usual</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">2</span>
+                        <span>Use Bible app for guided reading plan</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">3</span>
+                        <span>Keep journal by bed for morning/evening entries</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Development -->
+            <div class="goal-card professional">
+                <div class="goal-header">
+                    <div class="goal-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <div>
+                        <h3 class="goal-title">Professional Growth</h3>
+                        <p class="goal-subtitle">Build skills, create value, advance career</p>
+                    </div>
+                </div>
+                <ul class="goal-list">
+                    <li class="goal-item">
+                        <i class="fas fa-code"></i>
+                        <span>Complete one programming challenge or tutorial</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-book-open"></i>
+                        <span>Study IT fundamentals for 45 minutes</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-project-diagram"></i>
+                        <span>Work on portfolio project (minimum 1 hour)</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-network-wired"></i>
+                        <span>Connect with one professional in my field</span>
+                    </li>
+                </ul>
+                <div class="action-steps">
+                    <h4><i class="fas fa-play-circle"></i> How I'll Achieve This</h4>
+                    <div class="action-step">
+                        <span class="step-number">1</span>
+                        <span>Use Pomodoro technique: 25 min work, 5 min break</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">2</span>
+                        <span>Start with hardest technical task when mind is freshest</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">3</span>
+                        <span>Join one online tech community discussion</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Personal Development -->
+            <div class="goal-card personal">
+                <div class="goal-header">
+                    <div class="goal-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div>
+                        <h3 class="goal-title">Personal Mastery</h3>
+                        <p class="goal-subtitle">Develop character, mindset, and habits</p>
+                    </div>
+                </div>
+                <ul class="goal-list">
+                    <li class="goal-item">
+                        <i class="fas fa-book"></i>
+                        <span>Read 20 pages of a growth-focused book</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-language"></i>
+                        <span>Practice communication skills (15 min)</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-tasks"></i>
+                        <span>Review and adjust weekly/monthly goals</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-comments"></i>
+                        <span>Have one meaningful conversation (not small talk)</span>
+                    </li>
+                </ul>
+                <div class="action-steps">
+                    <h4><i class="fas fa-play-circle"></i> How I'll Achieve This</h4>
+                    <div class="action-step">
+                        <span class="step-number">1</span>
+                        <span>Schedule reading time during lunch break</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">2</span>
+                        <span>Practice explaining technical concepts simply</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">3</span>
+                        <span>Use voice recorder to practice articulation</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Health & Wellness -->
+            <div class="goal-card health">
+                <div class="goal-header">
+                    <div class="goal-icon">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <div>
+                        <h3 class="goal-title">Health & Energy</h3>
+                        <p class="goal-subtitle">Fuel the body, sustain the mind</p>
+                    </div>
+                </div>
+                <ul class="goal-list">
+                    <li class="goal-item">
+                        <i class="fas fa-running"></i>
+                        <span>30 minutes of exercise (any type)</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-apple-alt"></i>
+                        <span>Eat 3 nutrient-dense meals, no junk food</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-bed"></i>
+                        <span>7-8 hours of quality sleep tonight</span>
+                    </li>
+                    <li class="goal-item">
+                        <i class="fas fa-glass-water"></i>
+                        <span>Drink 2 liters of water throughout day</span>
+                    </li>
+                </ul>
+                <div class="action-steps">
+                    <h4><i class="fas fa-play-circle"></i> How I'll Achieve This</h4>
+                    <div class="action-step">
+                        <span class="step-number">1</span>
+                        <span>Prepare meals in advance to avoid unhealthy choices</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">2</span>
+                        <span>Use fitness app for guided 30-minute workouts</span>
+                    </div>
+                    <div class="action-step">
+                        <span class="step-number">3</span>
+                        <span>Set phone to "Do Not Disturb" 1 hour before bed</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Progress Tracking -->
+        <section class="progress-section">
+            <div class="progress-header">
+                <h2 class="progress-title">Today's Progress</h2>
+                <div class="progress-stats">
+                    <div class="stat-box">
+                        <div class="stat-value" id="completed-count">0</div>
+                        <div class="stat-label">Completed</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="total-count">16</div>
+                        <div class="stat-label">Total Goals</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-value" id="progress-percent">0%</div>
+                        <div class="stat-label">Progress</div>
+                    </div>
+                </div>
+            </div>
+            <div class="progress-bars">
+                <div class="progress-item">
+                    <span class="progress-label">Spiritual Growth</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar spiritual-progress" id="spiritual-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Professional Development</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar professional-progress" id="professional-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Personal Mastery</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar personal-progress" id="personal-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+                <div class="progress-item">
+                    <span class="progress-label">Health & Wellness</span>
+                    <div class="progress-bar-container">
+                        <div class="progress-bar health-progress" id="health-bar" style="width: 0%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Daily Commitment -->
+        <section class="commitment-section">
+            <h2 class="commitment-title">Today's Commitment</h2>
+            <p class="commitment-text">
+                I commit to showing up fully today - not just going through motions, but engaging with purpose.
+                Each checked box represents a small victory. Each completed task builds the person I'm becoming.
+                Today's discipline is tomorrow's freedom.
+            </p>
+            <div class="commitment-actions">
+                <button class="action-btn start-day-btn" id="start-day-btn">
+                    <i class="fas fa-play"></i> Start My Productive Day
+                </button>
+                <button class="action-btn reset-btn" id="reset-progress">
+                    <i class="fas fa-redo"></i> Reset Progress
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p class="footer-quote">"We are what we repeatedly do. Excellence, then, is not an act, but a habit." -
+                Aristotle</p>
+            <p>Daily Growth System v1.0 • Designed for consistent progress • Remember: God first, growth follows</p>
+            <p style="margin-top: 15px; font-size: 0.85rem; color: #64748b;">
+                <i class="fas fa-seedling"></i> Each day is a seed. Plant wisely, nurture consistently.
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Format and display current date
+        function updateDate() {
+            const now = new Date();
+            const options = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+            const formattedDate = now.toLocaleDateString('en-US', options);
+            document.getElementById('current-date').textContent = formattedDate;
+        }
+
+        // Initialize goal tracking
+        let completedGoals = 0;
+        const totalGoals = 16;
+        const goalItems = document.querySelectorAll('.goal-item');
+        const progressBars = {
+            spiritual: document.getElementById('spiritual-bar'),
+            professional: document.getElementById('professional-bar'),
+            personal: document.getElementById('personal-bar'),
+            health: document.getElementById('health-bar')
+        };
+
+        // Track goal completion by category
+        const categoryCounts = {
+            spiritual: { completed: 0, total: 4 },
+            professional: { completed: 0, total: 4 },
+            personal: { completed: 0, total: 4 },
+            health: { completed: 0, total: 4 }
+        };
+
+        // Update progress display
+        function updateProgress() {
+            const completedCount = completedGoals;
+            const progressPercent = totalGoals > 0 ? Math.round((completedCount / totalGoals) * 100) : 0;
+
+            document.getElementById('completed-count').textContent = completedCount;
+            document.getElementById('progress-percent').textContent = `${progressPercent}%`;
+
+            // Update progress bars for each category
+            for (const category in progressBars) {
+                const percentage = categoryCounts[category].total > 0 ?
+                    (categoryCounts[category].completed / categoryCounts[category].total) * 100 : 0;
+                progressBars[category].style.width = `${percentage}%`;
+            }
+        }
+
+        // Toggle goal completion
+        function toggleGoalCompletion(item) {
+            const category = item.closest('.goal-card').classList[1]; // spiritual, professional, etc.
+            const isCompleted = item.classList.toggle('completed');
+
+            if (isCompleted) {
+                completedGoals++;
+                categoryCounts[category].completed++;
+                item.style.borderLeftColor = '#10b981';
+                item.style.background = 'rgba(16, 185, 129, 0.15)';
+                item.innerHTML = `<i class="fas fa-check-circle" style="color:#10b981;"></i> <span style="text-decoration: line-through; opacity:0.8;">${item.textContent.trim()}</span>`;
+            } else {
+                completedGoals--;
+                categoryCounts[category].completed--;
+                item.style.borderLeftColor = '#3b82f6';
+                item.style.background = 'rgba(15, 23, 42, 0.5)';
+
+                // Restore original content
+                const iconClass = category === 'spiritual' ? 'fas fa-bible' :
+                    category === 'professional' ? 'fas fa-code' :
+                        category === 'personal' ? 'fas fa-book' : 'fas fa-running';
+                const text = item.querySelector('span').textContent;
+                item.innerHTML = `<i class="${iconClass}"></i> <span>${text}</span>`;
+            }
+
+            updateProgress();
+        }
+
+        // Start the day function
+        function startDay() {
+            const startBtn = document.getElementById('start-day-btn');
+            startBtn.innerHTML = '<i class="fas fa-check-circle"></i> Day Started!';
+            startBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+            startBtn.disabled = true;
+
+            // Show confirmation message
+            alert('Day started! Remember: One task at a time, one hour at a time. You\'ve got this!');
+
+            // Enable all goal items
+            goalItems.forEach(item => {
+                item.style.cursor = 'pointer';
+                item.title = 'Click to mark as complete';
+            });
+        }
+
+        // Reset progress
+        function resetProgress() {
+            if (confirm('Reset all progress for today?')) {
+                completedGoals = 0;
+
+                // Reset category counts
+                for (const category in categoryCounts) {
+                    categoryCounts[category].completed = 0;
+                }
+
+                // Reset all goal items
+                goalItems.forEach(item => {
+                    item.classList.remove('completed');
+                    item.style.borderLeftColor = 'transparent';
+                    item.style.background = 'rgba(15, 23, 42, 0.5)';
+                    item.style.cursor = 'default';
+
+                    // Restore original icons based on category
+                    const card = item.closest('.goal-card');
+                    const category = card.classList[1];
+                    const iconClass = category === 'spiritual' ? 'fas fa-bible' :
+                        category === 'professional' ? 'fas fa-code' :
+                            category === 'personal' ? 'fas fa-book' : 'fas fa-running';
+                    const text = item.querySelector('span') ? item.querySelector('span').textContent : item.textContent.trim();
+                    item.innerHTML = `<i class="${iconClass}"></i> <span>${text}</span>`;
+                });
+
+                // Reset start button
+                const startBtn = document.getElementById('start-day-btn');
+                startBtn.innerHTML = '<i class="fas fa-play"></i> Start My Productive Day';
+                startBtn.style.background = 'linear-gradient(135deg, #10b981, #059669)';
+                startBtn.disabled = false;
+
+                updateProgress();
+            }
+        }
+
+        // Transition from God First page
+        function proceedToContent() {
+            const godFirstPage = document.getElementById('god-first');
+            const mainContainer = document.getElementById('main-container');
+            const continueBtn = document.getElementById('continue-btn');
+
+            continueBtn.disabled = true;
+            continueBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+
+            // Add exit animation
+            godFirstPage.style.opacity = '0';
+            godFirstPage.style.transform = 'scale(0.95)';
+            godFirstPage.style.transition = 'all 1s ease';
+
+            setTimeout(() => {
+                godFirstPage.style.display = 'none';
+                mainContainer.style.display = 'block';
+
+                // Fade in main content
+                setTimeout(() => {
+                    mainContainer.style.opacity = '1';
+                    mainContainer.style.transition = 'opacity 0.8s ease';
+                }, 50);
+
+                // Enable goal items after day is started
+                goalItems.forEach(item => {
+                    item.addEventListener('click', function () {
+                        const startBtn = document.getElementById('start-day-btn');
+                        if (startBtn.disabled) {
+                            toggleGoalCompletion(this);
+                        } else {
+                            alert('Please click "Start My Productive Day" first!');
+                        }
+                    });
+                });
+
+                // Restore button
+                continueBtn.disabled = false;
+                continueBtn.innerHTML = 'Begin Daily Planning <i class="fas fa-arrow-right"></i>';
+            }, 1000);
+        }
+
+        // Initialize when page loads
+        document.addEventListener('DOMContentLoaded', function () {
+            updateDate();
+            updateProgress();
+
+            // Set up event listeners
+            document.getElementById('continue-btn').addEventListener('click', proceedToContent);
+            document.getElementById('start-day-btn').addEventListener('click', startDay);
+            document.getElementById('reset-progress').addEventListener('click', resetProgress);
+
+            // Initialize main container
+            document.getElementById('main-container').style.opacity = '0';
+
+            // Add keyboard shortcut for God First page
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Enter' && document.getElementById('god-first').style.display !== 'none') {
+                    proceedToContent();
+                }
+            });
+        });
+
+        // Add visual feedback for goal items
+        goalItems.forEach(item => {
+            item.addEventListener('mouseenter', function () {
+                if (!this.classList.contains('completed')) {
+                    this.style.transform = 'translateX(5px)';
+                }
+            });
+
+            item.addEventListener('mouseleave', function () {
+                this.style.transform = 'translateX(0)';
+            });
+        });
+    </script>
+</body>
+
+</html>

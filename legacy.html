@@ -1,0 +1,2110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Legacy & Wealth - My Life Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* ===== BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --gold: #FFD700;
+            --gold-light: #FFF8DC;
+            --gold-dark: #D4AF37;
+            --silver: #C0C0C0;
+            --bronze: #CD7F32;
+            --wealth-green: #2E8B57;
+            --wealth-blue: #1E3A8A;
+            --wealth-purple: #6A0DAD;
+            --primary: #4a6fa5;
+            --secondary: #166088;
+            --accent: #ff6b6b;
+            --light: #f8f9fa;
+            --dark: #1a1a2e;
+            --darker: #0d0d1a;
+            --shadow: 0 10px 40px rgba(0, 0, 0, 0.25);
+            --shadow-light: 0 5px 20px rgba(0, 0, 0, 0.15);
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --border-radius: 20px;
+            --gradient-gold: linear-gradient(135deg, #FFD700, #D4AF37, #B8860B);
+            --gradient-wealth: linear-gradient(135deg, #2E8B57, #1E3A8A, #6A0DAD);
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.7;
+            color: #f0f0f0;
+            background: var(--darker);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(46, 139, 87, 0.03) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(106, 13, 173, 0.03) 0%, transparent 50%);
+            z-index: -1;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 16px 40px;
+            background: var(--gradient-gold);
+            color: var(--dark);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            text-align: center;
+            font-size: 1.1rem;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-wealth);
+            z-index: -1;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.3);
+            color: white;
+        }
+
+        .btn:hover::before {
+            opacity: 1;
+        }
+
+        .btn-secondary {
+            background: var(--gradient-wealth);
+            color: white;
+        }
+
+        .btn-secondary::before {
+            background: var(--gradient-gold);
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(45deg, var(--gold), var(--wealth-green), var(--wealth-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        /* ===== GOD FIRST PAGE ===== */
+        .god-first-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 50%, #16213e 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .god-first-page::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 70%, rgba(46, 139, 87, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(106, 13, 173, 0.1) 0%, transparent 50%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 0.5;
+            }
+
+            50% {
+                opacity: 1;
+            }
+        }
+
+        .cross-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 60vw;
+            color: rgba(255, 215, 0, 0.03);
+            z-index: 0;
+            animation: float 20s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) rotate(0deg);
+            }
+
+            50% {
+                transform: translate(-50%, -55%) rotate(180deg);
+            }
+        }
+
+        .god-first-content {
+            text-align: center;
+            color: white;
+            z-index: 1;
+            position: relative;
+            max-width: 800px;
+            padding: 60px;
+            background: rgba(26, 26, 46, 0.7);
+            backdrop-filter: blur(20px);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            box-shadow: var(--shadow);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .god-first-title {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            background: linear-gradient(45deg, var(--gold), #ffffff, var(--gold));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .bible-verse {
+            font-size: 1.8rem;
+            font-style: italic;
+            margin: 2.5rem 0;
+            padding: 2rem;
+            background: rgba(212, 175, 55, 0.1);
+            border-radius: 15px;
+            position: relative;
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            line-height: 1.6;
+        }
+
+        .bible-verse::before,
+        .bible-verse::after {
+            content: '"';
+            font-size: 4rem;
+            color: var(--gold);
+            position: absolute;
+            opacity: 0.5;
+        }
+
+        .bible-verse::before {
+            top: -10px;
+            left: 15px;
+        }
+
+        .bible-verse::after {
+            bottom: -40px;
+            right: 15px;
+        }
+
+        .verse-reference {
+            display: block;
+            margin-top: 1.5rem;
+            font-size: 1.2rem;
+            font-style: normal;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .enter-legacy-btn {
+            margin-top: 3rem;
+            font-size: 1.3rem;
+            padding: 20px 60px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid rgba(212, 175, 55, 0.4);
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+
+        .enter-legacy-btn:hover {
+            background: rgba(212, 175, 55, 0.4);
+            border-color: var(--gold);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.3);
+        }
+
+        /* ===== LEGACY PAGE ===== */
+        .legacy-page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        /* Header */
+        .legacy-header {
+            background: linear-gradient(135deg, rgba(26, 26, 46, 0.95), rgba(13, 13, 26, 0.98));
+            backdrop-filter: blur(20px);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 20px 0;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            font-size: 2.5rem;
+            color: var(--gold);
+        }
+
+        .back-to-god-btn {
+            background: rgba(212, 175, 55, 0.1);
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            color: var(--gold);
+        }
+
+        /* Hero Section */
+        .legacy-hero {
+            padding-top: 180px;
+            padding-bottom: 120px;
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .legacy-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background:
+                url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,215,0,0.03)"/></svg>'),
+                radial-gradient(circle at 10% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 90% 80%, rgba(46, 139, 87, 0.05) 0%, transparent 30%);
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-title {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #ccc;
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            line-height: 1.6;
+        }
+
+        .hero-stats {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .hero-stat {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #aaa;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        /* Wealth Principles */
+        .wealth-principles {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 4px;
+            background: var(--gradient-gold);
+            border-radius: 2px;
+        }
+
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .principle-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .principle-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-gold);
+            transform: scaleX(0);
+            transition: var(--transition);
+        }
+
+        .principle-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+            border-color: rgba(255, 215, 0, 0.4);
+        }
+
+        .principle-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .principle-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+
+        .principle-title {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .principle-content {
+            color: #ccc;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        .bible-reference {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 8px 16px;
+            background: rgba(46, 139, 87, 0.2);
+            border-radius: 20px;
+            color: var(--wealth-green);
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* Financial Dashboard */
+        .financial-dashboard {
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+        }
+
+        .dashboard-container {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: var(--border-radius);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .dashboard-header {
+            background: linear-gradient(90deg, rgba(212, 175, 55, 0.1), rgba(46, 139, 87, 0.1));
+            padding: 30px 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .net-worth {
+            text-align: center;
+        }
+
+        .net-worth-label {
+            color: #aaa;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .net-worth-value {
+            font-size: 3rem;
+            font-weight: 800;
+            background: var(--gradient-gold);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px;
+        }
+
+        .dashboard-card {
+            background: rgba(13, 13, 26, 0.5);
+            border-radius: 15px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .dashboard-card:hover {
+            border-color: rgba(255, 215, 0, 0.3);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .card-title {
+            font-size: 1.5rem;
+            color: white;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--gold);
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            border-radius: 5px;
+            transition: width 1.5s ease-in-out;
+        }
+
+        .progress-fill.savings {
+            background: var(--wealth-green);
+        }
+
+        .progress-fill.investments {
+            background: var(--gold);
+        }
+
+        .progress-fill.giving {
+            background: var(--wealth-purple);
+        }
+
+        .progress-fill.debt {
+            background: var(--accent);
+        }
+
+        /* Legacy Planning */
+        .legacy-planning {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+        }
+
+        .planning-tabs {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 50px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .planning-tab {
+            padding: 18px 35px;
+            background: rgba(26, 26, 46, 0.7);
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: var(--transition);
+            color: #ccc;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .planning-tab.active {
+            background: var(--gradient-gold);
+            color: var(--dark);
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .planning-content {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .planning-content.active {
+            display: block;
+        }
+
+        .plan-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .plan-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            transition: var(--transition);
+        }
+
+        .plan-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+            box-shadow: var(--shadow);
+        }
+
+        .plan-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        .timeline {
+            margin-top: 30px;
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 25px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--gold);
+        }
+
+        .timeline-date {
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        /* Investment Portfolio */
+        .investment-portfolio {
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .portfolio-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: var(--border-radius);
+            padding: 35px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: var(--transition);
+        }
+
+        .portfolio-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .asset-type {
+            display: inline-block;
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+        }
+
+        .asset-type.stocks {
+            background: rgba(46, 139, 87, 0.2);
+            color: var(--wealth-green);
+        }
+
+        .asset-type.real-estate {
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--gold);
+        }
+
+        .asset-type.bonds {
+            background: rgba(30, 58, 138, 0.2);
+            color: #4d7cff;
+        }
+
+        .asset-type.crypto {
+            background: rgba(106, 13, 173, 0.2);
+            color: var(--wealth-purple);
+        }
+
+        .portfolio-value {
+            font-size: 2.2rem;
+            font-weight: 800;
+            color: var(--gold);
+            margin: 15px 0;
+        }
+
+        .portfolio-growth {
+            color: #4CAF50;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .portfolio-growth.negative {
+            color: #f44336;
+        }
+
+        /* Generational Wealth */
+        .generational-wealth {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0d0d1a 100%);
+        }
+
+        .generations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+        }
+
+        .generation-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generation-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: var(--gradient-gold);
+            opacity: 0;
+            transition: var(--transition);
+            z-index: -1;
+        }
+
+        .generation-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow);
+        }
+
+        .generation-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .generation-number {
+            font-size: 5rem;
+            font-weight: 800;
+            color: rgba(255, 215, 0, 0.1);
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            z-index: 0;
+        }
+
+        .generation-content {
+            position: relative;
+            z-index: 1;
+        }
+
+        .generation-title {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .generation-goal {
+            color: #ccc;
+            line-height: 1.8;
+            margin-bottom: 25px;
+        }
+
+        /* Legacy Quotes */
+        .legacy-quotes {
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+            padding: 100px 0;
+        }
+
+        .quote-slider {
+            max-width: 900px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .quote-slide {
+            text-align: center;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .quote-icon {
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+            margin-bottom: 30px;
+        }
+
+        .quote-text {
+            font-size: 2rem;
+            font-style: italic;
+            color: white;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .quote-author {
+            font-size: 1.3rem;
+            color: var(--gold);
+            font-weight: 600;
+        }
+
+        .quote-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 50px;
+        }
+
+        .quote-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .quote-dot.active {
+            background: var(--gold);
+            transform: scale(1.3);
+        }
+
+        /* Footer */
+        .legacy-footer {
+            background: linear-gradient(135deg, #0d0d1a 0%, #1a1a2e 100%);
+            border-top: 1px solid rgba(255, 215, 0, 0.2);
+            padding: 80px 0 40px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h4 {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            color: white;
+            position: relative;
+            padding-bottom: 15px;
+        }
+
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient-gold);
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: #aaa;
+            text-decoration: none;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--gold);
+            transform: translateX(5px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 1200px) {
+            .god-first-title {
+                font-size: 3.5rem;
+            }
+
+            .hero-title {
+                font-size: 3.5rem;
+            }
+
+            .section-title {
+                font-size: 2.8rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .god-first-title {
+                font-size: 2.5rem;
+            }
+
+            .bible-verse {
+                font-size: 1.4rem;
+                padding: 1.5rem;
+            }
+
+            .hero-title {
+                font-size: 2.5rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .planning-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .planning-tab {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .header-content {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+
+            .dashboard-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .god-first-title {
+                font-size: 2rem;
+            }
+
+            .god-first-content {
+                padding: 30px;
+            }
+
+            .principles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .plan-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .generations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1a1a2e;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-gold);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(135deg, #D4AF37, #FFD700);
+        }
+
+        /* ===== WEALTH METER ===== */
+        .wealth-meter {
+            background: rgba(13, 13, 26, 0.5);
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 25px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        .meter-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+        }
+
+        .meter-label {
+            color: #ccc;
+            font-weight: 600;
+        }
+
+        .meter-value {
+            color: var(--gold);
+            font-weight: 700;
+        }
+
+        .meter-bar {
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .meter-fill {
+            height: 100%;
+            background: var(--gradient-gold);
+            border-radius: 4px;
+            transition: width 1.5s ease-in-out;
+        }
+
+        /* ===== LEGACY TREE ===== */
+        .legacy-tree {
+            text-align: center;
+            margin: 60px 0;
+        }
+
+        .tree-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            height: 300px;
+        }
+
+        .tree-node {
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            background: rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--gold);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gold);
+            font-weight: 600;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .tree-node:hover {
+            background: rgba(212, 175, 55, 0.4);
+            transform: scale(1.1);
+        }
+
+        /* ===== WEALTH WISDOM ===== */
+        .wisdom-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .wisdom-card {
+            background: rgba(26, 26, 46, 0.7);
+            border-radius: 15px;
+            padding: 25px;
+            border-left: 4px solid var(--gold);
+            transition: var(--transition);
+        }
+
+        .wisdom-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-light);
+        }
+
+        .wisdom-text {
+            color: #ccc;
+            font-style: italic;
+            line-height: 1.7;
+            margin-bottom: 15px;
+        }
+
+        .wisdom-author {
+            color: var(--gold);
+            font-weight: 600;
+            text-align: right;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- ===== GOD FIRST PAGE ===== -->
+    <div class="god-first-page" id="godFirstPage">
+        <div class="cross-background">
+            <i class="fas fa-crown"></i>
+        </div>
+        <div class="container">
+            <div class="god-first-content">
+                <h1 class="god-first-title">God First in Wealth</h1>
+                <p style="font-size: 1.3rem; margin-bottom: 2rem; opacity: 0.9; color: #ccc;">"True wealth begins with
+                    honoring God with our resources"</p>
+
+                <div class="bible-verse">
+                    "Honor the LORD with your wealth, with the firstfruits of all your crops; then your barns will be
+                    filled to overflowing, and your vats will brim over with new wine."
+                    <span class="verse-reference">- Proverbs 3:9-10</span>
+                </div>
+
+                <div class="bible-verse">
+                    "But seek first his kingdom and his righteousness, and all these things will be given to you as
+                    well."
+                    <span class="verse-reference">- Matthew 6:33</span>
+                </div>
+
+                <div class="bible-verse">
+                    "Remember the LORD your God, for it is he who gives you the ability to produce wealth, and so
+                    confirms his covenant, which he swore to your ancestors, as it is today."
+                    <span class="verse-reference">- Deuteronomy 8:18</span>
+                </div>
+
+                <button class="btn enter-legacy-btn" onclick="showLegacyPage()">
+                    <i class="fas fa-arrow-right"></i> Enter Legacy & Wealth Planning
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== LEGACY PAGE ===== -->
+    <div class="legacy-page" id="legacyPage">
+        <!-- Header -->
+        <header class="legacy-header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">
+                        <i class="fas fa-crown"></i>
+                        LegacyWealth
+                    </div>
+                    <button class="btn back-to-god-btn" onclick="showGodFirstPage()">
+                        <i class="fas fa-arrow-left"></i> Back to God First
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="legacy-hero">
+            <div class="container">
+                <div class="hero-content fade-in">
+                    <h1 class="hero-title">Building Generational Wealth & Legacy</h1>
+                    <p class="hero-subtitle">A God-honoring approach to financial freedom, wealth creation, and leaving
+                        a lasting legacy for generations to come. Building wealth that matters.</p>
+                    <button class="btn" onclick="scrollToPlanning()">
+                        <i class="fas fa-chart-line"></i> Start Your Wealth Journey
+                    </button>
+
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="stat-value" id="netWorth">$0</div>
+                            <div class="stat-label">Projected Net Worth</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-value" id="generations">3</div>
+                            <div class="stat-label">Generations Impacted</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="stat-value" id="financialFreedom">15</div>
+                            <div class="stat-label">Years to Financial Freedom</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wealth Principles -->
+        <section class="wealth-principles">
+            <div class="container">
+                <h2 class="section-title">Biblical Wealth Principles</h2>
+                <p style="text-align: center; max-width: 800px; margin: 0 auto 60px; color: #ccc; font-size: 1.2rem;">
+                    God's wisdom for handling finances, creating wealth, and building a legacy that honors Him.
+                </p>
+
+                <div class="principles-grid">
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-hand-holding-usd"></i>
+                        </div>
+                        <h3 class="principle-title">Stewardship First</h3>
+                        <div class="principle-content">
+                            Recognize that everything belongs to God. We are managers of His resources. True wealth
+                            begins with understanding we own nothing but are responsible for everything God entrusts to
+                            us.
+                        </div>
+                        <span class="bible-reference">Psalm 24:1</span>
+                    </div>
+
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3 class="principle-title">Sow Generously</h3>
+                        <div class="principle-content">
+                            The principle of sowing and reaping applies to finances. Generosity opens doors to blessing.
+                            Give first, save second, then live on the rest.
+                        </div>
+                        <span class="bible-reference">2 Corinthians 9:6</span>
+                    </div>
+
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-piggy-bank"></i>
+                        </div>
+                        <h3 class="principle-title">Avoid Debt Slavery</h3>
+                        <div class="principle-content">
+                            The borrower is slave to the lender. Build wealth through saving and wise investments rather
+                            than accumulating debt. Live below your means.
+                        </div>
+                        <span class="bible-reference">Proverbs 22:7</span>
+                    </div>
+
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="principle-title">Diversified Investments</h3>
+                        <div class="principle-content">
+                            Invest in seven ventures, yes, in eight; you do not know what disaster may come upon the
+                            land. Diversification reduces risk.
+                        </div>
+                        <span class="bible-reference">Ecclesiastes 11:2</span>
+                    </div>
+
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="principle-title">Family Inheritance</h3>
+                        <div class="principle-content">
+                            A good person leaves an inheritance for their children's children. Plan for multiple
+                            generations, not just your immediate needs.
+                        </div>
+                        <span class="bible-reference">Proverbs 13:22</span>
+                    </div>
+
+                    <div class="principle-card fade-in">
+                        <div class="principle-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3 class="principle-title">Wealth with Purpose</h3>
+                        <div class="principle-content">
+                            Do not store up treasures on earth but in heaven. Use wealth to advance God's kingdom, help
+                            others, and create lasting impact.
+                        </div>
+                        <span class="bible-reference">Matthew 6:19-20</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Financial Dashboard -->
+        <section class="financial-dashboard">
+            <div class="container">
+                <h2 class="section-title">My Financial Dashboard</h2>
+
+                <div class="dashboard-container fade-in">
+                    <div class="dashboard-header">
+                        <div class="net-worth">
+                            <div class="net-worth-label">Projected Net Worth</div>
+                            <div class="net-worth-value" id="projectedNetWorth">$1,250,000</div>
+                        </div>
+                        <button class="btn" onclick="updateFinancials()">
+                            <i class="fas fa-sync-alt"></i> Update Projections
+                        </button>
+                    </div>
+
+                    <div class="dashboard-grid">
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Emergency Fund</div>
+                                <div class="card-value" id="emergencyFund">$25,000</div>
+                            </div>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">Target: $30,000</div>
+                                    <div class="meter-value">83%</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 83%;"></div>
+                                </div>
+                            </div>
+                            <p style="color: #ccc; margin-top: 15px; font-size: 0.9rem;">6 months of expenses saved</p>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Investment Portfolio</div>
+                                <div class="card-value" id="investmentPortfolio">$450,000</div>
+                            </div>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">Target: $1,000,000</div>
+                                    <div class="meter-value">45%</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                            <p style="color: #ccc; margin-top: 15px; font-size: 0.9rem;">Diversified across stocks,
+                                bonds, real estate</p>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Giving & Tithes</div>
+                                <div class="card-value" id="givingAmount">$60,000</div>
+                            </div>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">10% of Income</div>
+                                    <div class="meter-value">100%</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 100%;"></div>
+                                </div>
+                            </div>
+                            <p style="color: #ccc; margin-top: 15px; font-size: 0.9rem;">Faithfully giving first fruits
+                            </p>
+                        </div>
+
+                        <div class="dashboard-card">
+                            <div class="card-header">
+                                <div class="card-title">Debt Freedom</div>
+                                <div class="card-value" id="debtAmount">$15,000</div>
+                            </div>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">Target: $0</div>
+                                    <div class="meter-value">75%</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 75%;"></div>
+                                </div>
+                            </div>
+                            <p style="color: #ccc; margin-top: 15px; font-size: 0.9rem;">Only student loans remaining
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legacy Planning -->
+        <section class="legacy-planning" id="planningSection">
+            <div class="container">
+                <h2 class="section-title">Legacy Planning</h2>
+
+                <div class="planning-tabs">
+                    <button class="planning-tab active" onclick="showPlan('financial')">
+                        <i class="fas fa-money-check-alt"></i> Financial Legacy
+                    </button>
+                    <button class="planning-tab" onclick="showPlan('spiritual')">
+                        <i class="fas fa-church"></i> Spiritual Legacy
+                    </button>
+                    <button class="planning-tab" onclick="showPlan('family')">
+                        <i class="fas fa-home"></i> Family Legacy
+                    </button>
+                    <button class="planning-tab" onclick="showPlan('impact')">
+                        <i class="fas fa-hands-helping"></i> Impact Legacy
+                    </button>
+                </div>
+
+                <!-- Financial Legacy -->
+                <div class="planning-content active" id="financialPlan">
+                    <div class="plan-grid">
+                        <div class="plan-card fade-in">
+                            <h3>Wealth Transfer Plan</h3>
+                            <p style="color: #ccc; margin-bottom: 25px; line-height: 1.8;">Strategies for passing wealth
+                                to the next generation while minimizing taxes and maximizing impact.</p>
+                            <div class="timeline">
+                                <div class="timeline-item">
+                                    <div class="timeline-date">2023-2025</div>
+                                    <div style="color: #ccc;">Establish trust funds for children</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">2026-2030</div>
+                                    <div style="color: #ccc;">Maximize retirement accounts</div>
+                                </div>
+                                <div class="timeline-item">
+                                    <div class="timeline-date">2031-2040</div>
+                                    <div style="color: #ccc;">Real estate portfolio completion</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="plan-card fade-in">
+                            <h3>Estate Planning</h3>
+                            <p style="color: #ccc; margin-bottom: 25px; line-height: 1.8;">Legal structures to ensure
+                                your wealth is distributed according to your wishes and values.</p>
+                            <div class="wisdom-cards">
+                                <div class="wisdom-card">
+                                    <div class="wisdom-text">"Where there is no will, there is a way for the government
+                                        to take your wealth."</div>
+                                    <div class="wisdom-author">- Financial Proverb</div>
+                                </div>
+                                <div class="wisdom-card">
+                                    <div class="wisdom-text">"Plan your legacy today so your family doesn't have to
+                                        fight tomorrow."</div>
+                                    <div class="wisdom-author">- Estate Planner</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Spiritual Legacy -->
+                <div class="planning-content" id="spiritualPlan">
+                    <div class="plan-grid">
+                        <div class="plan-card fade-in">
+                            <h3>Faith Foundation</h3>
+                            <p style="color: #ccc; margin-bottom: 25px; line-height: 1.8;">Building a spiritual
+                                inheritance that will outlast financial wealth.</p>
+                            <ul style="color: #ccc; list-style: none; line-height: 1.8;">
+                                <li style="margin-bottom: 15px;"><i class="fas fa-check"
+                                        style="color: var(--gold); margin-right: 10px;"></i> Family Bible with personal
+                                    notes</li>
+                                <li style="margin-bottom: 15px;"><i class="fas fa-check"
+                                        style="color: var(--gold); margin-right: 10px;"></i> Recorded testimonies and
+                                    prayers</li>
+                                <li style="margin-bottom: 15px;"><i class="fas fa-check"
+                                        style="color: var(--gold); margin-right: 10px;"></i> Annual family spiritual
+                                    retreat</li>
+                                <li><i class="fas fa-check" style="color: var(--gold); margin-right: 10px;"></i>
+                                    Scholarship for ministry students</li>
+                            </ul>
+                        </div>
+
+                        <div class="plan-card fade-in">
+                            <h3>Kingdom Investments</h3>
+                            <p style="color: #ccc; margin-bottom: 25px; line-height: 1.8;">Allocating resources to
+                                advance God's kingdom on earth.</p>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">Missions Fund</div>
+                                    <div class="meter-value">$25,000</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="wealth-meter" style="margin-top: 20px;">
+                                <div class="meter-header">
+                                    <div class="meter-label">Church Planting</div>
+                                    <div class="meter-value">$15,000</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 30%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Add Family and Impact Legacy similarly -->
+
+            </div>
+        </section>
+
+
+        <!-- Generational Wealth -->
+        <section class="generational-wealth">
+            <div class="container">
+                <h2 class="section-title">Generational Wealth Plan</h2>
+
+                <div class="generations-grid">
+                    <div class="generation-card fade-in">
+                        <div class="generation-number">1</div>
+                        <div class="generation-content">
+                            <h3 class="generation-title">My Generation</h3>
+                            <p class="generation-goal">Achieve financial freedom, eliminate all debt, establish multiple
+                                income streams, and build a $1M+ net worth.</p>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">Progress</div>
+                                    <div class="meter-value">45%</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 45%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="generation-card fade-in">
+                        <div class="generation-number">2</div>
+                        <div class="generation-content">
+                            <h3 class="generation-title">Children's Generation</h3>
+                            <p class="generation-goal">Fund education, provide down payments for homes, establish trust
+                                funds, and teach financial wisdom.</p>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">Progress</div>
+                                    <div class="meter-value">25%</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 25%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="generation-card fade-in">
+                        <div class="generation-number">3</div>
+                        <div class="generation-content">
+                            <h3 class="generation-title">Grandchildren's Generation</h3>
+                            <p class="generation-goal">Create family foundation, fund entrepreneurial ventures,
+                                establish scholarship programs, and ensure lasting impact.</p>
+                            <div class="wealth-meter">
+                                <div class="meter-header">
+                                    <div class="meter-label">Progress</div>
+                                    <div class="meter-value">10%</div>
+                                </div>
+                                <div class="meter-bar">
+                                    <div class="meter-fill" style="width: 10%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Legacy Tree Visualization -->
+                <div class="legacy-tree fade-in">
+                    <h3 style="color: white; margin-bottom: 40px; font-size: 1.8rem;">Legacy Tree</h3>
+                    <div class="tree-container">
+                        <div class="tree-node" style="top: 50%; left: 50%; transform: translate(-50%, -50%);"
+                            title="You - Foundation Builder">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <div class="tree-node" style="top: 20%; left: 30%;" title="Parents - Wisdom Givers">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="tree-node" style="top: 20%; left: 70%;" title="Mentors - Guidance Providers">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <div class="tree-node" style="bottom: 20%; left: 20%;" title="Children - Legacy Receivers">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="tree-node" style="bottom: 20%; left: 50%;" title="Community - Impact Zone">
+                            <i class="fas fa-globe-americas"></i>
+                        </div>
+                        <div class="tree-node" style="bottom: 20%; left: 80%;"
+                            title="Future Generations - Hope Bearers">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Legacy Quotes -->
+        <section class="legacy-quotes">
+            <div class="container">
+                <div class="quote-slider">
+                    <div class="quote-slide active" id="quote1">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        <div class="quote-text">
+                            "We make a living by what we get, but we make a life by what we give."
+                        </div>
+                        <div class="quote-author">- Winston Churchill</div>
+                    </div>
+
+                    <div class="quote-slide" id="quote2">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        <div class="quote-text">
+                            "A good person leaves an inheritance for their children's children, but a sinner's wealth is
+                            stored up for the righteous."
+                        </div>
+                        <div class="quote-author">- Proverbs 13:22</div>
+                    </div>
+
+                    <div class="quote-slide" id="quote3">
+                        <div class="quote-icon">
+                            <i class="fas fa-quote-right"></i>
+                        </div>
+                        <div class="quote-text">
+                            "The greatest legacy one can pass on to one's children and grandchildren is not money or
+                            other material things accumulated in one's life, but rather a legacy of character and
+                            faith."
+                        </div>
+                        <div class="quote-author">- Billy Graham</div>
+                    </div>
+
+                    <div class="quote-nav">
+                        <div class="quote-dot active" onclick="showQuote(0)"></div>
+                        <div class="quote-dot" onclick="showQuote(1)"></div>
+                        <div class="quote-dot" onclick="showQuote(2)"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="legacy-footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-column">
+                        <h4>Wealth Resources</h4>
+                        <ul>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Biblical Financial Planning</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Investment Strategies</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Estate Planning Guide</a></li>
+                            <li><a href="#"><i class="fas fa-chevron-right"></i> Generational Wealth Blueprint</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="index.html"><i class="fas fa-chevron-right"></i> Back to Main Page</a></li>
+                            <li><a href="daily_goals.html"><i class="fas fa-chevron-right"></i> Daily Goals</a></li>
+                            <li><a href="timetable.html"><i class="fas fa-chevron-right"></i> My Timetable</a></li>
+                            <li><a href="daily-reflections.html"><i class="fas fa-chevron-right"></i> Daily
+                                    Reflections</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="footer-column">
+                        <h4>Wealth Community</h4>
+                        <p style="color: #aaa; margin-bottom: 20px;">Join our community of believers building wealth
+                            God's way and creating lasting legacies.</p>
+
+                    </div>
+
+
+                </div>
+
+                <div class="copyright">
+                    &copy; Legacy & Wealth - My Life Journey. All rights reserved. | "Honor the LORD with your
+                    wealth" - Proverbs 3:9
+                </div>
+            </div>
+        </footer>
+    </div>
+
+
+    <script>
+        // ===== GLOBAL VARIABLES =====
+        let currentQuote = 0;
+        let currentPlan = 'financial';
+        const quotes = [
+            {
+                text: "We make a living by what we get, but we make a life by what we give.",
+                author: "Winston Churchill"
+            },
+            {
+                text: "A good person leaves an inheritance for their children's children, but a sinner's wealth is stored up for the righteous.",
+                author: "Proverbs 13:22"
+            },
+            {
+                text: "The greatest legacy one can pass on to one's children and grandchildren is not money or other material things accumulated in one's life, but rather a legacy of character and faith.",
+                author: "Billy Graham"
+            }
+        ];
+
+        // ===== PAGE NAVIGATION =====
+        function showLegacyPage() {
+            document.getElementById('godFirstPage').style.display = 'none';
+            document.getElementById('legacyPage').style.display = 'block';
+
+            // Initialize animations
+            setTimeout(() => {
+                initializeAnimations();
+                updateFinancialStats();
+                startQuoteRotation();
+            }, 500);
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        function showGodFirstPage() {
+            document.getElementById('legacyPage').style.display = 'none';
+            document.getElementById('godFirstPage').style.display = 'flex';
+
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+
+        // ===== QUOTE SLIDER =====
+        function showQuote(index) {
+            currentQuote = index;
+
+            // Hide all quotes
+            document.querySelectorAll('.quote-slide').forEach(slide => {
+                slide.classList.remove('active');
+            });
+
+            // Show selected quote
+            document.getElementById(`quote${index + 1}`).classList.add('active');
+
+            // Update dots
+            document.querySelectorAll('.quote-dot').forEach((dot, i) => {
+                dot.classList.toggle('active', i === index);
+            });
+        }
+
+        function startQuoteRotation() {
+            setInterval(() => {
+                currentQuote = (currentQuote + 1) % quotes.length;
+                showQuote(currentQuote);
+            }, 8000);
+        }
+
+        // ===== PLANNING TABS =====
+        function showPlan(plan) {
+            currentPlan = plan;
+
+            // Update active tab
+            document.querySelectorAll('.planning-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.querySelector(`.planning-tab[onclick="showPlan('${plan}')"]`).classList.add('active');
+
+            // Show corresponding content
+            document.querySelectorAll('.planning-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${plan}Plan`).classList.add('active');
+        }
+
+        // ===== FINANCIAL STATS =====
+        function updateFinancialStats() {
+            // Animate number counters
+            animateValue('netWorth', 0, 1250000, 2000);
+            animateValue('financialFreedom', 0, 15, 1500);
+
+            // Update dashboard values
+            setTimeout(() => {
+                document.getElementById('projectedNetWorth').textContent = '$1,250,000';
+                document.getElementById('emergencyFund').textContent = '$25,000';
+                document.getElementById('investmentPortfolio').textContent = '$450,000';
+                document.getElementById('givingAmount').textContent = '$60,000';
+                document.getElementById('debtAmount').textContent = '$15,000';
+            }, 1000);
+        }
+
+        function updateFinancials() {
+            // Simulate updating financial projections
+            const netWorthElement = document.getElementById('projectedNetWorth');
+            const currentValue = parseInt(netWorthElement.textContent.replace(/[$,]/g, ''));
+            const newValue = currentValue + 50000;
+
+            animateValueElement(netWorthElement, currentValue, newValue, 1000);
+
+            showNotification('Financial projections updated!', 'success');
+        }
+
+        function animateValue(id, start, end, duration) {
+            const element = document.getElementById(id);
+            if (!element) return;
+
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+
+                if (id === 'netWorth') {
+                    element.textContent = '$' + value.toLocaleString();
+                } else {
+                    element.textContent = value;
+                }
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        function animateValueElement(element, start, end, duration) {
+            let startTimestamp = null;
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const value = Math.floor(progress * (end - start) + start);
+
+                element.textContent = '$' + value.toLocaleString();
+
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+
+        // ===== WEALTH CALCULATOR =====
+        function openWealthCalculator() {
+            document.getElementById('wealthCalculatorModal').style.display = 'flex';
+        }
+
+        function closeWealthCalculator() {
+            document.getElementById('wealthCalculatorModal').style.display = 'none';
+        }
+
+        // Update slider values
+        document.addEventListener('DOMContentLoaded', function () {
+            const savingsRate = document.getElementById('savingsRate');
+            const annualReturn = document.getElementById('annualReturn');
+
+            savingsRate.addEventListener('input', function () {
+                document.getElementById('savingsRateValue').textContent = this.value + '%';
+            });
+
+            annualReturn.addEventListener('input', function () {
+                document.getElementById('annualReturnValue').textContent = this.value + '%';
+            });
+        });
+
+        function calculateWealth() {
+            const age = parseInt(document.getElementById('currentAge').value);
+            const income = parseInt(document.getElementById('annualIncome').value);
+            const savingsRate = parseInt(document.getElementById('savingsRate').value) / 100;
+            const annualReturn = parseInt(document.getElementById('annualReturn').value) / 100;
+
+            // Simple wealth calculation
+            const yearsToRetirement = 65 - age;
+            const monthlySavings = (income * savingsRate) / 12;
+            const monthlyInvestment = monthlySavings * 0.7; // 70% of savings invested
+
+            // Future value calculation (simplified)
+            let futureValue = 0;
+            for (let i = 0; i < yearsToRetirement; i++) {
+                futureValue = (futureValue + (monthlyInvestment * 12)) * (1 + annualReturn);
+            }
+
+            // Years to financial freedom (simplified)
+            const freedomYears = Math.min(yearsToRetirement, Math.ceil(1000000 / (monthlyInvestment * 12 * annualReturn)));
+
+            // Update results
+            document.getElementById('projectedNetWorthResult').textContent = '$' + Math.round(futureValue).toLocaleString();
+            document.getElementById('freedomYears').textContent = freedomYears;
+            document.getElementById('monthlyInvestment').textContent = '$' + Math.round(monthlyInvestment).toLocaleString();
+
+            // Show results
+            document.getElementById('calculationResults').style.display = 'block';
+
+            // Scroll to results
+            document.getElementById('calculationResults').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== ANIMATIONS =====
+        function initializeAnimations() {
+            // Add fade-in class to elements as they come into view
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('fade-in');
+                    }
+                });
+            }, {
+                threshold: 0.1,
+                rootMargin: '50px'
+            });
+
+            // Observe all elements with fade-in class
+            document.querySelectorAll('.fade-in').forEach(el => {
+                observer.observe(el);
+            });
+
+            // Animate progress bars
+            setTimeout(() => {
+                document.querySelectorAll('.meter-fill').forEach(fill => {
+                    const width = fill.style.width;
+                    fill.style.width = '0%';
+                    setTimeout(() => {
+                        fill.style.width = width;
+                    }, 300);
+                });
+            }, 1000);
+        }
+
+        // ===== SCROLL TO PLANNING =====
+        function scrollToPlanning() {
+            document.getElementById('planningSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // ===== NOTIFICATIONS =====
+        function showNotification(message, type) {
+            // Create notification element
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 30px;
+                right: 30px;
+                background: ${type === 'success' ? 'rgba(46, 139, 87, 0.9)' : 'rgba(244, 67, 54, 0.9)'};
+                color: white;
+                padding: 18px 30px;
+                border-radius: 15px;
+                box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+                z-index: 9999;
+                animation: slideIn 0.4s ease, fadeOut 0.4s ease 2.6s forwards;
+                max-width: 400px;
+                font-weight: 600;
+                font-size: 1.05rem;
+                backdrop-filter: blur(10px);
+                border: 1px solid ${type === 'success' ? 'rgba(46, 139, 87, 0.3)' : 'rgba(244, 67, 54, 0.3)'};
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+
+            // Remove after 3 seconds
+            setTimeout(() => {
+                notification.remove();
+            }, 3000);
+
+            // Add animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from { transform: translateX(100%); opacity: 0; }
+                    to { transform: translateX(0); opacity: 1; }
+                }
+                @keyframes fadeOut {
+                    from { opacity: 1; transform: translateX(0); }
+                    to { opacity: 0; transform: translateX(100%); }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // ===== LEGACY TREE INTERACTION =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const treeNodes = document.querySelectorAll('.tree-node');
+            treeNodes.forEach(node => {
+                node.addEventListener('click', function () {
+                    const title = this.getAttribute('title');
+                    showNotification(title, 'success');
+                });
+            });
+        });
+
+        // ===== WEALTH PRINCIPLES INTERACTION =====
+        document.addEventListener('DOMContentLoaded', function () {
+            const principleCards = document.querySelectorAll('.principle-card');
+            principleCards.forEach(card => {
+                card.addEventListener('click', function () {
+                    const title = this.querySelector('.principle-title').textContent;
+                    const content = this.querySelector('.principle-content').textContent;
+                    const reference = this.querySelector('.bible-reference').textContent;
+
+                    const modal = document.createElement('div');
+                    modal.className = 'modal';
+                    modal.style.display = 'flex';
+                    modal.innerHTML = `
+                        <div class="modal-content" style="max-width: 600px;">
+                            <span class="close-modal" onclick="this.parentElement.parentElement.remove()">&times;</span>
+                            <h2 style="color: var(--gold); margin-bottom: 20px;">${title}</h2>
+                            <p style="color: #ccc; line-height: 1.8; margin-bottom: 25px; font-size: 1.1rem;">${content}</p>
+                            <div style="background: rgba(212, 175, 55, 0.1); padding: 20px; border-radius: 10px; border-left: 4px solid var(--gold);">
+                                <div style="color: var(--gold); font-weight: 600; font-size: 1.2rem;">${reference}</div>
+                            </div>
+                            <button class="btn" style="margin-top: 30px; width: 100%;" onclick="this.parentElement.parentElement.remove()">
+                                Close
+                            </button>
+                        </div>
+                    `;
+                    document.body.appendChild(modal);
+                });
+            });
+        });
+
+        // ===== MODAL CLOSE ON CLICK OUTSIDE =====
+        document.addEventListener('click', function (event) {
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                if (event.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,744 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wisdom for Your Journey</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap"
+        rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0c2461, #1e3799, #4a69bd);
+            color: #333;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* God First Page */
+        #god-first {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        #god-first h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #f8c291, #e55039);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            animation: glow 2s infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                text-shadow: 0 0 10px rgba(248, 194, 145, 0.5);
+            }
+
+            to {
+                text-shadow: 0 0 20px rgba(248, 194, 145, 0.8), 0 0 30px rgba(248, 194, 145, 0.4);
+            }
+        }
+
+        #god-first p {
+            font-size: 1.5rem;
+            max-width: 700px;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #d1d8e0;
+        }
+
+        #god-first .verse {
+            font-style: italic;
+            color: #f8c291;
+            border-left: 4px solid #e55039;
+            padding-left: 20px;
+            margin: 30px 0;
+            font-size: 1.3rem;
+        }
+
+        .god-first-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(to right, #e55039, #eb2f06);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 20px rgba(229, 80, 57, 0.4);
+            margin-top: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        .god-first-btn:hover {
+            background: linear-gradient(to right, #eb2f06, #b71540);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(229, 80, 57, 0.6);
+        }
+
+        .god-first-btn i {
+            margin-left: 10px;
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.05);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            display: none;
+            /* Hidden until God First page completes */
+        }
+
+        /* Header */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: #0c2461;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #4a69bd;
+            max-width: 800px;
+            margin: 0 auto 20px;
+        }
+
+        /* Cards Section */
+        .cards-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            transition: transform 0.4s, box-shadow 0.4s;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-header {
+            padding: 25px;
+            color: white;
+            text-align: center;
+        }
+
+        .denzel-header {
+            background: linear-gradient(to right, #0c2461, #1e3799);
+        }
+
+        .mandela-header {
+            background: linear-gradient(to right, #e55039, #eb2f06);
+        }
+
+        .card-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+
+        .card-name {
+            font-size: 2.2rem;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 5px;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .card-body {
+            padding: 25px;
+        }
+
+        .card-quote {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #333;
+            line-height: 1.5;
+            margin-bottom: 20px;
+            border-left: 4px solid #4a69bd;
+            padding-left: 15px;
+        }
+
+        .card-desc {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 25px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: #4a69bd;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 5px 15px rgba(74, 105, 189, 0.3);
+        }
+
+        .btn:hover {
+            background: #0c2461;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 105, 189, 0.4);
+        }
+
+        .denzel-btn {
+            background: linear-gradient(to right, #0c2461, #1e3799);
+        }
+
+        .mandela-btn {
+            background: linear-gradient(to right, #e55039, #eb2f06);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: white;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 15px;
+            margin-top: 30px;
+        }
+
+        .footer-text {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        /* Quote Pages */
+        .quote-page {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .page-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 10px 20px;
+            background: #4a69bd;
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            margin-right: 20px;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #0c2461;
+            transform: translateX(-5px);
+        }
+
+        .page-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: #0c2461;
+        }
+
+        .quote-container {
+            margin-bottom: 40px;
+        }
+
+        .main-quote {
+            font-size: 1.8rem;
+            font-style: italic;
+            color: #333;
+            line-height: 1.6;
+            padding: 25px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin-bottom: 25px;
+            border-left: 5px solid #4a69bd;
+        }
+
+        .meaning-section {
+            background: #f1f8ff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            color: #0c2461;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title i {
+            margin-right: 10px;
+        }
+
+        .meaning-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            color: #333;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            #god-first h1 {
+                font-size: 3rem;
+            }
+
+            .main-title {
+                font-size: 2.2rem;
+            }
+
+            .card {
+                max-width: 100%;
+            }
+
+            .page-title {
+                font-size: 1.8rem;
+            }
+
+            .main-quote {
+                font-size: 1.4rem;
+            }
+
+            .god-first-btn {
+                padding: 12px 30px;
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            #god-first h1 {
+                font-size: 2.5rem;
+            }
+
+            #god-first p {
+                font-size: 1.2rem;
+            }
+
+            .cards-container {
+                gap: 20px;
+            }
+
+            .card-header {
+                padding: 20px;
+            }
+
+            .card-name {
+                font-size: 1.8rem;
+            }
+
+            .quote-page {
+                padding: 20px;
+            }
+
+            .god-first-btn {
+                padding: 10px 25px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- God First Page -->
+    <div id="god-first">
+        <h1>PUT GOD FIRST</h1>
+        <p>"Seek first the kingdom of God and His righteousness, and all these things shall be added to you." - Matthew
+            6:33</p>
+        <div class="verse">"Trust in the LORD with all your heart and lean not on your own understanding; in all your
+            ways submit to him, and he will make your paths straight." - Proverbs 3:5-6</div>
+        <p>As you embark on your journey to become a skilled IT professional, remember to anchor your efforts in faith
+            and purpose. Let wisdom guide your learning and God guide your steps.</p>
+        <button class="god-first-btn" id="continue-btn">
+            Continue to Wisdom <i class="fas fa-arrow-right"></i>
+        </button>
+        <p style="margin-top: 30px; color: #a5b1c2; font-size: 1rem;">
+            <i class="fas fa-lightbulb"></i> Take a moment to reflect on these words before proceeding
+        </p>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container" id="main-container">
+        <header>
+            <h1 class="main-title">Wisdom for Your Journey</h1>
+            <p class="subtitle">Inspiring quotes from Denzel Washington and Nelson Mandela to guide you as you build
+                your IT career from the ground up. Each quote includes practical meaning for your learning journey.</p>
+            <p style="color: #4a69bd; font-weight: 500; margin-top: 15px;">Click on any quote card to explore detailed
+                meanings and applications</p>
+        </header>
+
+        <div class="cards-container">
+            <!-- Denzel Washington Card -->
+            <div class="card" id="denzel-card">
+                <div class="card-header denzel-header">
+                    <div class="card-icon"><i class="fas fa-theater-masks"></i></div>
+                    <h2 class="card-name">Denzel Washington</h2>
+                    <p class="card-title">Award-winning Actor & Director | Voice of Discipline & Purpose</p>
+                </div>
+                <div class="card-body">
+                    <blockquote class="card-quote">"Dreams without goals are just dreams and they ultimately fuel
+                        disappointment."</blockquote>
+                    <p class="card-desc">Denzel Washington's wisdom emphasizes actionable planning, resilience, and the
+                        importance of character over material success. His quotes are practical guides for building
+                        discipline in your IT journey.</p>
+                    <button class="btn denzel-btn" onclick="showQuotePage('denzel')">Explore Denzel's Wisdom</button>
+                </div>
+            </div>
+
+            <!-- Nelson Mandela Card -->
+            <div class="card" id="mandela-card">
+                <div class="card-header mandela-header">
+                    <div class="card-icon"><i class="fas fa-dove"></i></div>
+                    <h2 class="card-name">Nelson Mandela</h2>
+                    <p class="card-title">Former President of South Africa | Symbol of Freedom & Resilience</p>
+                </div>
+                <div class="card-body">
+                    <blockquote class="card-quote">"It always seems impossible until it's done."</blockquote>
+                    <p class="card-desc">Nelson Mandela's teachings focus on perseverance, education as empowerment, and
+                        making a difference. His words will motivate you through the challenges of learning IT from
+                        scratch.</p>
+                    <button class="btn mandela-btn" onclick="showQuotePage('mandela')">Explore Mandela's Wisdom</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Denzel Washington Quote Details Page -->
+        <div class="quote-page" id="denzel-page">
+            <div class="page-header">
+                <a href="#" class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</a>
+                <h2 class="page-title">Denzel Washington's Wisdom for Your IT Journey</h2>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"Dreams without goals are just dreams and they ultimately fuel disappointment."
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">A dream is a vision, but without actionable goals, it remains unrealized.
+                        Goals turn dreams into step-by-step plans that you can actually achieve.</p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">Don't just dream of becoming "useful in IT." Set specific, measurable goals:
+                        "This week I'll complete one Python tutorial" or "I'll build a simple website by month's end."
+                        Break down your BSc IT journey into semesters, courses, and weekly study targets.</p>
+                </div>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"Ease is a greater threat to progress than hardship."</div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">Staying comfortable keeps you stagnant. Challenges force growth and
+                        development.</p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">Choosing the easy path (scrolling social media, procrastination) won't build
+                        skills. Embrace the struggle of debugging code, learning difficult algorithms, or understanding
+                        complex networking concepts — that's where real progress happens.</p>
+                </div>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"You'll never see a U-Haul behind a hearse."</div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">Material possessions don't follow you after death — invest in experiences,
+                        knowledge, and character instead.</p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">Focus less on "having nothing now" and more on gaining skills, building
+                        relationships, and creating portfolio projects. Your value in IT isn't in possessions but in
+                        capabilities, problem-solving skills, and the value you can create with technology.</p>
+                </div>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"If you don't fail, you're not even trying."</div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">Failure is proof of effort and a necessary teacher on the path to success.
+                    </p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">Bugs, errors, and failed projects are data points — not signs that you're
+                        incapable. Every IT professional has been there. Each failed compile, each bug, each rejected
+                        application teaches you something valuable for your next attempt.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Nelson Mandela Quote Details Page -->
+        <div class="quote-page" id="mandela-page">
+            <div class="page-header">
+                <a href="#" class="back-btn" onclick="goBack()"><i class="fas fa-arrow-left"></i> Back</a>
+                <h2 class="page-title">Nelson Mandela's Wisdom for Your IT Journey</h2>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"It always seems impossible until it's done."</div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">Big achievements feel daunting at first. Persistence and step-by-step
+                        progress make the impossible possible.</p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">Learning IT from scratch can feel overwhelming. But thousands have done it
+                        before you — take it step by step. Each programming concept mastered, each project completed,
+                        brings you closer to your goal of becoming a useful BSc IT professional.</p>
+                </div>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"Education is the most powerful weapon which you can use to change the world."
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">Knowledge empowers you to create change — for yourself and others. It's the
+                        foundation of progress and empowerment.</p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">Your BSc IT education isn't just a degree. It's a tool to solve problems,
+                        innovate, automate tasks, and contribute meaningfully to society. With IT skills, you can build
+                        applications that help businesses, create solutions for social issues, or develop tools that
+                        make people's lives easier.</p>
+                </div>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"Do not judge me by my successes, judge me by how many times I fell down and got
+                    back up again."</div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">Resilience defines a person more than their victories. The ability to
+                        persist through failure is what truly builds character and capability.</p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">You might fail a subject, struggle with a project, get stuck on a bug for
+                        hours, or get rejected from internships. What matters is that you keep getting back up. Each
+                        failure in IT is a learning opportunity — debug logs, error messages, and failed deployments
+                        teach you more than easy successes ever could.</p>
+                </div>
+            </div>
+
+            <div class="quote-container">
+                <div class="main-quote">"There is no passion to be found playing small—in settling for a life that is
+                    less than the one you are capable of living."</div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-lightbulb"></i> Meaning</h3>
+                    <p class="meaning-text">Don't limit yourself. Aim high and live fully to your potential.</p>
+                </div>
+
+                <div class="meaning-section">
+                    <h3 class="section-title"><i class="fas fa-laptop-code"></i> Application to Your IT Journey</h3>
+                    <p class="meaning-text">You're capable of more than you think. Don't settle for "just passing" or
+                        minimal effort. Dream big in IT — aim for expertise, innovation, and impact. Build impressive
+                        projects, contribute to open source, and develop specialized skills that make you truly
+                        valuable.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-text">"Your journey to becoming a useful IT professional starts with the right mindset."
+            </p>
+            <p>Designed with purpose for your growth • Remember to put God first in all you do</p>
+            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+                <i class="fas fa-heart" style="color: #e55039;"></i> May you find strength, wisdom, and success on your
+                path
+            </p>
+        </footer>
+    </div>
+
+    <script>
+        // Function to transition from God First page to main content
+        function proceedToContent() {
+            const godFirstPage = document.getElementById('god-first');
+            const mainContainer = document.getElementById('main-container');
+            const continueBtn = document.getElementById('continue-btn');
+
+            // Disable button to prevent multiple clicks
+            continueBtn.disabled = true;
+            continueBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Continuing...';
+
+            // Add exit animation to God First page
+            godFirstPage.style.opacity = '0';
+            godFirstPage.style.transform = 'scale(1.1)';
+            godFirstPage.style.transition = 'all 1s cubic-bezier(0.4, 0, 0.2, 1)';
+
+            // Show main container after animation
+            setTimeout(() => {
+                godFirstPage.style.display = 'none';
+                mainContainer.style.display = 'block';
+
+                // Fade in main container
+                setTimeout(() => {
+                    mainContainer.style.opacity = '1';
+                    mainContainer.style.transition = 'opacity 0.8s ease';
+                }, 50);
+
+                // Restore button state (in case user goes back somehow)
+                continueBtn.disabled = false;
+                continueBtn.innerHTML = 'Continue to Wisdom <i class="fas fa-arrow-right"></i>';
+            }, 1000);
+        }
+
+        // Add event listener to the continue button
+        document.getElementById('continue-btn').addEventListener('click', proceedToContent);
+
+        // Function to show quote pages
+        function showQuotePage(person) {
+            // Hide all cards and pages
+            document.querySelector('.cards-container').style.display = 'none';
+            document.querySelector('header').style.display = 'none';
+            document.querySelector('footer').style.display = 'none';
+
+            // Show the selected quote page
+            document.getElementById(`${person}-page`).style.display = 'block';
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Function to go back to main page
+        function goBack() {
+            // Hide all quote pages
+            document.querySelectorAll('.quote-page').forEach(page => {
+                page.style.display = 'none';
+            });
+
+            // Show main content
+            document.querySelector('.cards-container').style.display = 'flex';
+            document.querySelector('header').style.display = 'block';
+            document.querySelector('footer').style.display = 'block';
+
+            // Smooth scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Initialize main container opacity
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('main-container').style.opacity = '0';
+        });
+
+        // Add click events to cards
+        document.getElementById('denzel-card').addEventListener('click', function (e) {
+            if (!e.target.classList.contains('btn')) {
+                showQuotePage('denzel');
+            }
+        });
+
+        document.getElementById('mandela-card').addEventListener('click', function (e) {
+            if (!e.target.classList.contains('btn')) {
+                showQuotePage('mandela');
+            }
+        });
+
+        // Add keyboard support - Enter key on God First page
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Enter' && document.getElementById('god-first').style.display !== 'none') {
+                proceedToContent();
+            }
+        });
+    </script>
+</body>
+
+</html>
